@@ -1,16 +1,13 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import Link from 'next/link'
 import { AdSlot } from '../components/ad-slot'
 import { Emblem } from '../components/brand'
 import { NewsletterForm } from '../components/newsletter-form'
-import { StoryCard, StoryLabel, StoryMeta, StoryRow } from '../components/story'
+import { StoryCard, StoryLabel, StoryMeta, StoryRow, sectionArt } from '../components/story'
 import { articleUrl, getAdSlot, getArticlesBySection, getFrontPage } from '../lib/content'
-import { SITE } from '../lib/site'
 import { SECTIONS } from '../lib/taxonomy'
 
-/** Hero artwork for the empty front page: public/brand/hero.jpg once the artwork is supplied. */
-const heroArt = fs.existsSync(path.join(process.cwd(), 'public', 'brand', 'hero.jpg')) ? '/brand/hero.jpg' : undefined
+/** Hero artwork (interim, from the brand blueprint): replace public/brand/art/hero.webp with the final piece. */
+const HERO_ART = '/brand/art/hero.webp'
 
 const VALUES = [
   { title: 'Real authors', text: 'Every piece carries a byline.', icon: <path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z" /> },
@@ -34,11 +31,46 @@ function Values() {
   )
 }
 
-function Art({ src }: { src?: string }) {
-  return src ? (
-    <div className="art"><img src={src} alt="" /></div>
-  ) : (
-    <div className="art placeholder" aria-hidden="true"><Emblem /></div>
+/** Full-bleed hero artwork on the right, fading into the page behind the headline. */
+function HeroArt({ src, own = false }: { src: string; own?: boolean }) {
+  return (
+    <div className={own ? 'hero-art own' : 'hero-art'} aria-hidden="true">
+      <img src={src} alt="" fetchPriority="high" />
+    </div>
+  )
+}
+
+function Briefing() {
+  return (
+    <section className="band band-charcoal" aria-labelledby="h-briefing">
+      <div className="wrap">
+        <div className="briefing">
+          <Emblem className="briefing-emblem" />
+          <div>
+            <span className="eyebrow ruled">The newsletter</span>
+            <h2 id="h-briefing">The Dispatch Briefing</h2>
+            <p className="briefing-promise">One considered email a week: what mattered, what it means and what to read next.</p>
+            <ul className="briefing-list">
+              <li>The week’s most important stories</li>
+              <li>New research and its findings</li>
+              <li>Perspectives worth your time</li>
+            </ul>
+          </div>
+          <div className="briefing-form"><NewsletterForm /></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Journal() {
+  return (
+    <div className="journal">
+      <span className="eyebrow">Join our journal</span>
+      <h2>Write for Byzantine Dispatch</h2>
+      <p>Contribute articles, research and insights. Every published contributor has a permanent author page.</p>
+      <Link href="/submit" className="btn btn-gold">Submit Your Work →</Link>
+    </div>
   )
 }
 
@@ -48,21 +80,20 @@ export default function HomePage() {
   const sidebarIsNewsletter = sidebarSlot.mode === 'house' && sidebarSlot.promo === 'newsletter'
 
   if (!lead) {
-    // No published stories yet: the publication's promise, a way to subscribe and a way to contribute.
+    // No published stories yet: the publication's promise, a way to subscribe and one invitation to contribute.
     return (
       <>
         <section className="hero">
-          <div className="wrap hero-empty">
-            <div>
-              <span className="eyebrow ruled">{SITE.strapline}</span>
+          <HeroArt src={HERO_ART} />
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <span className="eyebrow ruled">The Intersection of Crypto, Capital &amp; Ideas</span>
               <h1>Beyond the Noise.<br />Beneath the Surface.</h1>
-              <p>Independent journalism, original research and perspectives on the evolving digital economy. The first edition is in preparation.</p>
+              <p className="hero-standfirst">Independent journalism, original research and perspectives on the evolving digital economy. The first edition is in preparation.</p>
               <div className="actions">
                 <Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link>
-                <Link href="/submit" className="btn btn-line">Submit Your Work</Link>
               </div>
             </div>
-            <Art src={heroArt} />
           </div>
         </section>
         <Values />
@@ -70,13 +101,13 @@ export default function HomePage() {
           <div className="wrap cols cols-2">
             <div>
               <div className="band-head"><h2>What we will cover</h2><span className="rule" /></div>
-              <ul className="chip-list">{SECTIONS.map((s) => <li key={s.slug}><Link href={`/${s.slug}`}>{s.name}</Link></li>)}</ul>
+              <ul className="coverage">
+                {SECTIONS.map((s) => (
+                  <li key={s.slug}><Link href={`/${s.slug}`}><strong>{s.name}</strong><span>{s.description}</span></Link></li>
+                ))}
+              </ul>
             </div>
-            <div className="journal">
-              <h2>Join our journal</h2>
-              <p>Contribute articles, research and insights. Every published contributor has a permanent author page.</p>
-              <Link href="/submit" className="btn btn-gold">Submit Your Work →</Link>
-            </div>
+            <Journal />
           </div>
         </section>
       </>
@@ -91,39 +122,43 @@ export default function HomePage() {
   const grids = leftovers.filter((g) => g.items.length >= 2)
   const more = leftovers.filter((g) => g.items.length === 1).flatMap((g) => g.items)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 6)
+  const finding = research?.keyFindings[0]
+  const researchNote = research?.research?.period ? `Observation period: ${research.research.period}` : research?.research?.methodology
 
   return (
     <>
-      <section className="hero" aria-label="Top stories">
-        <div className={topStories.length > 0 ? 'wrap hero-grid' : 'wrap hero-grid solo'}>
-          <div className="lead">
-            <div>
-              <span className="eyebrow ruled"><StoryLabel article={lead} /></span>
-              <h1><Link href={articleUrl(lead)}>{lead.title}</Link></h1>
-              {lead.standfirst && <p>{lead.standfirst}</p>}
-              <StoryMeta article={lead} />
-              <p style={{ margin: '20px 0 0' }}><Link href={articleUrl(lead)} className="btn btn-gold">Read the {lead.format === 'news' ? 'story' : lead.format} →</Link></p>
-            </div>
-            <Art src={lead.image} />
+      <section className="hero" aria-label="Lead story">
+        <HeroArt src={lead.image || HERO_ART} own={Boolean(lead.image)} />
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <span className="eyebrow ruled"><StoryLabel article={lead} /></span>
+            <h1><Link href={articleUrl(lead)}>{lead.title}</Link></h1>
+            {lead.standfirst && <p className="hero-standfirst">{lead.standfirst}</p>}
+            <StoryMeta article={lead} />
+            <div className="actions"><Link href={articleUrl(lead)} className="btn btn-gold">Read the {lead.format === 'news' ? 'story' : lead.format} →</Link></div>
           </div>
-          {topStories.length > 0 && (
-            <div className="top-stories">
-              <span className="eyebrow ruled">Top stories</span>
-              <ol>
-                {topStories.map((a) => (
-                  <li key={a.slug}>
-                    <div>
-                      <StoryLabel article={a} />
-                      <h3><Link href={articleUrl(a)}>{a.title}</Link></h3>
-                      <StoryMeta article={a} showAuthor={false} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
         </div>
       </section>
+
+      {topStories.length > 0 && (
+        <section className="top-stories" aria-labelledby="h-top">
+          <div className="wrap">
+            <div className="band-head"><h2 id="h-top">Top stories</h2><span className="rule" /></div>
+            <ol data-count={topStories.length}>
+              {topStories.map((a, i) => (
+                <li key={a.slug}>
+                  <span className="numeral" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <StoryLabel article={a} />
+                    <h3><Link href={articleUrl(a)}>{a.title}</Link></h3>
+                    <StoryMeta article={a} showAuthor={false} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       <section className="band">
         <div className={latest.length > 0 ? 'wrap cols cols-2' : 'wrap'}>
@@ -138,30 +173,36 @@ export default function HomePage() {
             {editorsPicks.length > 0 && (
               <div>
                 <div className="band-head"><h2>Editor’s picks</h2><span className="rule" /></div>
-                <div style={{ display: 'grid', gap: 22 }}>{editorsPicks.map((a) => <StoryCard key={a.slug} article={a} standfirst={false} />)}</div>
+                <div className="picks">{editorsPicks.map((a) => <StoryCard key={a.slug} article={a} standfirst={false} />)}</div>
               </div>
             )}
-            {/* Without the news column, a newsletter promo here would sit right above the newsletter band */}
-            {!(latest.length === 0 && sidebarIsNewsletter) && <AdSlot id="sidebar" stacked />}
-            <div className="journal">
-              <h2>Join our journal</h2>
-              <p>Contribute articles, research and insights to Byzantine Dispatch.</p>
-              <Link href="/submit" className="btn btn-gold">Submit Your Work →</Link>
-            </div>
+            {/* The Dispatch Briefing below already asks readers to subscribe, so a house newsletter promo is not repeated here */}
+            {!sidebarIsNewsletter && <AdSlot id="sidebar" stacked />}
+            <Journal />
           </div>
         </div>
       </section>
 
       {research && (
         <section className="research-feature" aria-label="Research">
+          <div className="research-art" aria-hidden="true"><img src={research.image || sectionArt('research')} alt="" loading="lazy" /></div>
           <div className="wrap inner">
-            <div>
+            <div className="research-copy">
               <span className="eyebrow ruled">Research</span>
               <h2><Link href={articleUrl(research)}>{research.title}</Link></h2>
-              {research.standfirst && <p>{research.standfirst}</p>}
-              <Link href={articleUrl(research)} className="btn btn-line">Read the research →</Link>
+              {research.standfirst && <p className="research-standfirst">{research.standfirst}</p>}
+              {finding && (
+                <div className="research-finding">
+                  <span className="label">Key finding</span>
+                  <p>{finding}</p>
+                </div>
+              )}
+              {researchNote && <p className="research-note mono">{researchNote}</p>}
+              <div className="actions">
+                <Link href={articleUrl(research)} className="btn btn-gold">Read the research →</Link>
+                <Link href="/research" className="btn btn-line">All research</Link>
+              </div>
             </div>
-            <Art src={research.image} />
           </div>
         </section>
       )}
@@ -170,13 +211,15 @@ export default function HomePage() {
         <section className="band" aria-labelledby="h-more">
           <div className="wrap">
             <div className="band-head"><h2 id="h-more">More from Byzantine Dispatch</h2><span className="rule" /></div>
-            <div className="cols cols-3">{more.map((a) => <StoryCard key={a.slug} article={a} />)}</div>
+            {more.length === 1
+              ? <div className="more-solo"><StoryRow article={more[0]} /></div>
+              : <div className={more.length === 2 ? 'cols cols-2 even' : 'cols cols-3'}>{more.map((a) => <StoryCard key={a.slug} article={a} />)}</div>}
           </div>
         </section>
       )}
 
-      {grids.map(({ section, items }) => (
-        <section key={section.slug} className="band" aria-labelledby={`h-${section.slug}`}>
+      {grids.map(({ section, items }, i) => (
+        <section key={section.slug} className={i % 2 === 0 ? 'band band-charcoal' : 'band'} aria-labelledby={`h-${section.slug}`}>
           <div className="wrap">
             <div className="band-head"><h2 id={`h-${section.slug}`}>{section.name}</h2><span className="rule" /><Link href={`/${section.slug}`}>View all →</Link></div>
             <div className="cols cols-3">{items.map((a) => <StoryCard key={a.slug} article={a} />)}</div>
@@ -184,15 +227,7 @@ export default function HomePage() {
         </section>
       ))}
 
-      <section className="band">
-        <div className="wrap">
-          <div className="newsletter-band">
-            <div className="band-head"><h2>The newsletter</h2><span className="rule" /></div>
-            <p style={{ margin: '0 0 16px', font: '400 20px/1.45 var(--serif)', color: 'var(--on-dark-2)' }}>The week’s most important stories, research and perspectives, in one email.</p>
-            <NewsletterForm />
-          </div>
-        </div>
-      </section>
+      <Briefing />
       <Values />
     </>
   )

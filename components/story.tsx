@@ -32,15 +32,25 @@ export function StoryMeta({ article, showAuthor = true }: { article: Article; sh
   )
 }
 
-function Thumb({ article }: { article: Article }) {
+/**
+ * Interim artwork (public/brand/art), used when a story has no image of its own, so a list never shows empty boxes.
+ * Each motif is generic (temple, bust, lattice, city), never a coin or project logo, so it cannot imply a story's subject.
+ */
+const ART = ['news', 'markets', 'analysis', 'technology', 'opinion', 'learn'].map((name) => `/brand/art/${name}.webp`)
+const RESEARCH_ART = '/brand/art/research.svg'
+
+/** Interim artwork for a story without an image: research gets the lattice; others a motif chosen by slug, so neighbours differ. */
+export function sectionArt(section: string, slug = '') {
+  if (section === 'research') return RESEARCH_ART
+  let h = 0
+  for (const ch of section + slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return ART[h % ART.length]
+}
+
+export function Thumb({ article }: { article: Article }) {
   return (
-    <div className={article.image ? 'thumb' : 'thumb thumb-empty'} aria-hidden="true">
-      {article.image ? (
-        <img src={article.image} alt="" loading="lazy" />
-      ) : (
-        // No thumbnail yet: a quiet brand mark instead of an empty grey box
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" /></svg>
-      )}
+    <div className={article.image ? 'thumb' : 'thumb thumb-art'} aria-hidden="true">
+      <img src={article.image || sectionArt(article.section, article.slug)} alt="" loading="lazy" />
     </div>
   )
 }
@@ -61,14 +71,14 @@ export function StoryCard({ article, image = true, standfirst = true }: { articl
 /** A story as a row with its thumbnail on the right (lists). */
 export function StoryRow({ article }: { article: Article }) {
   return (
-    <article className={article.image ? 'story-row' : 'story-row no-thumb'}>
+    <article className="story-row">
       <div>
         <StoryLabel article={article} />
         <h3><Link href={articleUrl(article)}>{article.title}</Link></h3>
         {article.standfirst && <p>{article.standfirst}</p>}
         <StoryMeta article={article} />
       </div>
-      {article.image && <Thumb article={article} />}
+      <Thumb article={article} />
     </article>
   )
 }

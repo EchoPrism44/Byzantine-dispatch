@@ -4,6 +4,7 @@ import { SITE } from '../lib/site'
 import { SECTIONS } from '../lib/taxonomy'
 import { AdSlot } from './ad-slot'
 import { Brand } from './brand'
+import { FooterColumn } from './footer-column'
 import { HideOnPaths } from './hide-on-paths'
 
 const PUBLICATION = [
@@ -37,22 +38,20 @@ export function SiteFooter() {
       </HideOnPaths>
       <footer className="site-footer">
         <div className="wrap footer-grid">
-          <div>
-            <Brand />
+          <div className="footer-about">
+            <Brand variant="footer" />
+            <p className="footer-tagline">{SITE.tagline}</p>
             <p>{SITE.description}</p>
           </div>
-          <div>
-            <h2>Sections</h2>
+          <FooterColumn title="Sections">
             <ul>{SECTIONS.map((s) => <li key={s.slug}><Link href={`/${s.slug}`}>{s.name}</Link></li>)}</ul>
-          </div>
-          <div>
-            <h2>Publication</h2>
+          </FooterColumn>
+          <FooterColumn title="Publication">
             <ul>{PUBLICATION.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
-          </div>
-          <div>
-            <h2>Standards</h2>
+          </FooterColumn>
+          <FooterColumn title="Standards">
             <ul>{STANDARDS.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
-          </div>
+          </FooterColumn>
         </div>
         <div className="wrap footer-legal">
           <span>© {new Date().getFullYear()} {SITE.name}. Journalism and research only; nothing published here is financial advice.</span>
