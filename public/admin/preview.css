@@ -1,0 +1,15 @@
+/* Newsroom preview pane only. The site's own stylesheet is loaded before this (see preview.js). */
+html, body { background: #f8f6ee; }
+/* The site computes --serif/--sans/--mono on <html>, where the font classes sit. In the preview those classes are on
+   .bd-preview, so the same variables are recomputed here (values as in app/globals.css). */
+.bd-preview {
+  --serif: var(--font-serif-src), 'Cormorant Garamond', Garamond, Georgia, serif;
+  --sans: var(--font-sans-src), Inter, system-ui, sans-serif;
+  --mono: var(--font-mono-src), 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--sans);
+}
+body { margin: 0; }
+/* The site header is not in the preview, so give the page a little air at the top */
+.bd-preview .article-head { padding-top: 28px; }
+.bd-preview .article-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.bd-preview-note { margin: 0; padding: 8px var(--gutter, 20px); font: 500 11px/1.4 var(--sans, system-ui, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: #6b0f1a; background: #efe9d8; border-bottom: 1px solid #e2dccb; }

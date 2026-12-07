@@ -10,5 +10,8 @@
   <body>
     <!-- Decap CMS: the newsroom. Configuration: /admin/config.yml (generated from lib/taxonomy.ts). -->
     <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+    <!-- Preview pane: the site's real stylesheet (written after each build) and article/page templates -->
+    <script src="/admin/site-styles.js" onerror="window.BD_SITE = { css: [], htmlClass: '' }"></script>
+    <script src="/admin/preview.js"></script>
   </body>
 </html>

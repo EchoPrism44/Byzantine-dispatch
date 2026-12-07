@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import { getAdSlot } from '../lib/content'
 import { SITE } from '../lib/site'
 import { SECTIONS } from '../lib/taxonomy'
 import { AdSlot } from './ad-slot'
 import { Brand } from './brand'
+import { HideOnPaths } from './hide-on-paths'
 
 const PUBLICATION = [
   { href: '/about', name: 'About' },
@@ -23,10 +25,16 @@ const STANDARDS = [
   { href: '/disclaimer', name: 'Disclaimer' },
 ]
 
+/** Pages that already carry the same call to action as a house promo, so the footer promo would repeat it. */
+const PROMO_HOME = { submit: ['/submit', '/contributors'], newsletter: ['/newsletter'] } as const
+
 export function SiteFooter() {
+  const slot = getAdSlot('footer')
   return (
     <>
-      <AdSlot id="footer" />
+      <HideOnPaths paths={slot.mode === 'house' ? [...PROMO_HOME[slot.promo]] : []}>
+        <AdSlot id="footer" />
+      </HideOnPaths>
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div>
