@@ -25,8 +25,8 @@ const STANDARDS = [
   { href: '/disclaimer', name: 'Disclaimer' },
 ]
 
-/** Pages that already carry the same call to action as a house promo, so the footer promo would repeat it. */
-const PROMO_HOME = { submit: ['/submit', '/contributors'], newsletter: ['/newsletter'] } as const
+/** Pages that already carry the same call to action as a house promo (the home page has its own Join our journal box). */
+const PROMO_HOME = { submit: ['/', '/submit'], newsletter: ['/newsletter'] } as const
 
 export function SiteFooter() {
   const slot = getAdSlot('footer')

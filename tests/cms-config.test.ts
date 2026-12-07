@@ -18,6 +18,11 @@ describe('newsroom config', () => {
     expect(config.publish_mode).toBe('editorial_workflow')
   })
 
+  it('brands the sign-in screen with the emblem (or its placeholder until the artwork exists)', () => {
+    const expected = fs.existsSync(path.join(root, 'public', 'brand', 'emblem.svg')) ? '/brand/emblem.svg' : '/favicon.svg'
+    expect(config.logo_url).toBe(expected)
+  })
+
   it('offers exactly the sections, formats and topics the site knows', () => {
     expect(values('section')).toEqual(SECTIONS.map((s) => s.slug))
     expect(values('format')).toEqual(FORMATS.map((f) => f.slug))

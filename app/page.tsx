@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { AdSlot } from '../components/ad-slot'
 import { Emblem } from '../components/brand'
 import { NewsletterForm } from '../components/newsletter-form'
-import { Empty, StoryCard, StoryLabel, StoryMeta, StoryRow } from '../components/story'
-import { articleUrl, getArticles, getArticlesBySection, getFrontPage } from '../lib/content'
+import { StoryCard, StoryLabel, StoryMeta, StoryRow } from '../components/story'
+import { articleUrl, getAdSlot, getArticlesBySection, getFrontPage } from '../lib/content'
 import { SITE } from '../lib/site'
 import { SECTIONS } from '../lib/taxonomy'
 
@@ -44,7 +44,8 @@ function Art({ src }: { src?: string }) {
 
 export default function HomePage() {
   const { lead, topStories, latest, editorsPicks, research } = getFrontPage()
-  const total = getArticles().length
+  const sidebarSlot = getAdSlot('sidebar')
+  const sidebarIsNewsletter = sidebarSlot.mode === 'house' && sidebarSlot.promo === 'newsletter'
 
   if (!lead) {
     // No published stories yet: the publication's promise, a way to subscribe and a way to contribute.
@@ -82,15 +83,19 @@ export default function HomePage() {
     )
   }
 
+  // Section bands below the fold: skip pieces already shown above. A section with two or more pieces left gets its own band;
+  // single leftovers are pooled into one "More from Byzantine Dispatch" band, so thin sections never look empty.
   const shown = new Set([lead.slug, ...topStories.map((a) => a.slug), ...latest.map((a) => a.slug), ...editorsPicks.map((a) => a.slug), research?.slug])
-  const grids = SECTIONS.filter((s) => s.slug !== 'news' && s.slug !== 'research')
+  const leftovers = SECTIONS.filter((s) => s.slug !== 'news' && s.slug !== 'research')
     .map((s) => ({ section: s, items: getArticlesBySection(s.slug).filter((a) => !shown.has(a.slug)).slice(0, 3) }))
-    .filter((g) => g.items.length > 0)
+  const grids = leftovers.filter((g) => g.items.length >= 2)
+  const more = leftovers.filter((g) => g.items.length === 1).flatMap((g) => g.items)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 6)
 
   return (
     <>
       <section className="hero" aria-label="Top stories">
-        <div className="wrap hero-grid">
+        <div className={topStories.length > 0 ? 'wrap hero-grid' : 'wrap hero-grid solo'}>
           <div className="lead">
             <div>
               <span className="eyebrow ruled"><StoryLabel article={lead} /></span>
@@ -101,9 +106,9 @@ export default function HomePage() {
             </div>
             <Art src={lead.image} />
           </div>
-          <div className="top-stories">
-            <span className="eyebrow ruled">Top stories</span>
-            {topStories.length > 0 ? (
+          {topStories.length > 0 && (
+            <div className="top-stories">
+              <span className="eyebrow ruled">Top stories</span>
               <ol>
                 {topStories.map((a) => (
                   <li key={a.slug}>
@@ -115,27 +120,29 @@ export default function HomePage() {
                   </li>
                 ))}
               </ol>
-            ) : (
-              <p className="meta" style={{ marginTop: 16 }}>More stories soon.</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
       <section className="band">
-        <div className="wrap cols cols-2">
-          <div>
-            <div className="band-head"><h2>Latest news</h2><span className="rule" /><Link href="/news">View all →</Link></div>
-            {latest.length > 0 ? latest.map((a) => <StoryRow key={a.slug} article={a} />) : <Empty title="No news yet" text="Reported news will appear here as it is published." />}
-          </div>
-          <div style={{ display: 'grid', gap: 26, alignContent: 'start' }}>
+        <div className={latest.length > 0 ? 'wrap cols cols-2' : 'wrap'}>
+          {latest.length > 0 && (
+            <div>
+              <div className="band-head"><h2>Latest news</h2><span className="rule" /><Link href="/news">View all →</Link></div>
+              {latest.map((a) => <StoryRow key={a.slug} article={a} />)}
+            </div>
+          )}
+          {/* Without news yet, these sit side by side instead of leaving an empty column */}
+          <div className={latest.length > 0 ? 'side-stack' : 'side-stack side-row'}>
             {editorsPicks.length > 0 && (
               <div>
                 <div className="band-head"><h2>Editor’s picks</h2><span className="rule" /></div>
                 <div style={{ display: 'grid', gap: 22 }}>{editorsPicks.map((a) => <StoryCard key={a.slug} article={a} standfirst={false} />)}</div>
               </div>
             )}
-            <AdSlot id="sidebar" stacked />
+            {/* Without the news column, a newsletter promo here would sit right above the newsletter band */}
+            {!(latest.length === 0 && sidebarIsNewsletter) && <AdSlot id="sidebar" stacked />}
             <div className="journal">
               <h2>Join our journal</h2>
               <p>Contribute articles, research and insights to Byzantine Dispatch.</p>
@@ -159,6 +166,15 @@ export default function HomePage() {
         </section>
       )}
 
+      {more.length > 0 && (
+        <section className="band" aria-labelledby="h-more">
+          <div className="wrap">
+            <div className="band-head"><h2 id="h-more">More from Byzantine Dispatch</h2><span className="rule" /></div>
+            <div className="cols cols-3">{more.map((a) => <StoryCard key={a.slug} article={a} />)}</div>
+          </div>
+        </section>
+      )}
+
       {grids.map(({ section, items }) => (
         <section key={section.slug} className="band" aria-labelledby={`h-${section.slug}`}>
           <div className="wrap">
@@ -169,13 +185,12 @@ export default function HomePage() {
       ))}
 
       <section className="band">
-        <div className="wrap cols cols-2">
-          <div>
+        <div className="wrap">
+          <div className="newsletter-band">
             <div className="band-head"><h2>The newsletter</h2><span className="rule" /></div>
             <p style={{ margin: '0 0 16px', font: '400 20px/1.45 var(--serif)', color: 'var(--on-dark-2)' }}>The week’s most important stories, research and perspectives, in one email.</p>
             <NewsletterForm />
           </div>
-          <div className="meta" style={{ alignSelf: 'end' }}>{total} {total === 1 ? 'story' : 'stories'} published</div>
         </div>
       </section>
       <Values />

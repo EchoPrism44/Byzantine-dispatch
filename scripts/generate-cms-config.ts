@@ -11,6 +11,8 @@ import path from 'node:path'
 import { FORMATS, SECTIONS, TOPICS } from '../lib/taxonomy.ts'
 
 const REPO = 'EchoPrism44/byzantine-dispatch'
+// Sign-in screen logo: the final emblem once it is added to public/brand, otherwise the placeholder favicon
+const logoUrl = fs.existsSync(path.join(process.cwd(), 'public', 'brand', 'emblem.svg')) ? '/brand/emblem.svg' : '/favicon.svg'
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://byzantine-dispatch.pages.dev').replace(/\/$/, '')
 
 const options = (items: { slug: string; name: string }[]) => items.map((i) => ({ label: i.name, value: i.slug }))
@@ -36,7 +38,7 @@ const config = {
   publish_mode: 'editorial_workflow',
   site_url: siteUrl,
   display_url: siteUrl,
-  logo_url: '/favicon.svg',
+  logo_url: logoUrl,
   media_folder: 'public/images/uploads',
   public_folder: '/images/uploads',
   slug: { encoding: 'ascii', clean_accents: true, sanitize_replacement: '-' },

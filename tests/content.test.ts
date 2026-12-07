@@ -74,7 +74,15 @@ describe('content queries (fixtures)', () => {
     expect(top).not.toContain('held-draft')
     expect(fp.editorsPicks.map((a) => a.slug)).toEqual(['featured-piece'])
     expect(fp.research?.slug).toBe('research-report')
-    for (const a of fp.latest) expect([fp.lead?.slug, ...top]).not.toContain(a.slug)
+  })
+
+  it('keeps Latest News chronological and independent of Top Stories', () => {
+    const fp = content.getFrontPage()
+    expect(fp.latest.map((a) => a.slug)).toEqual(['newest-news', 'featured-piece'])
+    // The same story may be both a Top Story and in Latest News
+    expect(fp.topStories.map((a) => a.slug)).toContain('newest-news')
+    const times = fp.latest.map((a) => Date.parse(a.date))
+    expect([...times].sort((a, b) => b - a)).toEqual(times)
   })
 
   it('builds article URLs from section and slug', () => {

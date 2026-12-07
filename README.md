@@ -20,7 +20,7 @@ An independent publication covering crypto, digital finance and emerging technol
 
 The front page and ads are edited under **Front page & advertising**:
 
-- **Front page:** the lead story, Top Stories (in order), Editor's Picks, featured research and the breaking-news bar. Any empty slot fills itself with the newest pieces.
+- **Front page:** the lead story, Top Stories (in order), Editor's Picks, featured research and the breaking-news bar. Any empty slot fills itself with the newest pieces. **Latest News** is always the newest news in date order, regardless of curation, so a Top Story can appear there too.
 - **Advertising slots:** five placements (below the header, sidebar, inside articles, between stories, above the footer). Each slot can be off, show our own promo (newsletter or *Submit your work*), or show a sponsor with an image, link and start/end dates. Sponsors are always labelled *Advertisement*.
 
 Useful details:
@@ -35,6 +35,8 @@ Useful details:
 | Mark sponsored content | Tick **Sponsored content** and name the sponsor. The article is labelled on every listing. |
 
 Each article gets SEO metadata, Open Graph and Twitter images, NewsArticle/Report structured data, a canonical URL, an entry in the sitemap and news sitemap, and appears in the main and section RSS feeds (`/rss.xml`, `/<section>/rss.xml`).
+
+**Launch with little content.** Nothing is padded or invented. Parts of the front page with nothing to show are left out: no Top Stories column with only one piece, no Latest News column before the first news story. Sections with a single piece are pooled into one *More from Byzantine Dispatch* band. An empty section or topic page shows a short notice and the latest real pieces from elsewhere, and it is kept out of search engines until it has content. The Topics page lists every subject, but only links the ones with published pieces.
 
 **Safety net.** The build stops if an article has an unknown author, section, format or topic, a bad or duplicate slug, a missing date, or an image without alt text. A broken entry fails on its pull request (CI) and never reaches the live site.
 
@@ -94,7 +96,7 @@ Drop files in and redeploy; the site picks them up automatically:
 
 | File | Used for |
 |---|---|
-| `public/brand/emblem.svg` | The emblem next to the wordmark (header, footer). Until it exists, a placeholder hexagon is shown. |
+| `public/brand/emblem.svg` | The emblem next to the wordmark (header, footer) and on the newsroom sign-in screen. Until it exists, a placeholder hexagon is shown. |
 | `public/brand/hero.jpg` | Front-page artwork before the first story is published. |
 | `public/favicon.svg` | Browser tab icon (currently a placeholder). |
 | Article thumbnails | Uploaded in the newsroom (stored in `public/images/uploads`). Use 1200 × 675 px, WebP or JPG. |

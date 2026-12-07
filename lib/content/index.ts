@@ -34,7 +34,7 @@ export const articleUrl = (a: Pick<Article, 'section' | 'slug'>) => `/${a.sectio
 
 /**
  * The front page, resolved: editors' choices first (content/homepage.json), filled with the latest
- * published pieces where a slot is empty. Each story appears once in lead + Top Stories.
+ * published pieces where a slot is empty. Each story appears once in lead + Top Stories; Latest News is chronological.
  */
 export function getFrontPage() {
   const config = source.homepage()
@@ -48,7 +48,8 @@ export function getFrontPage() {
   const topStories = [...chosenTop, ...articles.filter((a) => !used.has(a.slug) && !chosenTop.includes(a))].slice(0, 5)
   topStories.forEach((a) => used.add(a.slug))
   const editorsPicks = pick(config.editorsPicks).filter((a) => a.slug !== lead?.slug).slice(0, 4)
-  const latest = articles.filter((a) => a.section === 'news' || a.format === 'news').filter((a) => !used.has(a.slug)).slice(0, 8)
+  // Latest News is purely chronological and independent of curation: a Top Story can appear here too
+  const latest = articles.filter((a) => a.section === 'news' || a.format === 'news').slice(0, 8)
   const research = (config.featuredResearch && bySlug.get(config.featuredResearch)) || articles.find((a) => a.section === 'research' && a.slug !== lead?.slug)
   return {
     breaking: config.breaking.enabled && config.breaking.text ? config.breaking : undefined,

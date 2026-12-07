@@ -25,11 +25,6 @@ export default function ContributorsPage() {
       ) : (
         <div className="empty" style={{ margin: '32px 0' }}><h3>The first contributors are being published</h3><p>Profiles appear here as pieces go live.</p></div>
       )}
-      <div className="journal" style={{ margin: '0 0 48px' }}>
-        <h2>Write for Byzantine Dispatch</h2>
-        <p>Have research, an analysis or a fresh perspective? We welcome submissions from independent writers, researchers and analysts. No audience required.</p>
-        <Link href="/submit" className="btn btn-gold">Submit Your Work →</Link>
-      </div>
     </div>
   )
 }

@@ -14,14 +14,14 @@ export default function TopicsPage() {
         <h1>Topics</h1>
         <p>Subjects we cover across News, Markets, Research, Analysis, Technology, Opinion and Explainers.</p>
       </header>
-      <div className="cols cols-3" style={{ padding: '32px 0 48px', rowGap: 32 }}>
+      <div className="topic-groups">
         {groups.map((g) => (
           <section key={g}>
             <div className="band-head"><h2>{g}</h2><span className="rule" /></div>
             <ul className="chip-list">
               {TOPICS.filter((t) => t.group === g).map((t) => {
                 const n = getArticlesByTopic(t.slug).length
-                return <li key={t.slug}><Link href={`/topics/${t.slug}`}>{t.name}{n > 0 && <span className="mono"> {n}</span>}</Link></li>
+                return <li key={t.slug}>{n > 0 ? <Link href={`/topics/${t.slug}`}>{t.name}<span className="mono"> {n}</span></Link> : <span className="muted" title="Nothing published on this topic yet">{t.name}</span>}</li>
               })}
             </ul>
           </section>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AdSlot } from '../../components/ad-slot'
+import { LatestElsewhere } from '../../components/latest-elsewhere'
 import { Empty, StoryRow } from '../../components/story'
 import { getArticlesBySection } from '../../lib/content'
 import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
@@ -38,7 +39,10 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
       <div className="listing">
         <div>
           {articles.length === 0 ? (
-            <Empty title={`No ${section.name.toLowerCase()} published yet`} text="New pieces will appear here as soon as they are published. Subscribe to the newsletter to hear first." />
+            <>
+              <Empty title={`No ${section.name.toLowerCase()} published yet`} text="New pieces will appear here as soon as they are published. Subscribe to the newsletter to hear first." />
+              <LatestElsewhere />
+            </>
           ) : (
             articles.map((a, i) => (
               <div key={a.slug}>
