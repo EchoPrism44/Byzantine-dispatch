@@ -1,0 +1,7 @@
+{
+  "header": { "mode": "off" },
+  "sidebar": { "mode": "house", "promo": "newsletter" },
+  "inArticle": { "mode": "house", "promo": "newsletter" },
+  "feed": { "mode": "house", "promo": "submit" },
+  "footer": { "mode": "house", "promo": "submit" }
+}

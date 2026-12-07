@@ -1,0 +1,25 @@
+name: Scheduled publish
+
+# Articles with a future publication date go live on the first build after that time.
+# This rebuilds the site on Cloudflare Pages every day so scheduled pieces appear without anyone pushing.
+on:
+  schedule:
+    - cron: '17 5 * * *' # 05:17 UTC daily
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then
+            echo "CF_DEPLOY_HOOK secret not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK" > /dev/null
+          echo "Rebuild requested."

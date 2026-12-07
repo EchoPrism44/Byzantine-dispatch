@@ -1,0 +1,56 @@
+import Link from 'next/link'
+import { SITE } from '../lib/site'
+import { SECTIONS } from '../lib/taxonomy'
+import { AdSlot } from './ad-slot'
+import { Brand } from './brand'
+
+const PUBLICATION = [
+  { href: '/about', name: 'About' },
+  { href: '/contributors', name: 'Contributors' },
+  { href: '/submit', name: 'Submit your work' },
+  { href: '/newsletter', name: 'Newsletter' },
+  { href: '/topics', name: 'Topics' },
+  { href: '/contact', name: 'Contact' },
+]
+const STANDARDS = [
+  { href: '/editorial-standards', name: 'Editorial standards' },
+  { href: '/research-methodology', name: 'Research methodology' },
+  { href: '/corrections', name: 'Corrections' },
+  { href: '/ai-policy', name: 'AI policy' },
+  { href: '/advertising-disclosure', name: 'Advertising disclosure' },
+  { href: '/privacy', name: 'Privacy' },
+  { href: '/terms', name: 'Terms' },
+  { href: '/disclaimer', name: 'Disclaimer' },
+]
+
+export function SiteFooter() {
+  return (
+    <>
+      <AdSlot id="footer" />
+      <footer className="site-footer">
+        <div className="wrap footer-grid">
+          <div>
+            <Brand />
+            <p>{SITE.description}</p>
+          </div>
+          <div>
+            <h2>Sections</h2>
+            <ul>{SECTIONS.map((s) => <li key={s.slug}><Link href={`/${s.slug}`}>{s.name}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2>Publication</h2>
+            <ul>{PUBLICATION.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
+          </div>
+          <div>
+            <h2>Standards</h2>
+            <ul>{STANDARDS.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
+          </div>
+        </div>
+        <div className="wrap footer-legal">
+          <span>© {new Date().getFullYear()} {SITE.name}. Journalism and research only; nothing published here is financial advice.</span>
+          <span><a href="/rss.xml">RSS</a></span>
+        </div>
+      </footer>
+    </>
+  )
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { AdSlot } from '../../components/ad-slot'
+import { Empty, StoryRow } from '../../components/story'
+import { getArticlesBySection } from '../../lib/content'
+import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
+
+export const dynamicParams = false
+export function generateStaticParams() {
+  return SECTIONS.map((s) => ({ section: s.slug }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ section: string }> }): Promise<Metadata> {
+  const section = getSection((await params).section)
+  if (!section) return {}
+  const empty = getArticlesBySection(section.slug).length === 0
+  return {
+    title: section.name,
+    description: section.description,
+    alternates: { canonical: `/${section.slug}`, types: { 'application/rss+xml': [{ url: `/${section.slug}/rss.xml`, title: section.name }] } },
+    robots: empty ? { index: false, follow: true } : undefined, // don't index empty archives
+  }
+}
+
+export default async function SectionPage({ params }: { params: Promise<{ section: string }> }) {
+  const section = getSection((await params).section)
+  if (!section) notFound()
+  const articles = getArticlesBySection(section.slug)
+  const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t.slug)))
+  return (
+    <div className="wrap">
+      <header className="page-head">
+        <span className="eyebrow ruled">Section</span>
+        <h1>{section.name}</h1>
+        <p>{section.description}</p>
+      </header>
+      <div className="listing">
+        <div>
+          {articles.length === 0 ? (
+            <Empty title={`No ${section.name.toLowerCase()} published yet`} text="New pieces will appear here as soon as they are published. Subscribe to the newsletter to hear first." />
+          ) : (
+            articles.map((a, i) => (
+              <div key={a.slug}>
+                <StoryRow article={a} />
+                {i === 5 && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
+              </div>
+            ))
+          )}
+        </div>
+        <aside>
+          {topics.length > 0 && (
+            <div>
+              <div className="band-head"><h2>Topics</h2><span className="rule" /></div>
+              <ul className="chip-list">{topics.map((t) => <li key={t.slug}><Link href={`/topics/${t.slug}`}>{t.name}</Link></li>)}</ul>
+            </div>
+          )}
+          <AdSlot id="sidebar" stacked />
+          <p className="meta"><a href={`/${section.slug}/rss.xml`}>RSS feed for {section.name}</a></p>
+        </aside>
+      </div>
+    </div>
+  )
+}
