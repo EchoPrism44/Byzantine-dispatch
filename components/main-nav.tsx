@@ -18,7 +18,7 @@ export function MainNav() {
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined)
   return (
     <nav className="main-nav" aria-label="Sections">
-      <ul className="wrap">
+      <ul>
         {SECTIONS.map((s) => (
           <li key={s.slug}><Link href={`/${s.slug}`} aria-current={current(`/${s.slug}`)}>{s.name}</Link></li>
         ))}

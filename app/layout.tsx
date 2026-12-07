@@ -5,7 +5,7 @@ import { SiteHeader } from '../components/site-header'
 import { SITE } from '../lib/site'
 import './globals.css'
 
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'], display: 'swap', variable: '--font-serif-src' })
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600', '700'], style: ['normal', 'italic'], display: 'swap', variable: '--font-serif-src' })
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans-src' })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-mono-src' })
 

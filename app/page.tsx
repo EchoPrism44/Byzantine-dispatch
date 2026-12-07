@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { AdSlot } from '../components/ad-slot'
-import { Emblem } from '../components/brand'
+import { Brand, Emblem } from '../components/brand'
 import { NewsletterForm } from '../components/newsletter-form'
-import { StoryCard, StoryLabel, StoryMeta, StoryRow, sectionArt } from '../components/story'
+import { HeadlineRow, MiniRow, StoryCard, StoryLabel, StoryMeta, StoryRow, sectionArt } from '../components/story'
 import { articleUrl, getAdSlot, getArticlesBySection, getFrontPage } from '../lib/content'
 import { SECTIONS } from '../lib/taxonomy'
 
@@ -10,10 +10,10 @@ import { SECTIONS } from '../lib/taxonomy'
 const HERO_ART = '/brand/art/hero.webp'
 
 const VALUES = [
-  { title: 'Real authors', text: 'Every piece carries a byline.', icon: <path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z" /> },
-  { title: 'Editorial integrity', text: 'Fact-checked. Well sourced.', icon: <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4" /> },
-  { title: 'Open submissions', text: 'New voices welcome.', icon: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" /> },
-  { title: 'Deeper context', text: 'More than headlines.', icon: <path d="m12 3 9 6-9 12L3 9l9-6Zm-9 6h18M12 3v18" /> },
+  { title: 'Real Authors', text: 'Every piece carries a byline.', icon: <path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z" /> },
+  { title: 'Editorial Integrity', text: 'Fact-checked. Well sourced.', icon: <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4" /> },
+  { title: 'Open Submissions', text: 'New voices welcome.', icon: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" /> },
+  { title: 'Deeper Context', text: 'More than headlines.', icon: <path d="m12 3 9 6-9 12L3 9l9-6Zm-9 6h18M12 3v18" /> },
 ]
 
 function Values() {
@@ -26,6 +26,7 @@ function Values() {
             <div><strong>{v.title}</strong><span>{v.text}</span></div>
           </li>
         ))}
+        <li className="values-brand"><Brand variant="footer" /></li>
       </ul>
     </section>
   )
@@ -90,9 +91,7 @@ export default function HomePage() {
               <span className="eyebrow ruled">The Intersection of Crypto, Capital &amp; Ideas</span>
               <h1>Beyond the Noise.<br />Beneath the Surface.</h1>
               <p className="hero-standfirst">Independent journalism, original research and perspectives on the evolving digital economy. The first edition is in preparation.</p>
-              <div className="actions">
-                <Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link>
-              </div>
+              <div className="actions"><Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link></div>
             </div>
           </div>
         </section>
@@ -114,9 +113,24 @@ export default function HomePage() {
     )
   }
 
-  // Section bands below the fold: skip pieces already shown above. A section with two or more pieces left gets its own band;
-  // single leftovers are pooled into one "More from Byzantine Dispatch" band, so thin sections never look empty.
-  const shown = new Set([lead.slug, ...topStories.map((a) => a.slug), ...latest.map((a) => a.slug), ...editorsPicks.map((a) => a.slug), research?.slug])
+  // The front band under the hero, as in the blueprint: Latest News, Research, Opinion and the journal invitation.
+  // Each column appears only when it has something to show; nothing is repeated between columns.
+  const shown = new Set<string>([lead.slug])
+  const take = <T extends { slug: string }>(items: T[], n: number) => {
+    const out = items.filter((a) => !shown.has(a.slug)).slice(0, n)
+    out.forEach((a) => shown.add(a.slug))
+    return out
+  }
+  if (research) shown.add(research.slug)
+  const front = take(latest, 4)
+  const researchCol = take(getArticlesBySection('research'), 2)
+  const opinionCol = take(getArticlesBySection('opinion'), 1)
+  const columns = [front.length > 0 && 'latest', researchCol.length > 0 && 'research', opinionCol.length > 0 && 'opinion', 'journal'].filter(Boolean) as string[]
+  const widths: Record<string, string> = { latest: '1.3fr', research: '1.25fr', opinion: '1fr', journal: '0.85fr' }
+
+  const picks = take(editorsPicks, 3)
+  topStories.forEach((a) => shown.add(a.slug))
+  // Section bands further down: a section with two or more unseen pieces gets its own band; single leftovers are pooled.
   const leftovers = SECTIONS.filter((s) => s.slug !== 'news' && s.slug !== 'research')
     .map((s) => ({ section: s, items: getArticlesBySection(s.slug).filter((a) => !shown.has(a.slug)).slice(0, 3) }))
   const grids = leftovers.filter((g) => g.items.length >= 2)
@@ -134,11 +148,41 @@ export default function HomePage() {
             <span className="eyebrow ruled"><StoryLabel article={lead} /></span>
             <h1><Link href={articleUrl(lead)}>{lead.title}</Link></h1>
             {lead.standfirst && <p className="hero-standfirst">{lead.standfirst}</p>}
-            <StoryMeta article={lead} />
             <div className="actions"><Link href={articleUrl(lead)} className="btn btn-gold">Read the {lead.format === 'news' ? 'story' : lead.format} →</Link></div>
           </div>
         </div>
       </section>
+
+      <section className="front" aria-label="Latest">
+        <div className="wrap front-grid" style={{ gridTemplateColumns: columns.map((c) => `minmax(0, ${widths[c]})`).join(' ') }} data-cols={columns.length}>
+          {front.length > 0 && (
+            <div className="front-col">
+              <div className="band-head"><h2>Latest news</h2><span className="rule" /><Link href="/news">View all →</Link></div>
+              <StoryCard article={front[0]} />
+              {front.slice(1).map((a) => <HeadlineRow key={a.slug} article={a} />)}
+            </div>
+          )}
+          {researchCol.length > 0 && (
+            <div className="front-col">
+              <div className="band-head"><h2>Research</h2><span className="rule" /></div>
+              {researchCol.map((a) => <MiniRow key={a.slug} article={a} />)}
+            </div>
+          )}
+          {opinionCol.length > 0 && (
+            <div className="front-col">
+              <div className="band-head"><h2>Opinion</h2><span className="rule" /></div>
+              <StoryCard article={opinionCol[0]} />
+            </div>
+          )}
+          <div className="front-col side-stack">
+            <Journal />
+            {/* The Dispatch Briefing below already asks readers to subscribe, so a house newsletter promo is not repeated here */}
+            {!sidebarIsNewsletter && <AdSlot id="sidebar" stacked />}
+          </div>
+        </div>
+      </section>
+
+      <Values />
 
       {topStories.length > 0 && (
         <section className="top-stories" aria-labelledby="h-top">
@@ -160,29 +204,6 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="band">
-        <div className={latest.length > 0 ? 'wrap cols cols-2' : 'wrap'}>
-          {latest.length > 0 && (
-            <div>
-              <div className="band-head"><h2>Latest news</h2><span className="rule" /><Link href="/news">View all →</Link></div>
-              {latest.map((a) => <StoryRow key={a.slug} article={a} />)}
-            </div>
-          )}
-          {/* Without news yet, these sit side by side instead of leaving an empty column */}
-          <div className={latest.length > 0 ? 'side-stack' : 'side-stack side-row'}>
-            {editorsPicks.length > 0 && (
-              <div>
-                <div className="band-head"><h2>Editor’s picks</h2><span className="rule" /></div>
-                <div className="picks">{editorsPicks.map((a) => <StoryCard key={a.slug} article={a} standfirst={false} />)}</div>
-              </div>
-            )}
-            {/* The Dispatch Briefing below already asks readers to subscribe, so a house newsletter promo is not repeated here */}
-            {!sidebarIsNewsletter && <AdSlot id="sidebar" stacked />}
-            <Journal />
-          </div>
-        </div>
-      </section>
-
       {research && (
         <section className="research-feature" aria-label="Research">
           <div className="research-art" aria-hidden="true"><img src={research.image || sectionArt('research')} alt="" loading="lazy" /></div>
@@ -202,6 +223,17 @@ export default function HomePage() {
                 <Link href={articleUrl(research)} className="btn btn-gold">Read the research →</Link>
                 <Link href="/research" className="btn btn-line">All research</Link>
               </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {picks.length > 0 && (
+        <section className="band" aria-labelledby="h-picks">
+          <div className="wrap">
+            <div className="band-head"><h2 id="h-picks">Editor’s picks</h2><span className="rule" /></div>
+            <div className={picks.length === 1 ? 'more-solo' : picks.length === 2 ? 'cols cols-2 even' : 'cols cols-3'}>
+              {picks.length === 1 ? <StoryRow article={picks[0]} /> : picks.map((a) => <StoryCard key={a.slug} article={a} />)}
             </div>
           </div>
         </section>
@@ -228,7 +260,6 @@ export default function HomePage() {
       ))}
 
       <Briefing />
-      <Values />
     </>
   )
 }

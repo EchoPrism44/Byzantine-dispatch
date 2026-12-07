@@ -91,3 +91,28 @@ export function Empty({ title, text }: { title: string; text: string }) {
     </div>
   )
 }
+
+/** Thumbnail on the left, as in the blueprint's Research column. */
+export function MiniRow({ article }: { article: Article }) {
+  return (
+    <article className="mini-row">
+      <Thumb article={article} />
+      <div>
+        <StoryLabel article={article} />
+        <h3><Link href={articleUrl(article)}>{article.title}</Link></h3>
+        {article.standfirst && <p>{article.standfirst}</p>}
+        <StoryMeta article={article} showAuthor={false} />
+      </div>
+    </article>
+  )
+}
+
+/** A headline and its date only: the compact continuation of a column. */
+export function HeadlineRow({ article }: { article: Article }) {
+  return (
+    <article className="headline-row">
+      <h3><Link href={articleUrl(article)}>{article.title}</Link></h3>
+      <StoryMeta article={article} showAuthor={false} />
+    </article>
+  )
+}
