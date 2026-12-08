@@ -536,6 +536,9 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
   .page-hero-art { width: 100%; opacity: 0.35; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
 }
 
+/* Mosaic tiles faded in at the right edge behind story lists (subtle) */
+.listing { position: relative; isolation: isolate; }
+.listing::before { content: ''; position: absolute; z-index: -1; inset: -20px calc(-1 * var(--gutter)) -20px auto; width: 46%; background: url(/brand/art/mosaic-dark.svg) right center / cover no-repeat; opacity: 0.12; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); pointer-events: none; }
 /* Sidebar: a plain charcoal panel */
 .listing aside { align-self: start; padding: 22px; background: var(--charcoal); border: 1px solid var(--rule-dark); }
 .listing aside .house { background: transparent; border: 0; padding: 0; }
@@ -559,7 +562,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .thumb { position: relative; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 0; box-shadow: none; }
 .thumb > img { object-position: center top; }
 .thumb-art > img { filter: none; }
-.thumb-badge { position: absolute; top: -4%; left: -1.5%; display: grid; place-items: center; width: max(30px, 22%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #141012, var(--obsidian) 70%); border: 1px solid rgba(212, 175, 55, 0.8); box-shadow: 0 0 0 3px rgba(11, 11, 12, 0.55); }
+.thumb-badge { position: absolute; top: clamp(-6px, -4%, 0px); left: clamp(-3px, -1.5%, 0px); display: grid; place-items: center; width: clamp(30px, 22%, 56px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #141012, var(--obsidian) 70%); border: 1px solid rgba(212, 175, 55, 0.8); box-shadow: 0 0 0 3px rgba(11, 11, 12, 0.55); }
 .thumb-badge img { width: 58%; height: auto; transform: none !important; }
 .related .thumb { border-color: rgba(212, 175, 55, 0.45); }
 
@@ -638,3 +641,6 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 /* Three-column editorial grid under the lead piece */
 .section-grid { padding: 4px 0 28px; margin-bottom: 8px; border-bottom: 1px solid var(--rule-dark); }
 .section-grid .story h3 { font-size: 24px; }
+/* Large thumbnails: anchor the interim art low so the emblem printed in its top-left corner falls out of frame */
+.thumb { container-type: inline-size; }
+@container (min-width: 320px) { .thumb-art > img { object-position: center 70%; } }
