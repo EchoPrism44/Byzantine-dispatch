@@ -67,7 +67,7 @@ const config = {
         { name: 'editor', label: 'Editor', widget: 'relation', collection: 'authors', search_fields: ['name'], value_field: '{{slug}}', display_fields: ['name'], required: false },
         { name: 'date', label: 'Publication date', widget: 'datetime', format: 'YYYY-MM-DDTHH:mm:ssZ', hint: 'A future date schedules the article; it goes live on the first rebuild after that time.' },
         { name: 'updated', label: 'Updated', widget: 'datetime', format: 'YYYY-MM-DDTHH:mm:ssZ', required: false },
-        { name: 'image', label: 'Thumbnail', widget: 'image', required: false, hint: '1200 × 675 px (16:9), WebP or JPG, without the headline in the image.' },
+        { name: 'image', label: 'Thumbnail', widget: 'image', required: false, hint: '1200 × 675 px (16:9), WebP or JPG, without the headline in the image. Keep the main subject near the centre: on wide screens the top and bottom may be trimmed slightly.' },
         { name: 'imageAlt', label: 'Image description (alt text)', widget: 'string', required: false },
         { name: 'imageCredit', label: 'Image credit', widget: 'string', required: false },
         { name: 'featured', label: 'Featured', widget: 'boolean', default: false, hint: 'Candidate for the front-page lead when no lead is chosen.' },

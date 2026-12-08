@@ -334,7 +334,7 @@
           "label": "Thumbnail",
           "widget": "image",
           "required": false,
-          "hint": "1200 × 675 px (16:9), WebP or JPG, without the headline in the image."
+          "hint": "1200 × 675 px (16:9), WebP or JPG, without the headline in the image. Keep the main subject near the centre: on wide screens the top and bottom may be trimmed slightly."
         },
         {
           "name": "imageAlt",
