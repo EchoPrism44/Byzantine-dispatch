@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { StaticPage, pageMetadata } from '../../components/static-page'
 import { SubmissionForm } from '../../components/submission-form'
 
@@ -5,8 +6,18 @@ export const metadata = pageMetadata('submit')
 
 export default function SubmitPage() {
   return (
-    <StaticPage slug="submit" tone="dark">
-      <section className="form-panel">
+    <StaticPage
+      slug="submit"
+      tone="dark"
+      art="arc"
+      actions={
+        <>
+          <a href="#submission" className="btn btn-gold">Submit Your Work →</a>
+          <p className="hero-guidelines"><strong>Our guidelines.</strong> Read our <Link href="/editorial-standards">editorial standards</Link> before submitting.</p>
+        </>
+      }
+    >
+      <section className="form-panel" id="submission">
         <h2>Your submission</h2>
         <SubmissionForm />
       </section>

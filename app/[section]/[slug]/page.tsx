@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AdSlot } from '../../../components/ad-slot'
+import { CopyLink } from '../../../components/copy-link'
 import { Mdx, withInArticleSlot } from '../../../components/mdx'
 import { NewsletterForm } from '../../../components/newsletter-form'
 import { StoryCard, StoryLabel } from '../../../components/story'
@@ -81,7 +82,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
     <div className="on-ivory">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <article>
-        <header className="wrap article-head">
+        <header className={`wrap article-head${a.image ? '' : ' with-mosaic'}`}>
+          <div className="article-head-copy">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href={`/${section.slug}`}>{section.name}</Link>
           </nav>
@@ -97,6 +99,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
             {a.updated && a.updated.slice(0, 10) !== a.date.slice(0, 10) && <span className="mono">Updated {formatDate(a.updated)}</span>}
             <span>{a.readMinutes} min read</span>
           </div>
+          <div className="share" aria-label="Share this article">
+            <a className="share-btn" href={`https://x.com/intent/post?url=${encodeURIComponent(absoluteUrl(articleUrl(a)))}&text=${encodeURIComponent(a.title)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" title="Share on X">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" /></svg>
+            </a>
+            <a className="share-btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteUrl(articleUrl(a)))}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z" /></svg>
+            </a>
+            <CopyLink url={absoluteUrl(articleUrl(a))} />
+          </div>
+          </div>
+          {!a.image && <div className="article-mosaic" aria-hidden="true"><img src="/brand/art/article-mosaic.webp" alt="" /></div>}
           {a.image && (
             <figure className="hero-figure">
               <div className="frame"><img src={a.image} alt={a.imageAlt ?? ''} /></div>
@@ -112,7 +125,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
             )}
             {a.keyFindings.length > 0 && (
               <section className="key-findings" aria-labelledby="h-findings">
-                <h2 id="h-findings">{isResearch ? 'Key findings' : 'Key points'}</h2>
+                <h2 id="h-findings">{isResearch ? 'Key findings' : 'Key takeaways'}</h2>
                 <ul>{a.keyFindings.map((f) => <li key={f}>{f}</li>)}</ul>
               </section>
             )}

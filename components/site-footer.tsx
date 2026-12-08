@@ -4,7 +4,6 @@ import { SITE } from '../lib/site'
 import { SECTIONS } from '../lib/taxonomy'
 import { AdSlot } from './ad-slot'
 import { Brand } from './brand'
-import { FooterColumn } from './footer-column'
 import { HideOnPaths } from './hide-on-paths'
 
 const PUBLICATION = [
@@ -38,25 +37,23 @@ export function SiteFooter() {
       </HideOnPaths>
       <div className="bz-tess" aria-hidden="true" />
       <footer className="site-footer">
-        <div className="wrap footer-grid">
-          <div className="footer-about">
-            <Brand variant="footer" />
-            <p className="footer-tagline">{SITE.tagline}</p>
-            <p>{SITE.description}</p>
-          </div>
-          <FooterColumn title="Sections">
-            <ul>{SECTIONS.map((s) => <li key={s.slug}><Link href={`/${s.slug}`}>{s.name}</Link></li>)}</ul>
-          </FooterColumn>
-          <FooterColumn title="Publication">
-            <ul>{PUBLICATION.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
-          </FooterColumn>
-          <FooterColumn title="Standards">
-            <ul>{STANDARDS.map((l) => <li key={l.href}><Link href={l.href}>{l.name}</Link></li>)}</ul>
-          </FooterColumn>
+        <div className="wrap footer-main">
+          <Brand variant="footer" />
+          <span className="footer-rule" aria-hidden="true" />
+          <p className="footer-strap">The Intersection of Crypto, Capital &amp; Ideas.</p>
+          <nav className="footer-sections" aria-label="Sections">
+            {SECTIONS.map((s) => <Link key={s.slug} href={`/${s.slug}`}>{s.name}</Link>)}
+          </nav>
+          <a className="footer-icon" href="/rss.xml" aria-label="RSS feed" title="RSS feed">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" /><circle cx="6" cy="18" r="1.4" fill="currentColor" /></svg>
+          </a>
+        </div>
+        <div className="wrap footer-links">
+          <nav aria-label="Publication">{PUBLICATION.map((l) => <Link key={l.href} href={l.href}>{l.name}</Link>)}</nav>
+          <nav aria-label="Standards">{STANDARDS.map((l) => <Link key={l.href} href={l.href}>{l.name}</Link>)}</nav>
         </div>
         <div className="wrap footer-legal">
-          <span>© {new Date().getFullYear()} {SITE.name}. Journalism and research only; nothing published here is financial advice.</span>
-          <span><a href="/rss.xml">RSS</a></span>
+          <span>© {new Date().getFullYear()} {SITE.name}. {SITE.tagline} Journalism and research only; nothing published here is financial advice.</span>
         </div>
       </footer>
     </>

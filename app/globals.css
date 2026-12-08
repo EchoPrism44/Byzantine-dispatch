@@ -644,3 +644,75 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 /* Large thumbnails: anchor the interim art low so the emblem printed in its top-left corner falls out of frame */
 .thumb { container-type: inline-size; }
 @container (min-width: 320px) { .thumb-art > img { object-position: center 70%; } }
+
+/* ==========================================================================
+ * Blueprint pass: editorial serif titles, one artwork per page head, ivory sections,
+ * the article mosaic and share links, the curved-mosaic Submit head and a single-row footer.
+ * ========================================================================== */
+
+/* Titles: Cormorant, title case; Cinzel stays for the wordmark, navigation, buttons and small labels */
+.page-hero h1, .author-hero h1 { max-width: 18ch; font: 600 clamp(40px, 5vw, 64px)/1.04 var(--serif); letter-spacing: 0; text-transform: none; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ivory); filter: none; }
+.article-head h1 { font: 700 clamp(38px, 5vw, 64px)/1.04 var(--serif); letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.page-hero-copy { padding-block: 44px 38px; }
+.page-hero p { margin-top: 14px; }
+
+/* One artwork per page head */
+.page-hero--art-emblem .page-hero-art { top: 50%; right: 8%; width: 190px; height: auto; transform: translateY(-50%); object-fit: contain; opacity: 0.16; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4)); }
+.page-hero--art-lattice .page-hero-art { width: 46%; object-position: center; }
+.page-hero--art-globe .page-hero-art { width: 60%; object-position: center; }
+.page-hero--art-cubes .page-hero-art { width: 50%; object-position: right center; }
+.page-hero--art-bars .page-hero-art { width: 55%; object-position: right bottom; }
+.page-hero--art-arc .page-hero-art { width: 42%; object-position: left center; }
+.page-hero--art-mosaic .page-hero-art { width: 44%; object-position: right top; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
+@media (max-width: 760px) { .page-hero--art-emblem .page-hero-art { width: 110px; right: 6%; opacity: 0.12; } }
+
+/* Ivory page head and section (Analysis, Markets) */
+.page-hero--ivory { background: var(--ivory) url(/brand/art/opus-ivory.svg); background-size: 120px 120px; border-bottom-color: var(--rule-light); }
+.page-hero--ivory::before { display: none; }
+.page-hero--ivory h1 { color: var(--ink); }
+.page-hero--ivory p { color: var(--ink-2); }
+.section-ivory .story p, .section-ivory .story-row p, .section-ivory .meta, .section-ivory .empty { color: var(--ink-2); }
+.section-ivory .empty { border-color: var(--rule-light); }
+.section-ivory .empty h3, .section-ivory .band-head h2 { color: var(--ink); }
+.section-ivory .story-row { border-top-color: var(--rule-light); }
+.section-ivory .story:hover h3, .section-ivory .story-row:hover h3 { color: var(--burgundy); }
+.section-ivory .cols-3 > * + * { border-left-color: var(--rule-light); }
+.section-ivory .section-grid { border-bottom-color: var(--rule-light); }
+.section-ivory .listing .story-row::before { color: var(--burgundy); }
+.section-ivory .listing::before { background-image: url(/brand/art/mosaic-ivory.svg); opacity: 0.14; }
+.section-ivory .listing aside { background: var(--white); border-color: var(--rule-light); }
+.section-ivory .chip-list a { border-color: var(--rule-light); }
+.section-ivory .chip-list a:hover { border-color: var(--burgundy); color: var(--burgundy); }
+.section-ivory .band-head .rule { background: linear-gradient(90deg, rgba(107, 15, 26, 0.35), var(--rule-light)); }
+
+/* Article: mosaic beside the headline when there is no picture; share links; key takeaways */
+@media (min-width: 900px) {
+  .article-head.with-mosaic { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; align-items: center; }
+}
+.article-mosaic { padding: 6px; border: 1px solid rgba(212, 175, 55, 0.5); background: var(--white); }
+.article-mosaic img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+@media (max-width: 899px) { .article-mosaic { display: none; } }
+.share { display: flex; gap: 8px; margin-top: 18px; }
+.share-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--rule-light); border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.share-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
+.key-findings { border-top: 2px solid var(--gold); background: var(--white); }
+
+/* Newsletter and house boxes on ivory: a gold top rule */
+.on-ivory .house, .side-box { border-top: 3px solid var(--gold); }
+
+/* Submit head: guidelines line under the button */
+.hero-guidelines { margin: 18px 0 0; font-size: 15px; color: var(--on-dark-2); }
+.hero-guidelines a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Footer: one row of lockup, rule, strapline, sections and icon; a thin row of links; the legal line */
+.footer-main { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px; padding-block: 36px 26px; }
+.footer-rule { width: 1px; height: 52px; background: linear-gradient(transparent, var(--gold), transparent); }
+.footer-strap { margin: 0; font: italic 600 22px/1.2 var(--serif); color: #e8dcc0; }
+.footer-sections { display: flex; flex-wrap: wrap; margin-left: auto; font: 500 16px/1.6 var(--serif); }
+.footer-sections a + a::before { content: '·'; margin: 0 9px; color: var(--gold); }
+@media (min-width: 1240px) { .footer-main { flex-wrap: nowrap; } .footer-sections { flex-wrap: nowrap; white-space: nowrap; } .footer-icon { flex: none; } }
+.footer-sections a:hover, .footer-links a:hover { color: var(--gold); }
+.footer-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 50%; color: var(--gold); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 16px; border-top: 1px solid var(--rule-dark); font-size: 13px; color: var(--on-dark-2); }
+.footer-links nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 1100px) { .footer-rule { display: none; } .footer-sections { width: 100%; margin-left: 0; } }

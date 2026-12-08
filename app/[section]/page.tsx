@@ -1,4 +1,4 @@
-import { PageHero } from '../../components/page-hero'
+import { PageHero, type HeroArt, type HeroTone } from '../../components/page-hero'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -7,6 +7,17 @@ import { LatestElsewhere } from '../../components/latest-elsewhere'
 import { Empty, FeatureCard, StoryCard, StoryRow } from '../../components/story'
 import { getArticlesBySection } from '../../lib/content'
 import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
+
+/** Each section's page head, after the blueprint boards. Analysis and Markets read on ivory. */
+const SECTION_HERO: Record<string, { art: HeroArt; tone: HeroTone }> = {
+  news: { art: 'emblem', tone: 'dark' },
+  markets: { art: 'mosaic', tone: 'ivory' },
+  research: { art: 'bars', tone: 'dark' },
+  analysis: { art: 'mosaic', tone: 'ivory' },
+  technology: { art: 'globe', tone: 'dark' },
+  opinion: { art: 'bust', tone: 'dark' },
+  learn: { art: 'cubes', tone: 'dark' },
+}
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -34,9 +45,10 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const grid = rest.length >= 3 ? rest.slice(0, 3) : []
   const rows = rest.slice(grid.length)
   const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t.slug)))
+  const hero = SECTION_HERO[section.slug] ?? { art: 'emblem', tone: 'dark' }
   return (
-    <>
-      <PageHero eyebrow="Section" title={section.name} standfirst={section.description} />
+    <div className={hero.tone === 'ivory' ? 'on-ivory section-ivory' : undefined}>
+      <PageHero eyebrow="Section" title={section.name} standfirst={section.description} art={hero.art} tone={hero.tone} />
       <div className="wrap">
       <div className="listing">
         <div>
@@ -72,6 +84,6 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
         </aside>
       </div>
       </div>
-    </>
+    </div>
   )
 }
