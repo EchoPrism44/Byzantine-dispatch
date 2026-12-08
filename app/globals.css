@@ -769,3 +769,5 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 }
 .ad-open-copy b { font-weight: inherit; }
 @media (max-width: 639px) { .ad-open-copy .sz-desk { display: none; } }
+/* With no sponsor booked, the open sidebar space fills its column */
+.ad-open[data-slot='sidebar'] { max-width: none; }
