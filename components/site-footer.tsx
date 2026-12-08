@@ -26,7 +26,7 @@ const STANDARDS = [
 ]
 
 /** Pages that already carry the same call to action as a house promo (the home page has its own Join our journal box). */
-const PROMO_HOME = { submit: ['/', '/submit'], newsletter: ['/newsletter'] } as const
+const PROMO_HOME = { submit: ['/', '/submit'], newsletter: ['/newsletter'], advertise: ['/contact'] } as const
 
 export function SiteFooter() {
   const slot = getAdSlot('footer')

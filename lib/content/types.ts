@@ -69,7 +69,7 @@ export type HomepageConfig = {
 export type AdSlotId = 'header' | 'sidebar' | 'inArticle' | 'feed' | 'footer'
 export type AdSlotConfig =
   | { mode: 'off' }
-  | { mode: 'house'; promo: 'newsletter' | 'submit' }
+  | { mode: 'house'; promo: 'newsletter' | 'submit' | 'advertise' }
   | { mode: 'sponsor'; name: string; image: string; mobileImage?: string; alt: string; link: string; start?: string; end?: string }
 export type AdsConfig = Record<AdSlotId, AdSlotConfig>
 

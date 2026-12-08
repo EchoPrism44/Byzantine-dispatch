@@ -1,7 +1,22 @@
 {
-  "header": { "mode": "off" },
-  "sidebar": { "mode": "house", "promo": "newsletter" },
-  "inArticle": { "mode": "house", "promo": "newsletter" },
-  "feed": { "mode": "house", "promo": "submit" },
-  "footer": { "mode": "house", "promo": "submit" }
+  "header": {
+    "mode": "house",
+    "promo": "advertise"
+  },
+  "sidebar": {
+    "mode": "house",
+    "promo": "advertise"
+  },
+  "inArticle": {
+    "mode": "house",
+    "promo": "advertise"
+  },
+  "feed": {
+    "mode": "house",
+    "promo": "advertise"
+  },
+  "footer": {
+    "mode": "house",
+    "promo": "advertise"
+  }
 }

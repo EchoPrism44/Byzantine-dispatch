@@ -159,7 +159,7 @@ const config = {
             collapsed: true,
             fields: [
               { name: 'mode', label: 'Show', widget: 'select', options: [{ label: 'Nothing', value: 'off' }, { label: 'Our own promo', value: 'house' }, { label: 'Sponsor', value: 'sponsor' }], default: 'off' },
-              { name: 'promo', label: 'Promo (when “Our own promo”)', widget: 'select', options: [{ label: 'Newsletter', value: 'newsletter' }, { label: 'Submit your work', value: 'submit' }], required: false },
+              { name: 'promo', label: 'Promo (when “Our own promo”)', widget: 'select', options: [{ label: 'Newsletter', value: 'newsletter' }, { label: 'Submit your work', value: 'submit' }, { label: 'Advertise here (animated space)', value: 'advertise' }], required: false },
               { name: 'name', label: 'Sponsor name', widget: 'string', required: false },
               { name: 'image', label: 'Sponsor image', widget: 'image', required: false, hint: 'Header, footer and in-feed 970×90; sidebar and in-article 300×250.' },
               { name: 'mobileImage', label: 'Phone image', widget: 'image', required: false, hint: 'Optional, 320×100. Shown on phones in the header, footer and between-stories spaces; ignored in the sidebar and inside articles.' },
