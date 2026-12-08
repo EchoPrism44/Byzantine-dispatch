@@ -65,7 +65,7 @@ export function Thumb({ article }: { article: Article }) {
 /** The lead piece of a section: a wide picture inside a mosaic frame, the headline set over its dark side. */
 export function FeatureCard({ article }: { article: Article }) {
   return (
-    <article className="feature-card">
+    <article className={article.image ? 'feature-card has-photo' : 'feature-card'}>
       <img src={article.image || sectionArt(article.section, article.slug)} alt={article.image ? article.imageAlt ?? '' : ''} />
       <div className="feature-copy">
         <StoryLabel article={article} />

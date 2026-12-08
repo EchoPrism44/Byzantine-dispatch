@@ -772,3 +772,10 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 @media (max-width: 639px) { .ad-open-copy .sz-desk { display: none; } }
 /* With no sponsor booked, the open sidebar space fills its column */
 .ad-open[data-slot='sidebar'] { max-width: none; }
+/* Phones: an uploaded lead picture sits on top of the card, uncovered, with the headline below */
+@media (max-width: 600px) {
+  .feature-card.has-photo { min-height: 0; align-items: start; background: var(--obsidian-2, #121214); }
+  .feature-card.has-photo > img { position: static; aspect-ratio: 16 / 9; height: auto; object-position: center; border-bottom: 1px solid rgba(212, 175, 55, 0.35); }
+  .feature-card.has-photo::before { display: none; }
+  .feature-card.has-photo .feature-copy { padding: 22px 20px 26px; }
+}
