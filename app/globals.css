@@ -768,5 +768,4 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
   .ad-open .ad-frame::after { animation: none; display: none; }
 }
 .ad-open-copy b { font-weight: inherit; }
-.ad-open-copy .sz-phone { display: none; }
-@media (max-width: 639px) { .ad-open-copy .sz-desk { display: none; } .ad-open-copy .sz-phone { display: inline; } }
+@media (max-width: 639px) { .ad-open-copy .sz-desk { display: none; } }

@@ -69,7 +69,7 @@ function OpenSpace({ id }: { id: AdSlotId }) {
         </span>
         <span className="ad-open-copy">
           <strong>Your Brand Here</strong>
-          <span>{wide ? <><b className="sz-desk">970×90</b><b className="sz-phone">320×100</b></> : '300×250'} · Advertise with us →</span>
+          <span>{wide ? <b className="sz-desk">970×90 · </b> : '300×250 · '}Advertise with us →</span>
         </span>
       </Link>
     </div>
