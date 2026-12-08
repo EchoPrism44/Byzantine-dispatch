@@ -141,7 +141,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero" aria-label="Lead story">
+      <section className={lead.image ? 'hero has-photo' : 'hero'} aria-label="Lead story">
         <HeroArt src={lead.image || HERO_ART} own={Boolean(lead.image)} />
         <div className="wrap hero-inner">
           <div className="hero-copy">
