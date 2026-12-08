@@ -115,7 +115,7 @@ button, input, select, textarea { font: inherit; }
 .ad { margin: 0 auto; }
 .ad-label { display: block; font: 500 10px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 6px; }
 .ad-header { padding: 14px 0; border-bottom: 1px solid var(--rule-dark); }
-.ad-header .ad-box { min-height: 90px; }
+
 .ad-footer { padding: 16px 0 8px; }
 .ad-sponsor img { width: 100%; height: auto; }
 .house { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 18px 22px; border: 1px solid var(--rule-dark); background: var(--charcoal); }
@@ -716,3 +716,21 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 16px; border-top: 1px solid var(--rule-dark); font-size: 13px; color: var(--on-dark-2); }
 .footer-links nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 @media (max-width: 1100px) { .footer-rule { display: none; } .footer-sections { width: 100%; margin-left: 0; } }
+
+/* ── Advertising spaces, styled to the design ─────────────────────────── */
+.ad-label { font: 600 10px/1 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(212, 175, 55, 0.8); margin-bottom: 8px; }
+.on-ivory .ad-label, .section-ivory .ad-label { color: var(--burgundy); }
+.ad-sponsor { margin-inline: auto; padding: 10px; background: var(--charcoal); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 0; }
+.ad-sponsor .ad-label { text-align: center; }
+.on-ivory .ad-sponsor, .section-ivory .ad-sponsor { background: var(--white); border-color: var(--rule-light); border-top: 1px solid rgba(212, 175, 55, 0.55); }
+.ad-frame { display: block; position: relative; width: 100%; overflow: hidden; background: rgba(255, 255, 255, 0.03); }
+.on-ivory .ad-frame, .section-ivory .ad-frame { background: rgba(11, 11, 12, 0.03); }
+.ad-sponsor .ad-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ad-sponsor[data-slot='header'], .ad-sponsor[data-slot='footer'], .ad-sponsor[data-slot='feed'] { max-width: calc(970px + 22px); }
+.ad-sponsor[data-slot='header'] .ad-frame, .ad-sponsor[data-slot='footer'] .ad-frame, .ad-sponsor[data-slot='feed'] .ad-frame { aspect-ratio: 970 / 90; }
+.ad-sponsor[data-slot='sidebar'], .ad-sponsor[data-slot='inArticle'] { max-width: calc(300px + 22px); }
+.ad-sponsor[data-slot='sidebar'] .ad-frame, .ad-sponsor[data-slot='inArticle'] .ad-frame { aspect-ratio: 300 / 250; }
+.ad-sponsor { width: 100%; }
+.ad-sidebar, .ad-inArticle, .ad-feed { width: 100%; }
+.ad-inArticle { margin: 36px 0; }
+.ad-house .ad-label { text-align: left; }

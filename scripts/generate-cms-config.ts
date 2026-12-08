@@ -161,7 +161,7 @@ const config = {
               { name: 'mode', label: 'Show', widget: 'select', options: [{ label: 'Nothing', value: 'off' }, { label: 'Our own promo', value: 'house' }, { label: 'Sponsor', value: 'sponsor' }], default: 'off' },
               { name: 'promo', label: 'Promo (when “Our own promo”)', widget: 'select', options: [{ label: 'Newsletter', value: 'newsletter' }, { label: 'Submit your work', value: 'submit' }], required: false },
               { name: 'name', label: 'Sponsor name', widget: 'string', required: false },
-              { name: 'image', label: 'Sponsor image', widget: 'image', required: false, hint: 'Header/footer 970×90; sidebar and in-article 300×250.' },
+              { name: 'image', label: 'Sponsor image', widget: 'image', required: false, hint: 'Header, footer and in-feed 970×90; sidebar and in-article 300×250.' },
               { name: 'alt', label: 'Image description', widget: 'string', required: false },
               { name: 'link', label: 'Sponsor link', widget: 'string', required: false },
               { name: 'start', label: 'Start', widget: 'datetime', required: false },

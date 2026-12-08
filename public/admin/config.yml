@@ -800,7 +800,7 @@
                   "label": "Sponsor image",
                   "widget": "image",
                   "required": false,
-                  "hint": "Header/footer 970×90; sidebar and in-article 300×250."
+                  "hint": "Header, footer and in-feed 970×90; sidebar and in-article 300×250."
                 },
                 {
                   "name": "alt",
@@ -881,7 +881,7 @@
                   "label": "Sponsor image",
                   "widget": "image",
                   "required": false,
-                  "hint": "Header/footer 970×90; sidebar and in-article 300×250."
+                  "hint": "Header, footer and in-feed 970×90; sidebar and in-article 300×250."
                 },
                 {
                   "name": "alt",
@@ -962,7 +962,7 @@
                   "label": "Sponsor image",
                   "widget": "image",
                   "required": false,
-                  "hint": "Header/footer 970×90; sidebar and in-article 300×250."
+                  "hint": "Header, footer and in-feed 970×90; sidebar and in-article 300×250."
                 },
                 {
                   "name": "alt",
@@ -1043,7 +1043,7 @@
                   "label": "Sponsor image",
                   "widget": "image",
                   "required": false,
-                  "hint": "Header/footer 970×90; sidebar and in-article 300×250."
+                  "hint": "Header, footer and in-feed 970×90; sidebar and in-article 300×250."
                 },
                 {
                   "name": "alt",
@@ -1124,7 +1124,7 @@
                   "label": "Sponsor image",
                   "widget": "image",
                   "required": false,
-                  "hint": "Header/footer 970×90; sidebar and in-article 300×250."
+                  "hint": "Header, footer and in-feed 970×90; sidebar and in-article 300×250."
                 },
                 {
                   "name": "alt",

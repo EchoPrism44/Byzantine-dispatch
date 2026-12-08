@@ -16,14 +16,14 @@ export function AdSlot({ id, stacked = false }: { id: AdSlotId; stacked?: boolea
   if (slot.mode === 'off') return null
   const inner =
     slot.mode === 'sponsor' ? (
-      <div className="ad-box ad-sponsor">
+      <div className="ad-box ad-sponsor" data-slot={id}>
         <span className="ad-label">Advertisement</span>
-        <a href={slot.link} target="_blank" rel="sponsored noopener noreferrer">
+        <a className="ad-frame" href={slot.link} target="_blank" rel="sponsored noopener noreferrer">
           <img src={slot.image} alt={slot.alt || slot.name} loading="lazy" />
         </a>
       </div>
     ) : (
-      <div className="ad-box">
+      <div className="ad-box ad-house" data-slot={id}>
         <span className="ad-label">From the editors</span>
         <div className={`house ${stacked ? 'stack' : ''}`.trim()}>
           <div>
