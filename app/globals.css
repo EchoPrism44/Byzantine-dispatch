@@ -219,8 +219,9 @@ button, input, select, textarea { font: inherit; }
   .cols-2 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; }
   .cols-2 > * + * { padding-left: 36px; margin-left: 36px; border-left: 1px solid var(--rule-dark); }
   .cols-2.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-  .cols-3 > * + * { padding-left: 28px; margin-left: 28px; border-left: 1px solid var(--rule-dark); }
+  /* Equal columns: the dividers sit in the gaps instead of padding the 2nd and 3rd cards */
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 57px; }
+  .cols-3 > * + *::before { content: ''; position: absolute; top: 0; bottom: 0; left: -29px; border-left: 1px solid var(--rule-dark); }
 }
 .story { position: relative; display: grid; gap: 10px; align-content: start; }
 .story h3 { margin: 6px 0 0; font: 600 25px/1.15 var(--serif); }
@@ -676,7 +677,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .section-ivory .empty h3, .section-ivory .band-head h2 { color: var(--ink); }
 .section-ivory .story-row { border-top-color: var(--rule-light); }
 .section-ivory .story:hover h3, .section-ivory .story-row:hover h3 { color: var(--burgundy); }
-.section-ivory .cols-3 > * + * { border-left-color: var(--rule-light); }
+.section-ivory .cols-3 > * + *::before { border-left-color: var(--rule-light); }
 .section-ivory .section-grid { border-bottom-color: var(--rule-light); }
 .section-ivory .listing .story-row::before { color: var(--burgundy); }
 .section-ivory .listing::before { background-image: url(/brand/art/mosaic-ivory.svg); opacity: 0.14; }
