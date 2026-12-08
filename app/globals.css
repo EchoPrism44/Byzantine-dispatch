@@ -804,3 +804,11 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
   .hero.has-photo .hero-art img { -webkit-mask-image: none; mask-image: none; object-position: center; }
   .hero.has-photo .hero-inner { margin-top: 0; padding-block: 26px 40px; }
 }
+
+/* Labels in the brand's Roman capitals, without the decorative rules beside them */
+.eyebrow, .label, .breaking strong, .note-box strong, .article-foot h2, .side-box h2, .key-findings h2, .directory-role {
+  font-family: var(--display); font-weight: 600; letter-spacing: 0.12em;
+}
+.eyebrow { font-size: 14px; }
+.label { font-size: 13px; }
+.eyebrow.ruled::after, .band-head .rule { display: none; }
