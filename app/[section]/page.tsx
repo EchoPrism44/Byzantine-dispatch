@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AdSlot } from '../../components/ad-slot'
 import { LatestElsewhere } from '../../components/latest-elsewhere'
-import { Empty, FeatureCard, StoryRow } from '../../components/story'
+import { Empty, FeatureCard, StoryCard, StoryRow } from '../../components/story'
 import { getArticlesBySection } from '../../lib/content'
 import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
 
@@ -29,6 +29,10 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const section = getSection((await params).section)
   if (!section) notFound()
   const articles = getArticlesBySection(section.slug)
+  // Lead piece first; once there are at least three more, the next three sit in a three-column grid, then rows
+  const [lead, ...rest] = articles
+  const grid = rest.length >= 3 ? rest.slice(0, 3) : []
+  const rows = rest.slice(grid.length)
   const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t.slug)))
   return (
     <>
@@ -42,13 +46,18 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
               <LatestElsewhere />
             </>
           ) : (
-            articles.map((a, i) => (
-              i === 0 ? <FeatureCard key={a.slug} article={a} /> :
-              <div key={a.slug}>
-                <StoryRow article={a} />
-                {i === 5 && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
-              </div>
-            ))
+            <>
+              <FeatureCard article={lead} />
+              {grid.length > 0 && (
+                <div className="cols cols-3 section-grid">{grid.map((a) => <StoryCard key={a.slug} article={a} />)}</div>
+              )}
+              {rows.map((a, i) => (
+                <div key={a.slug}>
+                  <StoryRow article={a} />
+                  {1 + grid.length + i === 5 && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
+                </div>
+              ))}
+            </>
           )}
         </div>
         <aside>
