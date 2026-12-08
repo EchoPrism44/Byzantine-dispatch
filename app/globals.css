@@ -734,3 +734,8 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .ad-sidebar, .ad-inArticle, .ad-feed { width: 100%; }
 .ad-inArticle { margin: 36px 0; }
 .ad-house .ad-label { text-align: left; }
+.ad-frame picture { display: contents; }
+@media (max-width: 639px) {
+  .ad-sponsor.has-mobile { max-width: calc(320px + 22px); }
+  .ad-sponsor.has-mobile .ad-frame { aspect-ratio: 320 / 100; }
+}

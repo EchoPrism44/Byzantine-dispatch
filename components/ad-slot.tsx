@@ -11,15 +11,26 @@ const PROMOS = {
   submit: { title: 'Write for Byzantine Dispatch', text: 'Have research, analysis or a fresh perspective? We publish independent voices. No audience required.', href: '/submit', cta: 'Submit your work' },
 } as const
 
+const WIDE = new Set<AdSlotId>(['header', 'footer', 'feed'])
+
 export function AdSlot({ id, stacked = false }: { id: AdSlotId; stacked?: boolean }) {
   const slot = getAdSlot(id)
   if (slot.mode === 'off') return null
+  // Phone-sized (320×100) creative, only for the wide 970×90 spaces
+  const mobile = slot.mode === 'sponsor' && WIDE.has(id) ? slot.mobileImage : undefined
   const inner =
     slot.mode === 'sponsor' ? (
-      <div className="ad-box ad-sponsor" data-slot={id}>
+      <div className={`ad-box ad-sponsor${mobile ? ' has-mobile' : ''}`} data-slot={id}>
         <span className="ad-label">Advertisement</span>
         <a className="ad-frame" href={slot.link} target="_blank" rel="sponsored noopener noreferrer">
-          <img src={slot.image} alt={slot.alt || slot.name} loading="lazy" />
+          {mobile ? (
+            <picture>
+              <source media="(max-width: 639px)" srcSet={mobile} />
+              <img src={slot.image} alt={slot.alt || slot.name} loading="lazy" />
+            </picture>
+          ) : (
+            <img src={slot.image} alt={slot.alt || slot.name} loading="lazy" />
+          )}
         </a>
       </div>
     ) : (

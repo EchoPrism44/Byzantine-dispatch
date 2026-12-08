@@ -70,7 +70,7 @@ export type AdSlotId = 'header' | 'sidebar' | 'inArticle' | 'feed' | 'footer'
 export type AdSlotConfig =
   | { mode: 'off' }
   | { mode: 'house'; promo: 'newsletter' | 'submit' }
-  | { mode: 'sponsor'; name: string; image: string; alt: string; link: string; start?: string; end?: string }
+  | { mode: 'sponsor'; name: string; image: string; mobileImage?: string; alt: string; link: string; start?: string; end?: string }
 export type AdsConfig = Record<AdSlotId, AdSlotConfig>
 
 export type StaticPage = { slug: string; title: string; description?: string; updated?: string; body: string }
