@@ -1,5 +1,5 @@
 /**
- * The page head used across the site, from the design canvas: cracked gold texture, a faint Roman arcade,
+ * The page head used across the site: cracked gold (or red) texture,
  * the visored bust (or the lattice B on About) on the right, a carved Cinzel title in gold leaf and an ornament rule.
  */
 type Art = 'bust' | 'lattice' | 'none'
@@ -17,17 +17,18 @@ export function PageHero({
   title,
   standfirst,
   art = 'bust',
+  texture = 'gold',
   children,
 }: {
   eyebrow?: string
   title: string
   standfirst?: string
   art?: Art
+  texture?: 'gold' | 'red'
   children?: React.ReactNode
 }) {
   return (
-    <section className={`page-hero page-hero--${art}`}>
-      <span className="page-hero-arcade" aria-hidden="true" />
+    <section className={`page-hero page-hero--${art} page-hero--${texture}`}>
       {art === 'bust' && <img className="page-hero-art" src="/brand/art/bust.webp" alt="" aria-hidden="true" />}
       {art === 'lattice' && <img className="page-hero-art page-hero-lattice" src="/brand/art/lattice-b.webp" alt="" aria-hidden="true" />}
       <div className="wrap page-hero-copy">

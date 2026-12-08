@@ -9,7 +9,6 @@ export function SiteHeader() {
   const { breaking } = getFrontPage()
   return (
     <>
-      <div className="bz-tess" aria-hidden="true" />
       <header className="site-header">
         <div className="wrap header-row">
           <MobileDrawer />
