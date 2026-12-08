@@ -36,6 +36,8 @@ export function SiteFooter() {
       <HideOnPaths paths={slot.mode === 'house' ? [...PROMO_HOME[slot.promo]] : []}>
         <AdSlot id="footer" />
       </HideOnPaths>
+      <div className="bz-key" aria-hidden="true" />
+      <div className="bz-tess" aria-hidden="true" />
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div className="footer-about">

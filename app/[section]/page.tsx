@@ -1,9 +1,10 @@
+import { PageHero } from '../../components/page-hero'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AdSlot } from '../../components/ad-slot'
 import { LatestElsewhere } from '../../components/latest-elsewhere'
-import { Empty, StoryRow } from '../../components/story'
+import { Empty, FeatureCard, StoryRow } from '../../components/story'
 import { getArticlesBySection } from '../../lib/content'
 import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
 
@@ -30,12 +31,9 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const articles = getArticlesBySection(section.slug)
   const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t.slug)))
   return (
-    <div className="wrap">
-      <header className="page-head">
-        <span className="eyebrow ruled">Section</span>
-        <h1>{section.name}</h1>
-        <p>{section.description}</p>
-      </header>
+    <>
+      <PageHero eyebrow="Section" title={section.name} standfirst={section.description} />
+      <div className="wrap">
       <div className="listing">
         <div>
           {articles.length === 0 ? (
@@ -45,6 +43,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
             </>
           ) : (
             articles.map((a, i) => (
+              i === 0 ? <FeatureCard key={a.slug} article={a} /> :
               <div key={a.slug}>
                 <StoryRow article={a} />
                 {i === 5 && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
@@ -63,6 +62,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
           <p className="meta"><a href={`/${section.slug}/rss.xml`}>RSS feed for {section.name}</a></p>
         </aside>
       </div>
-    </div>
+      </div>
+    </>
   )
 }

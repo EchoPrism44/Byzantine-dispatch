@@ -34,24 +34,46 @@ export function StoryMeta({ article, showAuthor = true }: { article: Article; sh
 
 /**
  * Interim artwork (public/brand/art), used when a story has no image of its own, so a list never shows empty boxes.
- * Each motif is generic (temple, bust, lattice, city), never a coin or project logo, so it cannot imply a story's subject.
+ * These are the four thumbnail templates from the brand sheet: coin and candles, lattice diamond over the globe,
+ * the temple with rising mosaic bars, and the visored bust. Each section has a fitting default; news and
+ * explainers rotate through all four by slug, so neighbours differ. Research keeps its gold lattice.
  */
-const ART = ['news', 'markets', 'analysis', 'technology', 'opinion', 'learn'].map((name) => `/brand/art/${name}.webp`)
+const THUMBS = { btc: '/brand/art/thumb-btc.webp', eth: '/brand/art/thumb-eth.webp', temple: '/brand/art/thumb-temple.webp', bust: '/brand/art/thumb-bust.webp' }
+const SECTION_THUMB: Record<string, string> = { markets: THUMBS.btc, technology: THUMBS.eth, analysis: THUMBS.temple, opinion: THUMBS.bust }
+const ROTATION = [THUMBS.temple, THUMBS.eth, THUMBS.btc, THUMBS.bust]
 const RESEARCH_ART = '/brand/art/research.svg'
 
-/** Interim artwork for a story without an image: research gets the lattice; others a motif chosen by slug, so neighbours differ. */
+/** Interim artwork for a story without an image. */
 export function sectionArt(section: string, slug = '') {
   if (section === 'research') return RESEARCH_ART
+  if (SECTION_THUMB[section]) return SECTION_THUMB[section]
   let h = 0
   for (const ch of section + slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  return ART[h % ART.length]
+  return ROTATION[h % ROTATION.length]
 }
 
+/** Thumbnail in the brand-sheet template: square gold frame, with the emblem in a dark roundel at the top left. */
 export function Thumb({ article }: { article: Article }) {
   return (
     <div className={article.image ? 'thumb' : 'thumb thumb-art'} aria-hidden="true">
       <img src={article.image || sectionArt(article.section, article.slug)} alt="" loading="lazy" />
+      <span className="thumb-badge"><img src="/brand/emblem-small.svg" alt="" /></span>
     </div>
+  )
+}
+
+/** The lead piece of a section: a wide picture inside a mosaic frame, the headline set over its dark side. */
+export function FeatureCard({ article }: { article: Article }) {
+  return (
+    <article className="feature-card">
+      <img src={article.image || sectionArt(article.section, article.slug)} alt={article.image ? article.imageAlt ?? '' : ''} />
+      <div className="feature-copy">
+        <StoryLabel article={article} />
+        <h2><Link href={articleUrl(article)}>{article.title}</Link></h2>
+        {article.standfirst && <p>{article.standfirst}</p>}
+        <StoryMeta article={article} />
+      </div>
+    </article>
   )
 }
 

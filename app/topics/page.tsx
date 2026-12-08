@@ -1,3 +1,4 @@
+import { PageHero } from '../../components/page-hero'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getArticlesByTopic } from '../../lib/content'
@@ -8,12 +9,9 @@ export const metadata: Metadata = { title: 'Topics', description: 'Every subject
 export default function TopicsPage() {
   const groups = [...new Set(TOPICS.map((t) => t.group))]
   return (
-    <div className="wrap">
-      <header className="page-head">
-        <span className="eyebrow ruled">Topics</span>
-        <h1>Topics</h1>
-        <p>Subjects we cover across News, Markets, Research, Analysis, Technology, Opinion and Explainers.</p>
-      </header>
+    <>
+      <PageHero eyebrow="Directory" title="Topics" standfirst="Subjects we cover across News, Markets, Research, Analysis, Technology, Opinion and Explainers." />
+      <div className="wrap">
       <div className="topic-groups">
         {groups.map((g) => (
           <section key={g}>
@@ -27,6 +25,7 @@ export default function TopicsPage() {
           </section>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   )
 }

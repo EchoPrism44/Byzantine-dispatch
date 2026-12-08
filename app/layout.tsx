@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, IBM_Plex_Mono, Inter } from 'next/font/google'
+import { Cinzel, Cormorant_Garamond, IBM_Plex_Mono, Inter } from 'next/font/google'
 import { SiteFooter } from '../components/site-footer'
 import { SiteHeader } from '../components/site-header'
 import { SITE } from '../lib/site'
 import './globals.css'
 
 const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600', '700'], style: ['normal', 'italic'], display: 'swap', variable: '--font-serif-src' })
+const display = Cinzel({ subsets: ['latin'], weight: ['500', '600', '700'], display: 'swap', variable: '--font-display-src' })
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans-src' })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-mono-src' })
 
@@ -23,7 +24,7 @@ export const viewport: Viewport = { themeColor: '#0b0b0c', colorScheme: 'dark' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${serif.variable} ${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />

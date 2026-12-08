@@ -1,3 +1,4 @@
+import { PageHero } from '../../../components/page-hero'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { AdSlot } from '../../../components/ad-slot'
@@ -23,16 +24,14 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   if (!topic) notFound()
   const articles = getArticlesByTopic(topic.slug)
   return (
-    <div className="wrap">
-      <header className="page-head">
-        <span className="eyebrow ruled">Topic · {topic.group}</span>
-        <h1>{topic.name}</h1>
-        <p>News, research, analysis and explainers about {topic.name}.</p>
-      </header>
+    <>
+      <PageHero eyebrow={`Topic · ${topic.group}`} title={topic.name} standfirst={`News, research, analysis and explainers about ${topic.name}.`} />
+      <div className="wrap">
       <div className="listing">
         <div>{articles.length ? articles.map((a) => <StoryRow key={a.slug} article={a} />) : <><Empty title="Nothing here yet" text={`We haven’t published about ${topic.name} yet.`} /><LatestElsewhere /></>}</div>
         <aside><AdSlot id="sidebar" stacked /></aside>
       </div>
-    </div>
+      </div>
+    </>
   )
 }

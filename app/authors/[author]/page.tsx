@@ -22,22 +22,28 @@ export default async function AuthorPage({ params }: { params: Promise<{ author:
   const articles = getArticlesByAuthor(a.slug)
   const jsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: a.name, jobTitle: a.role, description: a.bio, url: absoluteUrl(`/authors/${a.slug}`), sameAs: a.links.map((l) => l.url) }
   return (
-    <div className="wrap">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <header className="author-head">
-        {a.image ? <img className="avatar" src={a.image} alt="" /> : <span className="avatar" aria-hidden="true">{a.name.charAt(0)}</span>}
+      <section className="author-hero">
+        <img className="page-hero-art" src="/brand/art/bust.webp" alt="" aria-hidden="true" />
+        <div className="wrap author-head">
+        {a.image ? <img className="avatar ring" src={a.image} alt="" /> : <span className="avatar ring" aria-hidden="true">{a.name.charAt(0)}</span>}
         <div>
           {a.role && <span className="eyebrow">{a.role}</span>}
           <h1>{a.name}</h1>
           {a.bio && <p>{a.bio}</p>}
-          {a.expertise.length > 0 && <p className="meta" style={{ marginTop: 10 }}>Expertise: {a.expertise.join(' · ')}</p>}
+          {a.expertise.length > 0 && <p className="meta" style={{ marginTop: 10 }}><span>Expertise: {a.expertise.join(' · ')}</span></p>}
           {a.links.length > 0 && <div className="author-links">{a.links.map((l) => <a key={l.url} href={l.url} rel="me noopener noreferrer" target="_blank">{l.label}</a>)}</div>}
-          {a.disclosures && <p className="meta" style={{ marginTop: 10 }}>Disclosures: {a.disclosures}</p>}
+          {a.disclosures && <p className="meta" style={{ marginTop: 10 }}><span>Disclosures: {a.disclosures}</span></p>}
         </div>
-      </header>
-      <div className="listing">
-        <div>{articles.length ? articles.map((x) => <StoryRow key={x.slug} article={x} />) : <Empty title="No published work yet" text="Pieces by this author will appear here." />}</div>
+        </div>
+      </section>
+      <div className="wrap">
+        <div className="band-head author-articles"><h2>Articles</h2><span className="rule" /></div>
+        <div className="listing listing-full">
+          <div>{articles.length ? articles.map((x) => <StoryRow key={x.slug} article={x} />) : <Empty title="No published work yet" text="Pieces by this author will appear here." />}</div>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -1,3 +1,4 @@
+import { PageHero } from '../../components/page-hero'
 import type { Metadata } from 'next'
 import { SearchBox } from '../../components/search-box'
 
@@ -5,12 +6,11 @@ export const metadata: Metadata = { title: 'Search', description: 'Search Byzant
 
 export default function SearchPage() {
   return (
-    <div className="wrap">
-      <header className="page-head">
-        <span className="eyebrow ruled">Search</span>
-        <h1>Search</h1>
-      </header>
+    <>
+      <PageHero title="Search" standfirst="Every story, report and essay we have published." />
+      <div className="wrap">
       <SearchBox />
-    </div>
+      </div>
+    </>
   )
 }
