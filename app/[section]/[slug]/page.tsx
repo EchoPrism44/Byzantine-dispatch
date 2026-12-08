@@ -6,7 +6,7 @@ import { CopyLink } from '../../../components/copy-link'
 import { Mdx, withInArticleSlot } from '../../../components/mdx'
 import { NewsletterForm } from '../../../components/newsletter-form'
 import { StoryCard, StoryLabel } from '../../../components/story'
-import { articleUrl, formatDate, getAdSlot, getArticles, getAuthor, getRelated } from '../../../lib/content'
+import { articleUrl, formatDateTime, getAdSlot, getArticles, getAuthor, getRelated } from '../../../lib/content'
 import { SITE, absoluteUrl } from '../../../lib/site'
 import { getSection, getTopic } from '../../../lib/taxonomy'
 
@@ -94,9 +94,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
             {authors.length > 0 && (
               <span>By {authors.map((p, i) => <span key={p.slug}>{i > 0 && (i === authors.length - 1 ? ' and ' : ', ')}<Link href={`/authors/${p.slug}`}>{p.name}</Link></span>)}</span>
             )}
-            {editor && <span>Edited by <Link href={`/authors/${editor.slug}`}>{editor.name}</Link></span>}
-            <span className="mono">Published {formatDate(a.date)}</span>
-            {a.updated && a.updated.slice(0, 10) !== a.date.slice(0, 10) && <span className="mono">Updated {formatDate(a.updated)}</span>}
+            {editor && !a.authors.includes(editor.slug) && <span>Edited by <Link href={`/authors/${editor.slug}`}>{editor.name}</Link></span>}
+            <span>Published <time dateTime={a.date}>{formatDateTime(a.date)}</time></span>
+            {a.updated && a.updated.slice(0, 10) !== a.date.slice(0, 10) && <span>Updated <time dateTime={a.updated}>{formatDateTime(a.updated)}</time></span>}
             <span>{a.readMinutes} min read</span>
           </div>
           <div className="share" aria-label="Share this article">
@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
           )}
         </header>
 
-        <div className="wrap article-grid">
+        <div className={`wrap article-grid${['research', 'analysis', 'opinion', 'learn'].includes(a.section) ? ' has-dropcap' : ''}`}>
           <div>
             {a.sponsored && (
               <p className="sponsored-box"><strong>Sponsored{a.sponsor ? ` by ${a.sponsor}` : ''}.</strong> This content was paid for and is not independent Byzantine Dispatch journalism. <Link href="/advertising-disclosure">Our advertising policy</Link>.</p>

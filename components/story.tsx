@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { articleUrl, formatDate, getAuthor, type Article } from '../lib/content'
 import { getFormat, getSection } from '../lib/taxonomy'
+import { TimeAgo } from './time-ago'
 
 /** "Research · Report" style label: section, plus the format when it differs. */
 export function StoryLabel({ article }: { article: Article }) {
@@ -26,7 +27,7 @@ export function StoryMeta({ article, showAuthor = true }: { article: Article; sh
           ))}
         </span>
       )}
-      <time className="mono" dateTime={article.date}>{formatDate(article.date)}</time>
+      <TimeAgo date={article.date} label={formatDate(article.date)} />
       <span>{article.readMinutes} min read</span>
     </div>
   )

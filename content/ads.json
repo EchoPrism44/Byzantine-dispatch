@@ -8,15 +8,12 @@
     "promo": "advertise"
   },
   "inArticle": {
-    "mode": "house",
-    "promo": "advertise"
+    "mode": "off"
   },
   "feed": {
-    "mode": "house",
-    "promo": "advertise"
+    "mode": "off"
   },
   "footer": {
-    "mode": "house",
-    "promo": "advertise"
+    "mode": "off"
   }
 }

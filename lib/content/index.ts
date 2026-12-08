@@ -79,6 +79,13 @@ export function getRelated(article: Article, limit = 3): Article[] {
     .map(({ a }) => a)
 }
 
+/** "1 Dec 2026, 14:20 UTC" when the date carries a time, otherwise just the date. */
+export function formatDateTime(date: string): string {
+  if (date.length <= 10) return formatDate(date)
+  const time = new Date(date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
+  return `${formatDate(date)}, ${time} UTC`
+}
+
 export function formatDate(date: string): string {
   const d = new Date(date.length <= 10 ? `${date}T12:00:00Z` : date)
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })

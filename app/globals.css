@@ -600,7 +600,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 
 .article-head > * { position: relative; z-index: 1; }
 
-.article-grid .prose > p:first-of-type::first-letter { float: left; margin: 6px 12px 0 0; font: 700 5.2em/0.8 var(--display); color: var(--burgundy); text-shadow: 2px 2px 0 rgba(212, 175, 55, 0.5); }
+.article-grid.has-dropcap .prose > p:first-of-type::first-letter { float: left; margin: 6px 12px 0 0; font: 700 5.2em/0.8 var(--display); color: var(--burgundy); text-shadow: 2px 2px 0 rgba(212, 175, 55, 0.5); }
 .key-findings { border-left: 0; border-top: 3px solid var(--burgundy); box-shadow: inset 0 -1px 0 var(--rule-light); }
 .key-findings h2 { font: 700 14px/1 var(--display); letter-spacing: 0.14em; }
 .key-findings ul { list-style: none; padding-left: 0; }
@@ -812,3 +812,12 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .eyebrow { font-size: 14px; }
 .label { font-size: 13px; }
 .eyebrow.ruled::after, .band-head .rule { display: none; }
+
+/* Newsroom pass: lead byline under the standfirst; the contributor invitation as a slim band below the news */
+.hero .meta { margin-top: 4px; color: var(--on-dark); }
+.journal-compact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 32px; padding: 24px 28px; }
+.journal-compact .eyebrow { grid-column: 1 / -1; }
+.journal-compact h2 { margin: 0; font-size: 24px; }
+.journal-compact p { grid-column: 1; margin: 0; }
+.journal-compact .btn { grid-column: 2; grid-row: 2 / span 2; }
+@media (max-width: 700px) { .journal-compact { grid-template-columns: 1fr; } .journal-compact .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; } }

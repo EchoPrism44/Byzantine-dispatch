@@ -64,9 +64,9 @@ function Briefing() {
   )
 }
 
-function Journal() {
+function Journal({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="journal">
+    <div className={compact ? 'journal journal-compact' : 'journal'}>
       <span className="eyebrow">Join our journal</span>
       <h2>Write for Byzantine Dispatch</h2>
       <p>Contribute articles, research and insights. Every published contributor has a permanent author page.</p>
@@ -125,7 +125,8 @@ export default function HomePage() {
   const front = take(latest, 4)
   const researchCol = take(getArticlesBySection('research'), 2)
   const opinionCol = take(getArticlesBySection('opinion'), 1)
-  const columns = [front.length > 0 && 'latest', researchCol.length > 0 && 'research', opinionCol.length > 0 && 'opinion', 'journal'].filter(Boolean) as string[]
+  const showSideAd = sidebarSlot.mode !== 'off' && !sidebarIsNewsletter
+  const columns = [front.length > 0 && 'latest', researchCol.length > 0 && 'research', opinionCol.length > 0 && 'opinion', showSideAd && 'journal'].filter(Boolean) as string[]
   const widths: Record<string, string> = { latest: '1.3fr', research: '1.25fr', opinion: '1fr', journal: '0.85fr' }
 
   const picks = take(editorsPicks, 3)
@@ -148,7 +149,7 @@ export default function HomePage() {
             <span className="eyebrow ruled"><StoryLabel article={lead} /></span>
             <h1><Link href={articleUrl(lead)}>{lead.title}</Link></h1>
             {lead.standfirst && <p className="hero-standfirst">{lead.standfirst}</p>}
-            <div className="actions"><Link href={articleUrl(lead)} className="btn btn-gold">Read the {lead.format === 'news' ? 'story' : lead.format} →</Link></div>
+            <StoryMeta article={lead} />
           </div>
         </div>
       </section>
@@ -174,15 +175,13 @@ export default function HomePage() {
               <StoryCard article={opinionCol[0]} />
             </div>
           )}
-          <div className="front-col side-stack">
-            <Journal />
-            {/* The Dispatch Briefing below already asks readers to subscribe, so a house newsletter promo is not repeated here */}
-            {!sidebarIsNewsletter && <AdSlot id="sidebar" stacked />}
-          </div>
+          {showSideAd && (
+            <div className="front-col side-stack">
+              <AdSlot id="sidebar" stacked />
+            </div>
+          )}
         </div>
       </section>
-
-      <Values />
 
       {topStories.length > 0 && (
         <section className="top-stories" aria-labelledby="h-top">
@@ -227,6 +226,11 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* The invitation to contribute sits below the news, not above it */}
+      <section className="band" aria-label="Write for us">
+        <div className="wrap"><Journal compact /></div>
+      </section>
 
       {picks.length > 0 && (
         <section className="band" aria-labelledby="h-picks">
