@@ -567,7 +567,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .related .thumb { border-color: rgba(212, 175, 55, 0.45); }
 
 /* Roman numerals down section, topic and author listings */
-.listing > div:first-child { counter-reset: bz; }
+.listing > div:first-child, .listing > div:first-child > section { counter-reset: bz; }
 .listing .story-row { counter-increment: bz; padding-left: 56px; }
 .listing .story-row::before { content: counter(bz, upper-roman); position: absolute; left: 0; top: 26px; width: 36px; font: 600 16px/1 var(--display); color: var(--gold-soft); }
 .listing .story-row:first-of-type { padding-top: 22px; }
