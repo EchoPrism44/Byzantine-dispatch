@@ -360,7 +360,7 @@ button, input, select, textarea { font: inherit; }
 .research-box dl { display: grid; margin: 0; }
 @media (min-width: 640px) { .research-box dl { grid-template-columns: repeat(2, 1fr); } }
 .research-box div { padding: 14px 18px; border-bottom: 1px solid var(--rule-light); }
-.research-box dt { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+.research-box dt { font: 600 12px/1.2 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--burgundy); margin-bottom: 6px; }
 .research-box dd { margin: 0; font-size: 15px; }
 .research-box .abstract { grid-column: 1 / -1; }
 .prose { font: 400 18px/1.75 var(--sans); color: #2a2520; overflow-wrap: break-word; }
@@ -853,7 +853,8 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .weekly .weekly-date { font-size: 14px; }
 .band .eyebrow + .band-head { margin-top: 8px; }
 .big-read .feature-card { margin: 0; }
-.report-dl { margin: 18px 0 0; }
+.report-dl { margin: 0; padding: 16px 18px; }
+.report-dl .btn { height: auto; min-height: 46px; padding: 12px 22px; line-height: 1.3; white-space: normal; text-align: left; }
 
 /* ---------- Live coverage ---------- */
 .live-index { padding-block: 28px 48px; display: grid; gap: 36px; }
