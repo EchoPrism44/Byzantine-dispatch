@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { AdSlot } from '../../../components/ad-slot'
 import { LatestElsewhere } from '../../../components/latest-elsewhere'
 import { Empty, StoryRow } from '../../../components/story'
-import { getArticlesByTopic } from '../../../lib/content'
+import { getAdSlot, getArticlesByTopic } from '../../../lib/content'
 import { TOPICS, getTopic } from '../../../lib/taxonomy'
 
 export const dynamicParams = false
@@ -23,13 +23,15 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   const topic = getTopic((await params).topic)
   if (!topic) notFound()
   const articles = getArticlesByTopic(topic.slug)
+  // With the sidebar space switched off, the list takes the full width instead of leaving an empty column
+  const showAd = getAdSlot('sidebar').mode !== 'off'
   return (
     <>
       <PageHero eyebrow={`Topic · ${topic.group}`} title={topic.name} standfirst={`News, research, analysis and explainers about ${topic.name}.`} />
       <div className="wrap">
-      <div className="listing">
+      <div className={showAd ? 'listing' : 'listing listing-full'}>
         <div>{articles.length ? articles.map((a) => <StoryRow key={a.slug} article={a} />) : <><Empty title="Nothing here yet" text={`We haven’t published about ${topic.name} yet.`} /><LatestElsewhere /></>}</div>
-        <aside><AdSlot id="sidebar" stacked /></aside>
+        {showAd && <aside><AdSlot id="sidebar" stacked /></aside>}
       </div>
       </div>
     </>

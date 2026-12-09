@@ -8,3 +8,5 @@ out/
 next-env.d.ts
 .wrangler/
 .dev.vars
+# Written at build time by scripts/fetch-analytics.ts
+content/analytics.json

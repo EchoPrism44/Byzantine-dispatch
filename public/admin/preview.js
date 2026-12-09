@@ -19,6 +19,12 @@
     var d = new Date(v)
     return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   }
+  /** "1 Dec 2026, 14:20 UTC", as on the site's article pages. */
+  function formatDateTime(v) {
+    var day = formatDate(v)
+    if (!day || String(v).length <= 10) return day
+    return day + ', ' + new Date(v).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC'
+  }
   /** The label of a select option (e.g. section "learn" → "Explainers"), read from the collection's own field config. */
   function optionLabel(props, fieldName, value) {
     var fields = js(props.fields) || []
@@ -74,26 +80,27 @@
           d('standfirst') ? h('p', { className: 'standfirst' }, d('standfirst')) : null,
           h('div', { className: 'byline' },
             authors.length ? h('span', null, 'By ', h('a', null, joinNames(authors.map(function (a) { return a.name })))) : null,
-            editor ? h('span', null, 'Edited by ', h('a', null, editor.name)) : null,
-            h('span', { className: 'mono' }, 'Published ' + (formatDate(d('date')) || '(no date yet)')),
-            updated && String(updated).slice(0, 10) !== String(d('date') || '').slice(0, 10) ? h('span', { className: 'mono' }, 'Updated ' + formatDate(updated)) : null,
+            editor && list(d('authors')).indexOf(editor.slug) === -1 ? h('span', null, 'Edited by ', h('a', null, editor.name)) : null,
+            h('span', null, 'Published ' + (formatDateTime(d('date')) || '(no date yet)')),
+            updated && String(updated).slice(0, 10) !== String(d('date') || '').slice(0, 10) ? h('span', null, 'Updated ' + formatDateTime(updated)) : null,
             h('span', null, minutes + ' min read')),
           image ? h('figure', { className: 'hero-figure' },
             h('div', { className: 'frame' }, h('img', { src: asset(props, image), alt: d('imageAlt') || '' })),
             d('imageCredit') ? h('figcaption', null, d('imageCredit')) : null) : null),
 
-        h('div', { className: 'wrap article-grid' },
+        h('div', { className: 'wrap article-grid' + (['research', 'analysis', 'opinion', 'learn'].indexOf(section) !== -1 ? ' has-dropcap' : '') },
           h('div', null,
             d('sponsored') ? h('p', { className: 'sponsored-box' }, h('strong', null, 'Sponsored' + (d('sponsor') ? ' by ' + d('sponsor') : '') + '.'), ' This content was paid for and is not independent Byzantine Dispatch journalism. ', h('a', null, 'Our advertising policy'), '.') : null,
             findings.length ? h('section', { className: 'key-findings' },
               h('h2', null, isResearch ? 'Key findings' : 'Key points'),
               h('ul', null, findings.map(function (f, i) { return h('li', { key: i }, f) }))) : null,
-            isResearch && (r.abstract || r.methodology || r.period || list(r.datasets).length) ? h('section', { className: 'research-box' },
+            isResearch && (r.abstract || r.methodology || r.period || list(r.datasets).length || r.report) ? h('section', { className: 'research-box' },
               h('dl', null,
                 r.abstract ? h('div', { className: 'abstract' }, h('dt', null, 'Abstract'), h('dd', null, r.abstract)) : null,
                 r.period ? h('div', null, h('dt', null, 'Observation period'), h('dd', null, r.period)) : null,
                 list(r.datasets).length ? h('div', null, h('dt', null, 'Datasets'), h('dd', null, list(r.datasets).join('; '))) : null,
-                r.methodology ? h('div', { className: 'abstract' }, h('dt', null, 'Methodology'), h('dd', null, r.methodology)) : null)) : null,
+                r.methodology ? h('div', { className: 'abstract' }, h('dt', null, 'Methodology'), h('dd', null, r.methodology)) : null),
+              r.report ? h('p', { className: 'report-dl' }, h('a', { className: 'btn btn-burgundy' }, 'Download the full report (PDF)')) : null) : null,
 
             h('div', { className: 'prose' }, props.widgetFor('body')),
 
@@ -127,8 +134,43 @@
     },
   })
 
+  // ---------- live coverage (same markup as app/live/[slug]/page.tsx) ----------
+  var LivePreview = createClass({
+    render: function () {
+      var props = this.props
+      var d = function (k) { return props.entry.getIn(['data', k]) }
+      var active = d('status') !== 'completed'
+      var authors = list(d('authors')).map(function (s) { return related(props, 'authors', s) })
+      var updates = list(d('updates')).filter(function (u) { return u && u.text }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time) })
+      var image = d('image')
+      return shell(h('article', null,
+        h('header', { className: 'wrap article-head live-head' },
+          h('div', { className: 'article-head-copy' },
+            h('nav', { className: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', null, 'Home'), h('span', { 'aria-hidden': 'true' }, '/'), h('a', null, 'Live')),
+            h('span', { className: active ? 'live-badge' : 'live-badge ended' }, active ? 'Live' : 'Coverage ended'),
+            h('h1', null, d('title') || 'Headline'),
+            d('standfirst') ? h('p', { className: 'standfirst' }, d('standfirst')) : null,
+            h('div', { className: 'byline' },
+              authors.length ? h('span', null, 'By ', h('a', null, joinNames(authors.map(function (a) { return a.name })))) : null,
+              h('span', null, 'Started ' + (formatDateTime(d('date')) || '(no date yet)')))),
+          image ? h('figure', { className: 'hero-figure' }, h('div', { className: 'frame' }, h('img', { src: asset(props, image), alt: d('imageAlt') || '' }))) : null),
+        h('div', { className: 'wrap article-grid' },
+          h('div', null,
+            h('div', { className: 'prose live-summary' }, props.widgetFor('body')),
+            updates.length
+              ? h('ol', { className: 'live-updates', reversed: true }, updates.map(function (u, i) {
+                  return h('li', { key: i },
+                    h('time', null, formatDateTime(u.time)),
+                    u.title ? h('h2', null, u.title) : null,
+                    h('div', { className: 'prose' }, String(u.text).split(/\n{2,}/).map(function (p, j) { return h('p', { key: j }, p) })))
+                }))
+              : h('p', { className: 'form-note' }, 'Add the first update in the Updates list.')))))
+    },
+  })
+
   CMS.registerPreviewTemplate('articles', ArticlePreview)
   CMS.registerPreviewTemplate('pages', PagePreview)
+  CMS.registerPreviewTemplate('live', LivePreview)
 
   // ---------- article blocks (buttons in the body editor's "+" menu) ----------
   // JSX attribute strings: escape quotes as &quot; so any text is safe.

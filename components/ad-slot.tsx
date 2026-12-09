@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { getAdSlot, type AdSlotId } from '../lib/content'
 
 /**
  * An advertising placement, controlled from the newsroom (Advertising screen → content/ads.json).
- * Modes: off (renders nothing), house (our own promo, or the animated "advertise here" space),
+ * Modes: off (the default: renders nothing and reserves no space), house (our own promo, or a still "advertise here" mosaic),
  * sponsor (image + link, between optional dates).
  * Sponsors are always labelled "Advertisement"; space is reserved so the page never jumps.
  */
@@ -15,8 +15,8 @@ const PROMOS = {
 
 /** The wide 970×90 spaces, which also take a phone-sized 320×100 creative. */
 const WIDE = new Set<AdSlotId>(['header', 'footer', 'feed'])
-/** 48 tesserae, laid in a scrambled order so the mosaic assembles piece by piece. */
-const TILES = Array.from({ length: 48 }, (_, i) => (i * 29) % 48)
+/** 48 still tesserae. */
+const TILES = Array.from({ length: 48 }, (_, i) => i)
 
 export function AdSlot({ id, stacked = false }: { id: AdSlotId; stacked?: boolean }) {
   const slot = getAdSlot(id)
@@ -57,7 +57,7 @@ function HousePromo({ promo, stacked }: { promo: (typeof PROMOS)[keyof typeof PR
   )
 }
 
-/** An unsold space: a Byzantine mosaic that lays itself tile by tile, inviting advertisers to enquire. */
+/** An unsold space: a still Byzantine mosaic inviting advertisers to enquire. */
 function OpenSpace({ id }: { id: AdSlotId }) {
   const wide = WIDE.has(id)
   return (
@@ -65,7 +65,7 @@ function OpenSpace({ id }: { id: AdSlotId }) {
       <span className="ad-label">Advertising space</span>
       <Link className="ad-frame" href="/contact">
         <span className="ad-tiles" aria-hidden="true">
-          {TILES.map((order, i) => <i key={i} style={{ '--o': order } as CSSProperties} />)}
+          {TILES.map((i) => <i key={i} />)}
         </span>
         <span className="ad-open-copy">
           <strong>Your Brand Here</strong>

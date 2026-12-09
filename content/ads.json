@@ -1,19 +1,7 @@
 {
-  "header": {
-    "mode": "house",
-    "promo": "advertise"
-  },
-  "sidebar": {
-    "mode": "house",
-    "promo": "advertise"
-  },
-  "inArticle": {
-    "mode": "off"
-  },
-  "feed": {
-    "mode": "off"
-  },
-  "footer": {
-    "mode": "off"
-  }
+  "header": { "mode": "off" },
+  "sidebar": { "mode": "off" },
+  "inArticle": { "mode": "off" },
+  "feed": { "mode": "off" },
+  "footer": { "mode": "off" }
 }

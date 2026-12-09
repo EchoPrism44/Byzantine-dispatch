@@ -6,6 +6,7 @@ html, body { background: #f8f6ee; }
   --serif: var(--font-serif-src), 'Cormorant Garamond', Garamond, Georgia, serif;
   --sans: var(--font-sans-src), Inter, system-ui, sans-serif;
   --mono: var(--font-mono-src), 'IBM Plex Mono', ui-monospace, monospace;
+  --display: var(--font-display-src), Cinzel, 'Trajan Pro', Georgia, serif;
   font-family: var(--sans);
 }
 body { margin: 0; }

@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { createFileSource } from './file-source'
-import type { AdSlotConfig, AdSlotId, Article, Author, ContentSource } from './types'
+import { TOPICS } from '../taxonomy'
+import type { AdSlotConfig, AdSlotId, Article, Author, ContentSource, LiveCoverage } from './types'
 
 export type * from './types'
 
@@ -30,6 +31,32 @@ export const getPublishedAuthors = () => getAuthors().filter((a) => getArticlesB
 
 export const getPage = (slug: string) => source.page(slug)
 
+/** Live coverage: drafts and not-yet-started coverage stay off the public site, like articles. */
+export function getLive(): LiveCoverage[] {
+  const all = source.live()
+  return showUnpublished() ? all : all.filter((l) => !l.draft && Date.parse(l.date) <= Date.now())
+}
+export const getLiveCoverage = (slug: string) => getLive().find((l) => l.slug === slug)
+export const liveUrl = (l: Pick<LiveCoverage, 'slug'>) => `/live/${l.slug}`
+
+/** Fewer than this many pieces with real page views and Trending / Most Read stay hidden. */
+export const MIN_RANKED = 3
+
+/** Trending (24 hours) and Most Read (7 days), from real Cloudflare Web Analytics page views only. */
+export function getRankings() {
+  const snap = source.analytics()
+  const byPath = new Map(getArticles().map((a) => [articleUrl(a), a]))
+  const resolve = (rows: { path: string }[]) => {
+    const out: Article[] = []
+    for (const r of rows) {
+      const a = byPath.get(r.path.replace(/\/$/, '').split('?')[0])
+      if (a && !out.includes(a)) out.push(a)
+    }
+    return out.length >= MIN_RANKED ? out.slice(0, 10) : []
+  }
+  return { updated: snap.updated, trending: resolve(snap.trending), mostRead: resolve(snap.mostRead) }
+}
+
 export const articleUrl = (a: Pick<Article, 'section' | 'slug'>) => `/${a.section}/${a.slug}`
 
 /**
@@ -51,6 +78,9 @@ export function getFrontPage() {
   // Latest News is purely chronological and independent of curation: a Top Story can appear here too
   const latest = articles.filter((a) => a.section === 'news' || a.format === 'news').slice(0, 8)
   const research = (config.featuredResearch && bySlug.get(config.featuredResearch)) || articles.find((a) => a.section === 'research' && a.slug !== lead?.slug)
+  const inFocusTopic = config.inFocus?.topic ? TOPICS.find((t) => t.slug === config.inFocus?.topic) : undefined
+  const inFocusChosen = pick(config.inFocus?.articles ?? [])
+  const brief = config.weeklyBriefing
   return {
     breaking: config.breaking.enabled && config.breaking.text ? config.breaking : undefined,
     lead,
@@ -58,6 +88,19 @@ export function getFrontPage() {
     latest,
     editorsPicks,
     research,
+    // Editors' choices for the further sections; each is hidden on the homepage until it has enough real pieces
+    exclusive: pick(config.exclusive ?? []),
+    bigRead: config.bigRead ? bySlug.get(config.bigRead) : undefined,
+    perspectives: pick(config.perspectives ?? []),
+    inFocus:
+      inFocusTopic || inFocusChosen.length
+        ? {
+            title: config.inFocus?.title || inFocusTopic?.name || 'In focus',
+            topic: inFocusTopic,
+            items: [...inFocusChosen, ...(inFocusTopic ? articles.filter((a) => a.topics.includes(inFocusTopic.slug) && !inFocusChosen.includes(a)) : [])],
+          }
+        : undefined,
+    weeklyBriefing: brief?.title && brief.link ? { title: brief.title, date: brief.date, summary: brief.summary, link: brief.link } : undefined,
   }
 }
 

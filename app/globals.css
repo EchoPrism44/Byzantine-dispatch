@@ -741,33 +741,21 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
   .ad-sponsor.has-mobile .ad-frame { aspect-ratio: 320 / 100; }
 }
 
-/* Unsold space: a mosaic that lays itself tile by tile, then invites enquiries */
-.ad-open .ad-frame { background: #0e0c0b url('/brand/art/mosaic-dark.svg') center / cover; isolation: isolate; }
-.ad-open .ad-frame::before { content: ''; position: absolute; inset: 0; background: rgba(14, 12, 11, .82); }
+/* Unsold space: a still Byzantine mosaic in muted gold, burgundy and charcoal, inviting enquiries (no motion) */
+.ad-open .ad-frame { background: #0e0c0b; isolation: isolate; }
 .ad-tiles { position: absolute; inset: 0; z-index: 0; display: grid; grid-template-columns: repeat(24, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2px; padding: 2px; }
 .ad-open[data-slot='sidebar'] .ad-tiles, .ad-open[data-slot='inArticle'] .ad-tiles { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); }
-.ad-tiles i { display: block; background: linear-gradient(135deg, #8a1726, #4a0a12); opacity: 0; animation: ad-place 8s cubic-bezier(.2, .7, .2, 1) infinite; animation-delay: calc(var(--o) * 70ms); }
-.ad-tiles i:nth-child(3n) { background: linear-gradient(135deg, #f0d58f, #b8893a); }
-.ad-tiles i:nth-child(5n + 1) { background: linear-gradient(135deg, #2a2522, #151312); }
-.ad-tiles i:nth-child(7n + 2) { background: linear-gradient(135deg, #d4af37, #7d5a1c); }
-@keyframes ad-place {
-  0% { opacity: 0; transform: translateY(-40%) scale(.4) rotate(-12deg); }
-  8% { opacity: .85; transform: none; }
-  80% { opacity: .85; transform: none; }
-  92%, 100% { opacity: 0; transform: scale(.85); }
-}
-.ad-open .ad-frame::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, transparent 35%, rgba(240, 213, 143, .22) 50%, transparent 65%); background-size: 250% 100%; animation: ad-sheen 4s ease-in-out infinite; pointer-events: none; }
-@keyframes ad-sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+.ad-tiles i { display: block; background: #4a1a20; opacity: .55; }
+.ad-tiles i:nth-child(3n) { background: #8c7334; }
+.ad-tiles i:nth-child(5n + 1) { background: #262220; }
+.ad-tiles i:nth-child(7n + 2) { background: #6b5a2e; }
 .ad-open-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; background: radial-gradient(ellipse 45% 70% at center, rgba(11, 11, 12, .9) 0%, rgba(11, 11, 12, .6) 55%, rgba(11, 11, 12, 0) 100%); color: var(--ivory); }
 .ad-open-copy strong { font: 600 clamp(15px, 2.2vw, 24px)/1 var(--serif); }
 .ad-open-copy span { font: 600 10px/1.2 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .ad-open[data-slot='sidebar'] .ad-open-copy strong, .ad-open[data-slot='inArticle'] .ad-open-copy strong { font-size: 26px; }
 .ad-open .ad-frame:hover .ad-open-copy span { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .ad-open:not([data-slot='sidebar']):not([data-slot='inArticle']) .ad-tiles { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(4, 1fr); } }
-@media (prefers-reduced-motion: reduce) {
-  .ad-tiles i { animation: none; opacity: .85; }
-  .ad-open .ad-frame::after { animation: none; display: none; }
-}
+
 .ad-open-copy b { font-weight: inherit; }
 @media (max-width: 639px) { .ad-open-copy .sz-desk { display: none; } }
 /* With no sponsor booked, the open sidebar space fills its column */
@@ -821,3 +809,63 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .journal-compact p { grid-column: 1; margin: 0; }
 .journal-compact .btn { grid-column: 2; grid-row: 2 / span 2; }
 @media (max-width: 700px) { .journal-compact { grid-template-columns: 1fr; } .journal-compact .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; } }
+
+/* ---------- Homepage: live coverage strip ---------- */
+.live-strip { background: var(--obsidian-2); border-bottom: 1px solid var(--rule-dark); }
+.live-strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 12px; }
+.live-strip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.live-strip li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font: 600 18px/1.3 var(--serif); }
+.live-strip li a:hover { color: var(--gold); }
+.live-time { font: 400 13px/1.3 var(--sans); color: var(--on-dark-2); }
+.live-all { font: 500 14px/1 var(--sans); color: var(--gold); }
+.live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--white); background: var(--burgundy-2); border-radius: 2px; }
+.live-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.live-badge.ended { background: transparent; color: var(--ink-2); border: 1px solid var(--rule-light); }
+.live-badge.ended::before { display: none; }
+
+/* ---------- Homepage: Market Watch (real prices only; hidden until loaded) ---------- */
+.market-watch { padding-block: 32px 28px; border-bottom: 1px solid var(--rule-dark); }
+.market-watch ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); border-top: 1px solid var(--rule-dark); }
+.market-watch li { display: grid; gap: 4px; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule-dark); }
+.mw-name { font: 400 13px/1.2 var(--sans); color: var(--on-dark-2); }
+.mw-name strong { color: var(--on-dark); font-weight: 600; letter-spacing: .04em; }
+.mw-price { font: 600 22px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.mw-change { font: 500 13px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.mw-change.up { color: #7fb98a; }
+.mw-change.down { color: #e08a8a; }
+.mw-note { margin: 12px 0 0; font-size: 13px; color: var(--on-dark-2); }
+.mw-note a { color: var(--gold); }
+
+/* ---------- Homepage: Trending / Most Read (real page views only) ---------- */
+.rank ol { list-style: none; margin: 0; padding: 0; }
+.rank li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule-dark); }
+.rank li:first-child { border-top: 0; padding-top: 0; }
+.rank .numeral { font: 700 32px/0.9 var(--serif); color: var(--gold); font-variant-numeric: lining-nums; }
+.rank h3 { margin: 6px 0 0; font: 600 19px/1.22 var(--serif); }
+.rank h3 a:hover { color: var(--gold); }
+
+/* ---------- Homepage: Weekly Briefing, The Big Read ---------- */
+.weekly { max-width: 760px; padding: 24px 28px; border: 1px solid var(--rule-gold); background: var(--obsidian-2); }
+.weekly h2 { margin: 8px 0 6px; font: 600 28px/1.15 var(--serif); }
+.weekly h2 a:hover { color: var(--gold); }
+.weekly p { margin: 6px 0 0; color: var(--on-dark-2); }
+.big-read .feature-card { margin: 0; }
+.report-dl { margin: 18px 0 0; }
+
+/* ---------- Live coverage ---------- */
+.live-index { padding-block: 28px 48px; display: grid; gap: 36px; }
+.live-item { padding: 18px 0; border-top: 1px solid var(--rule-dark); }
+.live-item:first-of-type { border-top: 0; }
+.live-item h3 { margin: 10px 0 6px; font: 600 24px/1.2 var(--serif); }
+.live-item h3 a:hover { color: var(--gold); }
+.live-item p { margin: 0 0 8px; color: var(--on-dark-2); }
+.live-item .live-badge.ended { color: var(--on-dark-2); border-color: var(--rule-dark); }
+.live-head .live-badge { margin-bottom: 4px; align-self: flex-start; }
+.live-updates { list-style: none; margin: 8px 0 28px; padding: 0; }
+.live-updates li { position: relative; padding: 20px 0 20px 22px; border-top: 1px solid var(--rule-light); }
+.live-updates li::before { content: ''; position: absolute; left: 0; top: 27px; width: 8px; height: 8px; background: var(--burgundy); transform: rotate(45deg); }
+.live-updates time { font: 600 13px/1 var(--sans); letter-spacing: .04em; color: var(--burgundy); }
+.live-updates h2 { margin: 8px 0 4px; font: 600 24px/1.2 var(--serif); color: var(--ink); }
+.live-updates .prose > :first-child { margin-top: 8px; }
+.live-by { margin: 6px 0 0; font: 500 13px/1.3 var(--sans); color: var(--ink-2); }
+.live-summary { margin-bottom: 12px; }

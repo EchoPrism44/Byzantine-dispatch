@@ -5,17 +5,17 @@ import { notFound } from 'next/navigation'
 import { AdSlot } from '../../components/ad-slot'
 import { LatestElsewhere } from '../../components/latest-elsewhere'
 import { Empty, FeatureCard, StoryCard, StoryRow } from '../../components/story'
-import { getArticlesBySection } from '../../lib/content'
+import { getAdSlot, getArticlesBySection } from '../../lib/content'
 import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
 
-/** Each section's page head, after the blueprint boards. Analysis and Markets read on ivory. */
+/** Each section's page head, after the blueprint boards. Markets, Research, Analysis and Opinion read on ivory; News, Technology and Explainers on dark. */
 const SECTION_HERO: Record<string, { art: HeroArt; tone: HeroTone }> = {
   news: { art: 'emblem', tone: 'dark' },
   markets: { art: 'mosaic', tone: 'ivory' },
-  research: { art: 'bars', tone: 'dark' },
+  research: { art: 'bars', tone: 'ivory' },
   analysis: { art: 'mosaic', tone: 'ivory' },
   technology: { art: 'globe', tone: 'dark' },
-  opinion: { art: 'bust', tone: 'dark' },
+  opinion: { art: 'bust', tone: 'ivory' },
   learn: { art: 'cubes', tone: 'dark' },
 }
 
@@ -40,6 +40,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const section = getSection((await params).section)
   if (!section) notFound()
   const articles = getArticlesBySection(section.slug)
+  const feedOn = getAdSlot('feed').mode !== 'off'
   // Lead piece first; once there are at least three more, the next three sit in a three-column grid, then rows
   const [lead, ...rest] = articles
   const grid = rest.length >= 3 ? rest.slice(0, 3) : []
@@ -66,7 +67,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
               {rows.map((a, i) => (
                 <div key={a.slug}>
                   <StoryRow article={a} />
-                  {1 + grid.length + i === 5 && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
+                  {1 + grid.length + i === 5 && feedOn && <div style={{ padding: '18px 0' }}><AdSlot id="feed" /></div>}
                 </div>
               ))}
             </>

@@ -455,6 +455,13 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "report",
+              "label": "Downloadable report (PDF)",
+              "widget": "file",
+              "required": false,
+              "hint": "Optional. Readers get a “Download the full report” button."
             }
           ]
         },
@@ -531,6 +538,303 @@
           "name": "body",
           "label": "Article",
           "widget": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "live",
+      "label": "Live coverage",
+      "label_singular": "Live coverage",
+      "folder": "content/live",
+      "extension": "mdx",
+      "format": "frontmatter",
+      "create": true,
+      "slug": "{{slug}}",
+      "identifier_field": "title",
+      "summary": "{{title}} · {{status}} · {{date | date(\"D MMM YYYY\")}}",
+      "sortable_fields": [
+        "date",
+        "title"
+      ],
+      "description": "A developing story told as timestamped updates. Add an update and publish: the page shows the newest first. Set Status to “Completed” when coverage ends.",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Headline",
+          "widget": "string"
+        },
+        {
+          "name": "standfirst",
+          "label": "Standfirst",
+          "widget": "text"
+        },
+        {
+          "name": "slug",
+          "label": "URL slug",
+          "widget": "string",
+          "required": false,
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Lowercase words separated by dashes"
+          ],
+          "hint": "Leave empty to use the headline. Do not change after publishing."
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Active (live now)",
+              "value": "active"
+            },
+            {
+              "label": "Completed",
+              "value": "completed"
+            }
+          ],
+          "default": "active"
+        },
+        {
+          "name": "section",
+          "label": "Section",
+          "widget": "select",
+          "options": [
+            {
+              "label": "News",
+              "value": "news"
+            },
+            {
+              "label": "Markets",
+              "value": "markets"
+            },
+            {
+              "label": "Research",
+              "value": "research"
+            },
+            {
+              "label": "Analysis",
+              "value": "analysis"
+            },
+            {
+              "label": "Technology",
+              "value": "technology"
+            },
+            {
+              "label": "Opinion",
+              "value": "opinion"
+            },
+            {
+              "label": "Explainers",
+              "value": "learn"
+            }
+          ],
+          "default": "news"
+        },
+        {
+          "name": "topics",
+          "label": "Topics",
+          "widget": "select",
+          "multiple": true,
+          "required": false,
+          "options": [
+            {
+              "label": "Bitcoin (Crypto)",
+              "value": "bitcoin"
+            },
+            {
+              "label": "Ethereum (Crypto)",
+              "value": "ethereum"
+            },
+            {
+              "label": "Altcoins (Crypto)",
+              "value": "altcoins"
+            },
+            {
+              "label": "DEXs (DeFi)",
+              "value": "dexs"
+            },
+            {
+              "label": "Lending (DeFi)",
+              "value": "lending"
+            },
+            {
+              "label": "Yield (DeFi)",
+              "value": "yield"
+            },
+            {
+              "label": "Protocols (DeFi)",
+              "value": "protocols"
+            },
+            {
+              "label": "Stablecoins (Digital finance)",
+              "value": "stablecoins"
+            },
+            {
+              "label": "RWA (Digital finance)",
+              "value": "rwa"
+            },
+            {
+              "label": "Tokenisation (Digital finance)",
+              "value": "tokenisation"
+            },
+            {
+              "label": "CBDCs (Digital finance)",
+              "value": "cbdcs"
+            },
+            {
+              "label": "Blockchain (Technology)",
+              "value": "blockchain"
+            },
+            {
+              "label": "Web3 (Technology)",
+              "value": "web3"
+            },
+            {
+              "label": "AI (Technology)",
+              "value": "ai"
+            },
+            {
+              "label": "Infrastructure (Technology)",
+              "value": "infrastructure"
+            },
+            {
+              "label": "ETFs (Institutions)",
+              "value": "etfs"
+            },
+            {
+              "label": "Adoption (Institutions)",
+              "value": "adoption"
+            },
+            {
+              "label": "Venture capital (Institutions)",
+              "value": "venture-capital"
+            },
+            {
+              "label": "Regulation (Policy)",
+              "value": "regulation"
+            },
+            {
+              "label": "Governance (Policy)",
+              "value": "governance"
+            },
+            {
+              "label": "Legal (Policy)",
+              "value": "legal"
+            },
+            {
+              "label": "Exploits (Security)",
+              "value": "exploits"
+            },
+            {
+              "label": "Audits (Security)",
+              "value": "audits"
+            },
+            {
+              "label": "Privacy (Security)",
+              "value": "privacy"
+            },
+            {
+              "label": "Cryptography (Security)",
+              "value": "cryptography"
+            }
+          ]
+        },
+        {
+          "name": "authors",
+          "label": "Authors",
+          "widget": "relation",
+          "collection": "authors",
+          "search_fields": [
+            "name"
+          ],
+          "value_field": "{{slug}}",
+          "display_fields": [
+            "name"
+          ],
+          "multiple": true,
+          "min": 1
+        },
+        {
+          "name": "date",
+          "label": "Coverage started",
+          "widget": "datetime",
+          "format": "YYYY-MM-DDTHH:mm:ssZ"
+        },
+        {
+          "name": "image",
+          "label": "Picture",
+          "widget": "image",
+          "required": false,
+          "hint": "1200 × 675 px (16:9)."
+        },
+        {
+          "name": "imageAlt",
+          "label": "Image description (alt text)",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "draft",
+          "label": "Hold back (draft)",
+          "widget": "boolean",
+          "default": false
+        },
+        {
+          "name": "updates",
+          "label": "Updates",
+          "label_singular": "Update",
+          "widget": "list",
+          "required": false,
+          "add_to_top": true,
+          "summary": "{{fields.time | date(\"D MMM HH:mm\")}} · {{fields.title}}",
+          "fields": [
+            {
+              "name": "time",
+              "label": "Time",
+              "widget": "datetime",
+              "format": "YYYY-MM-DDTHH:mm:ssZ"
+            },
+            {
+              "name": "title",
+              "label": "Short headline",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "text",
+              "label": "Update",
+              "widget": "markdown",
+              "buttons": [
+                "bold",
+                "italic",
+                "link",
+                "bulleted-list",
+                "quote"
+              ],
+              "editor_components": []
+            },
+            {
+              "name": "author",
+              "label": "By",
+              "widget": "relation",
+              "collection": "authors",
+              "search_fields": [
+                "name"
+              ],
+              "value_field": "{{slug}}",
+              "display_fields": [
+                "name"
+              ],
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "label": "Summary / context (optional)",
+          "widget": "markdown",
+          "required": false
         }
       ]
     },
@@ -727,7 +1031,7 @@
             },
             {
               "name": "featuredResearch",
-              "label": "Featured research",
+              "label": "Research spotlight",
               "widget": "relation",
               "collection": "articles",
               "search_fields": [
@@ -739,6 +1043,234 @@
               ],
               "required": false,
               "hint": "Empty: the newest Research piece."
+            },
+            {
+              "name": "inFocus",
+              "label": "In focus",
+              "widget": "object",
+              "required": false,
+              "collapsed": true,
+              "hint": "A theme the desk is following. Shown when at least two pieces are available.",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "Empty: the topic’s name."
+                },
+                {
+                  "name": "topic",
+                  "label": "Topic",
+                  "widget": "select",
+                  "required": false,
+                  "options": [
+                    {
+                      "label": "Bitcoin (Crypto)",
+                      "value": "bitcoin"
+                    },
+                    {
+                      "label": "Ethereum (Crypto)",
+                      "value": "ethereum"
+                    },
+                    {
+                      "label": "Altcoins (Crypto)",
+                      "value": "altcoins"
+                    },
+                    {
+                      "label": "DEXs (DeFi)",
+                      "value": "dexs"
+                    },
+                    {
+                      "label": "Lending (DeFi)",
+                      "value": "lending"
+                    },
+                    {
+                      "label": "Yield (DeFi)",
+                      "value": "yield"
+                    },
+                    {
+                      "label": "Protocols (DeFi)",
+                      "value": "protocols"
+                    },
+                    {
+                      "label": "Stablecoins (Digital finance)",
+                      "value": "stablecoins"
+                    },
+                    {
+                      "label": "RWA (Digital finance)",
+                      "value": "rwa"
+                    },
+                    {
+                      "label": "Tokenisation (Digital finance)",
+                      "value": "tokenisation"
+                    },
+                    {
+                      "label": "CBDCs (Digital finance)",
+                      "value": "cbdcs"
+                    },
+                    {
+                      "label": "Blockchain (Technology)",
+                      "value": "blockchain"
+                    },
+                    {
+                      "label": "Web3 (Technology)",
+                      "value": "web3"
+                    },
+                    {
+                      "label": "AI (Technology)",
+                      "value": "ai"
+                    },
+                    {
+                      "label": "Infrastructure (Technology)",
+                      "value": "infrastructure"
+                    },
+                    {
+                      "label": "ETFs (Institutions)",
+                      "value": "etfs"
+                    },
+                    {
+                      "label": "Adoption (Institutions)",
+                      "value": "adoption"
+                    },
+                    {
+                      "label": "Venture capital (Institutions)",
+                      "value": "venture-capital"
+                    },
+                    {
+                      "label": "Regulation (Policy)",
+                      "value": "regulation"
+                    },
+                    {
+                      "label": "Governance (Policy)",
+                      "value": "governance"
+                    },
+                    {
+                      "label": "Legal (Policy)",
+                      "value": "legal"
+                    },
+                    {
+                      "label": "Exploits (Security)",
+                      "value": "exploits"
+                    },
+                    {
+                      "label": "Audits (Security)",
+                      "value": "audits"
+                    },
+                    {
+                      "label": "Privacy (Security)",
+                      "value": "privacy"
+                    },
+                    {
+                      "label": "Cryptography (Security)",
+                      "value": "cryptography"
+                    }
+                  ],
+                  "hint": "Fills the section with the topic’s latest pieces after your choices."
+                },
+                {
+                  "name": "articles",
+                  "label": "Chosen pieces (in order)",
+                  "widget": "relation",
+                  "collection": "articles",
+                  "search_fields": [
+                    "title"
+                  ],
+                  "value_field": "{{slug}}",
+                  "display_fields": [
+                    "title"
+                  ],
+                  "required": false,
+                  "multiple": true,
+                  "max": 3
+                }
+              ]
+            },
+            {
+              "name": "exclusive",
+              "label": "Exclusive",
+              "widget": "relation",
+              "collection": "articles",
+              "search_fields": [
+                "title"
+              ],
+              "value_field": "{{slug}}",
+              "display_fields": [
+                "title"
+              ],
+              "required": false,
+              "multiple": true,
+              "max": 3,
+              "hint": "Original reporting only published here."
+            },
+            {
+              "name": "bigRead",
+              "label": "The Big Read",
+              "widget": "relation",
+              "collection": "articles",
+              "search_fields": [
+                "title"
+              ],
+              "value_field": "{{slug}}",
+              "display_fields": [
+                "title"
+              ],
+              "required": false,
+              "hint": "One long-form piece, shown large."
+            },
+            {
+              "name": "perspectives",
+              "label": "Perspectives",
+              "widget": "relation",
+              "collection": "articles",
+              "search_fields": [
+                "title"
+              ],
+              "value_field": "{{slug}}",
+              "display_fields": [
+                "title"
+              ],
+              "required": false,
+              "multiple": true,
+              "max": 3,
+              "hint": "Empty: the latest Opinion pieces."
+            },
+            {
+              "name": "weeklyBriefing",
+              "label": "Weekly briefing (latest newsletter issue)",
+              "widget": "object",
+              "required": false,
+              "collapsed": true,
+              "hint": "Shown once a title and link are filled in.",
+              "fields": [
+                {
+                  "name": "title",
+                  "label": "Issue title",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "date",
+                  "label": "Sent on",
+                  "widget": "datetime",
+                  "format": "YYYY-MM-DD",
+                  "time_format": false,
+                  "required": false
+                },
+                {
+                  "name": "summary",
+                  "label": "Summary",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "name": "link",
+                  "label": "Link to the issue",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "A page on the site (/…) or the newsletter archive URL."
+                }
+              ]
             }
           ]
         },
@@ -787,7 +1319,7 @@
                       "value": "submit"
                     },
                     {
-                      "label": "Advertise here (animated space)",
+                      "label": "Advertise here (mosaic space)",
                       "value": "advertise"
                     }
                   ],
@@ -879,7 +1411,7 @@
                       "value": "submit"
                     },
                     {
-                      "label": "Advertise here (animated space)",
+                      "label": "Advertise here (mosaic space)",
                       "value": "advertise"
                     }
                   ],
@@ -971,7 +1503,7 @@
                       "value": "submit"
                     },
                     {
-                      "label": "Advertise here (animated space)",
+                      "label": "Advertise here (mosaic space)",
                       "value": "advertise"
                     }
                   ],
@@ -1063,7 +1595,7 @@
                       "value": "submit"
                     },
                     {
-                      "label": "Advertise here (animated space)",
+                      "label": "Advertise here (mosaic space)",
                       "value": "advertise"
                     }
                   ],
@@ -1155,7 +1687,7 @@
                       "value": "submit"
                     },
                     {
-                      "label": "Advertise here (animated space)",
+                      "label": "Advertise here (mosaic space)",
                       "value": "advertise"
                     }
                   ],

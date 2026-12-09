@@ -15,6 +15,7 @@ export type ResearchDetails = {
   limitations?: string
   conflicts?: string
   references?: Source[]
+  report?: string // downloadable report (PDF), uploaded in the newsroom
 }
 
 export type Article = {
@@ -64,7 +65,35 @@ export type HomepageConfig = {
   topStories: string[]
   editorsPicks: string[]
   featuredResearch?: string
+  /** In Focus: a theme the desk is following, with a topic page and chosen pieces. */
+  inFocus?: { title?: string; topic?: string; articles?: string[] }
+  exclusive?: string[]
+  bigRead?: string
+  perspectives?: string[]
+  /** Weekly Briefing: the latest newsletter issue, once one has been sent. */
+  weeklyBriefing?: { title?: string; date?: string; summary?: string; link?: string }
 }
+
+/** Live coverage: a story told as timestamped updates, newest first. */
+export type LiveUpdate = { time: string; title?: string; text: string; author?: string }
+export type LiveCoverage = {
+  slug: string
+  title: string
+  standfirst: string
+  status: 'active' | 'completed'
+  section: string
+  topics: string[]
+  authors: string[]
+  date: string // coverage start
+  image?: string
+  imageAlt?: string
+  draft: boolean
+  updates: LiveUpdate[] // newest first
+  body: string // optional summary / context (MDX)
+}
+
+/** Page views from Cloudflare Web Analytics, written at build time by scripts/fetch-analytics.ts. */
+export type AnalyticsSnapshot = { updated?: string; trending: { path: string; views: number }[]; mostRead: { path: string; views: number }[] }
 
 export type AdSlotId = 'header' | 'sidebar' | 'inArticle' | 'feed' | 'footer'
 export type AdSlotConfig =
@@ -81,5 +110,7 @@ export interface ContentSource {
   authors(): Author[]
   homepage(): HomepageConfig
   ads(): AdsConfig
+  live(): LiveCoverage[]
+  analytics(): AnalyticsSnapshot
   page(slug: string): StaticPage | undefined
 }

@@ -39,7 +39,7 @@ const roundTrip = (c: Component, block: string) => {
 describe('newsroom preview', () => {
   it('loads the site stylesheet, then the preview overrides', () => {
     expect(styles).toEqual(['/_next/static/chunks/site.css', '/admin/preview.css'])
-    expect(Object.keys(templates).sort()).toEqual(['articles', 'pages'])
+    expect(Object.keys(templates).sort()).toEqual(['articles', 'live', 'pages'])
   })
 
   it('never uses the multiline flag (Decap would let a pattern match later blocks)', () => {

@@ -129,7 +129,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
                 <ul>{a.keyFindings.map((f) => <li key={f}>{f}</li>)}</ul>
               </section>
             )}
-            {isResearch && r && (r.abstract || r.methodology || r.period || r.datasets?.length) && (
+            {isResearch && r && (r.abstract || r.methodology || r.period || r.datasets?.length || r.report) && (
               <section className="research-box" aria-label="About this research">
                 <dl>
                   {r.abstract && <div className="abstract"><dt>Abstract</dt><dd>{r.abstract}</dd></div>}
@@ -137,6 +137,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
                   {r.datasets && r.datasets.length > 0 && <div><dt>Datasets</dt><dd>{r.datasets.join('; ')}</dd></div>}
                   {r.methodology && <div className="abstract"><dt>Methodology</dt><dd>{r.methodology}</dd></div>}
                 </dl>
+                {r.report && <p className="report-dl"><a href={r.report} download className="btn btn-burgundy">Download the full report (PDF)</a></p>}
               </section>
             )}
 

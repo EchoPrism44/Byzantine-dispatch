@@ -14,7 +14,8 @@
     "test": "vitest run",
     "cms-config": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cms-config.ts",
     "predev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cms-config.ts",
-    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cms-config.ts",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cms-config.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-analytics.ts",
+    "analytics": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-analytics.ts",
     "postbuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/write-preview-styles.ts"
   },
   "dependencies": {
