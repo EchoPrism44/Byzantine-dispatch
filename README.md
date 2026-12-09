@@ -9,6 +9,8 @@ An independent publication covering crypto, digital finance and emerging technol
 - **Site:** Next.js, exported as static files and served by Cloudflare Pages. Cloudflare Pages Functions handle the newsroom sign-in, newsletter sign-ups and contributor submissions.
 - **Cost:** everything runs on free tiers (GitHub, Cloudflare Pages, Resend).
 
+**Guides:** [Publishing with the newsroom](docs/PUBLISHING.md) · [Deploying on Cloudflare Pages](docs/DEPLOY.md)
+
 ---
 
 ## How the newsroom works
@@ -20,14 +22,15 @@ An independent publication covering crypto, digital finance and emerging technol
 
 The front page and ads are edited under **Front page & advertising**:
 
-- **Front page:** the lead story, Top Stories (in order), Editor's Picks, featured research and the breaking-news bar. Any empty slot fills itself with the newest pieces. **Latest News** is always the newest news in date order, regardless of curation, so a Top Story can appear there too.
-- **Advertising slots:** five placements (below the header, sidebar, inside articles, between stories, above the footer). Each slot can be off, show our own promo (newsletter or *Submit your work*), or show a sponsor with an image, link and start/end dates. Sponsors are always labelled *Advertisement*.
+- **Front page:** the breaking-news bar, lead story, Top Stories, Editor's Picks, Research spotlight, In focus, Exclusive, The Big Read, Perspectives and the Weekly briefing. Every section is hidden until it has enough real pieces. **Latest News** is always the newest news in date order, regardless of curation, so a Top Story can appear there too. Trending, Most Read and Market Watch use real data only (see [docs/DEPLOY.md](docs/DEPLOY.md)).
+- **Live coverage:** a developing story as timestamped updates, at `/live/<slug>`, with a Live strip on the homepage while it is active.
+- **Advertising slots:** five placements (below the header, sidebar, inside articles, between stories, above the footer), all off by default. Each slot can be off, show our own promo (newsletter, *Submit your work* or a still mosaic "advertise" space), or show a sponsor with an image, link and start/end dates. Sponsors are always labelled *Advertisement*.
 
 Useful details:
 
 | You want to… | Do this |
 |---|---|
-| Schedule a piece | Set a future publication date. It goes live on the first rebuild after that time; a daily rebuild runs at 05:17 UTC (see *Scheduled publishing*). |
+| Schedule a piece | Set a future publication date. It goes live on the first rebuild after that time; a rebuild runs every 6 hours (see *Scheduled publishing*). |
 | Keep a merged piece off the site | Tick **Hold back (draft)**. |
 | Feature a piece | Tick **Featured**, or choose it as the lead under **Front page**. |
 | Add a writer | **Authors → New author.** Their profile page appears once they have a published piece. |
@@ -83,7 +86,10 @@ Until these are set, the forms reply politely that sign-ups and submissions open
 1. Cloudflare → your Pages project → **Settings → Builds → Deploy hooks**. Create a hook for `main`.
 2. GitHub → this repository → **Settings → Secrets and variables → Actions**. Add it as **`CF_DEPLOY_HOOK`**.
 
-`.github/workflows/scheduled-publish.yml` calls it every day, so future-dated articles appear without anyone pushing. You can also run it from the Actions tab.
+`.github/workflows/scheduled-publish.yml` calls it every 6 hours, so future-dated articles appear and Trending / Most Read refresh without anyone pushing. You can also run it from the Actions tab.
+
+### 4b. Trending and Most Read (optional)
+See [docs/DEPLOY.md](docs/DEPLOY.md#4-trending-and-most-read-optional-real-page-views-only): a read-only Cloudflare analytics token, set in Cloudflare Pages. Without it these sections stay hidden.
 
 ### 5. Domain
 Cloudflare Pages → **Custom domains** → add your domain. Then update `NEXT_PUBLIC_SITE_URL` and the OAuth app's URLs.
@@ -96,9 +102,10 @@ Drop files in and redeploy; the site picks them up automatically:
 
 | File | Used for |
 |---|---|
-| `public/brand/emblem.svg` | The emblem next to the wordmark (header, footer) and on the newsroom sign-in screen. Until it exists, a placeholder hexagon is shown. |
-| `public/brand/hero.jpg` | Front-page artwork before the first story is published. |
-| `public/favicon.svg` | Browser tab icon (currently a placeholder). |
+| `public/brand/emblem.svg` | The emblem next to the wordmark (header and footer), the About and 404 page heads, and the newsroom sign-in screen. |
+| `public/brand/art/hero.webp` | Front-page artwork before the first story is published. |
+| `public/favicon.svg` | Browser tab icon (the emblem on a dark tile). |
+| `public/brand/art/` | Section and page artwork; see its README. |
 | Article thumbnails | Uploaded in the newsroom (stored in `public/images/uploads`). Use 1200 × 675 px, WebP or JPG. |
 
 ---
@@ -119,19 +126,21 @@ npm run build        # static site in out/
 ### Structure
 
 ```
-content/            articles (MDX), authors, pages, homepage.json, ads.json
+content/            articles (MDX), live coverage, authors, pages, homepage.json, ads.json
 lib/content/        the content layer: types, file source, queries
 lib/taxonomy.ts     sections, formats, topics (single source of truth)
 app/                pages, feeds, sitemaps
 components/         UI
 functions/api/      Cloudflare Pages Functions: auth, callback, subscribe, submit
 public/admin/       the newsroom (Decap CMS)
-scripts/            newsroom config generator
+scripts/            newsroom config generator, analytics fetcher
+docs/               deployment and publishing guides
 ```
 
 **Moving to a database later.** Pages only import from `lib/content/index.ts`, which reads through a `ContentSource` interface (`lib/content/types.ts`). To move to a database-backed CMS, implement that interface for it and swap one line in `lib/content/index.ts`. No page has to change.
 
 ### Free-tier notes
-- **Cloudflare Pages:** unlimited bandwidth and requests for static files; 500 builds a month (one per publish, plus the daily rebuild); 100,000 Function requests a day.
+- **Cloudflare Pages:** unlimited bandwidth and requests for static files; 500 builds a month (one per publish, plus about 120 scheduled rebuilds); 100,000 Function requests a day.
+- **Cloudflare Web Analytics** and **CoinGecko's public API:** free, no keys needed in the browser.
 - **Resend:** 3,000 emails a month (100 a day) and 1,000 audience contacts on the free plan; upgrade when the list outgrows it. Send newsletters from Resend's Broadcasts.
 - **GitHub:** free private or public repository; Actions minutes are well within the free allowance.

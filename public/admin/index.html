@@ -6,6 +6,16 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Newsroom · Byzantine Dispatch</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Sign-in screen in the site's colours: obsidian, gold emblem, gold button. The dashboard itself stays native. -->
+    <style>
+      [class*='StyledAuthenticationPage'] { background: #0b0b0c radial-gradient(ellipse at 50% 35%, rgba(107, 15, 26, 0.45), transparent 60%); }
+      [class*='StyledAuthenticationPage'] [class*='CustomIconWrapper'] { width: 150px; margin-bottom: 1.5rem; }
+      [class*='StyledAuthenticationPage'] [class*='CustomIconWrapper'] img { width: 100%; height: auto; filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.35)); }
+      [class*='StyledAuthenticationPage']::before { content: 'Byzantine Dispatch · Newsroom'; order: -1; margin-bottom: 1.25rem; font: 600 13px/1 Georgia, serif; letter-spacing: 0.22em; text-transform: uppercase; color: #d4af37; }
+      [class*='StyledAuthenticationPage'] [class*='LoginButton'] { background: linear-gradient(180deg, #f0d58f, #c9a646); color: #0b0b0c; border: 1px solid #d4af37; border-radius: 2px; }
+      [class*='StyledAuthenticationPage'] [class*='LoginButton'] svg path { fill: #0b0b0c; }
+      [class*='StyledAuthenticationPage'] [class*='GoBackButton'] { color: #d6cfc0; }
+    </style>
   </head>
   <body>
     <!-- Decap CMS: the newsroom. Configuration: /admin/config.yml (generated from lib/taxonomy.ts). -->

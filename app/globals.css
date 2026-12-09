@@ -824,7 +824,9 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 
 /* ---------- Homepage: Market Watch (real prices only; hidden until loaded) ---------- */
 .market-watch { padding-block: 32px 28px; border-bottom: 1px solid var(--rule-dark); }
-.market-watch ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); border-top: 1px solid var(--rule-dark); }
+.market-watch ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule-dark); }
+@media (min-width: 700px) { .market-watch ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .market-watch ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .market-watch li { display: grid; gap: 4px; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule-dark); }
 .mw-name { font: 400 13px/1.2 var(--sans); color: var(--on-dark-2); }
 .mw-name strong { color: var(--on-dark); font-weight: 600; letter-spacing: .04em; }
