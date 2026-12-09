@@ -129,7 +129,7 @@ button, input, select, textarea { font: inherit; }
 .hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--rule-gold); background:
   radial-gradient(60% 130% at 0% 100%, rgba(107, 15, 26, 0.55), transparent 65%),
   radial-gradient(40% 80% at 30% 20%, rgba(107, 15, 26, 0.18), transparent 70%), #0e0d0e; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lattice) 0 0 / 56px 97px; opacity: 0.08;
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lattice) 0 0 / 56px 97px; opacity: 0.05;
   -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 70%); mask-image: linear-gradient(90deg, #000 30%, transparent 70%); }
 .hero-art { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(66%, 1060px); }
 .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
@@ -160,8 +160,7 @@ button, input, select, textarea { font: inherit; }
 .front-col + .front-col { margin-left: 28px; padding-left: 28px; border-left: 1px solid var(--rule-dark); }
 .front .band-head { margin-bottom: 20px; }
 .front .story h3 { font-size: 25px; font-weight: 700; }
-.front .story .thumb { aspect-ratio: 2.6 / 1; }
-.front-col:nth-child(3) .story .thumb { aspect-ratio: 2 / 1; }
+/* Every thumbnail is 16:9, the size editors upload (1200 × 675) */
 .front .story p { font-size: 15px; }
 @media (max-width: 1100px) {
   .front-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 0; }
@@ -171,7 +170,7 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 700px) { .front-grid { grid-template-columns: minmax(0, 1fr) !important; } .front-col:nth-child(even) { margin-left: 0; padding-left: 0; border-left: 0; } }
 .mini-row { position: relative; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule-dark); }
 .mini-row:first-of-type { padding-top: 0; border-top: 0; }
-.mini-row .thumb { aspect-ratio: 6 / 5; }
+.mini-row .thumb { aspect-ratio: 16 / 9; }
 .mini-row h3 { margin: 6px 0 6px; font: 700 21px/1.15 var(--serif); }
 .mini-row h3 a::after { content: ''; position: absolute; inset: 0; }
 .mini-row:hover h3 { color: var(--gold); }
@@ -492,7 +491,7 @@ button, input, select, textarea { font: inherit; }
   --gold-leaf: linear-gradient(180deg, #fbeec0 0%, #e8c77a 38%, #a8822a 52%, #e9cf86 70%, #c9a24a 100%);
 }
 
-/* Floor pattern at about 4% behind dark pages; the ivory reading surface gets its own version */
+/* Floor pattern at about 2.5% behind dark pages (kept faint for readability); the ivory reading surface gets its own version */
 body { background-color: var(--obsidian); background-image: url(/brand/art/opus.svg); background-size: 120px 120px; }
 .on-ivory {
   background-color: var(--ivory);
@@ -539,7 +538,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 
 /* Mosaic tiles faded in at the right edge behind story lists (subtle) */
 .listing { position: relative; isolation: isolate; }
-.listing::before { content: ''; position: absolute; z-index: -1; inset: -20px calc(-1 * var(--gutter)) -20px auto; width: 46%; background: url(/brand/art/mosaic-dark.svg) right center / cover no-repeat; opacity: 0.12; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); pointer-events: none; }
+.listing::before { content: ''; position: absolute; z-index: -1; inset: -20px calc(-1 * var(--gutter)) -20px auto; width: 46%; background: url(/brand/art/mosaic-dark.svg) right center / cover no-repeat; opacity: 0.06; -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); pointer-events: none; }
 /* Sidebar: a plain charcoal panel */
 .listing aside { align-self: start; padding: 22px; background: var(--charcoal); border: 1px solid var(--rule-dark); }
 .listing aside .house { background: transparent; border: 0; padding: 0; }
@@ -680,7 +679,7 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .section-ivory .cols-3 > * + *::before { border-left-color: var(--rule-light); }
 .section-ivory .section-grid { border-bottom-color: var(--rule-light); }
 .section-ivory .listing .story-row::before { color: var(--burgundy); }
-.section-ivory .listing::before { background-image: url(/brand/art/mosaic-ivory.svg); opacity: 0.14; }
+.section-ivory .listing::before { background-image: url(/brand/art/mosaic-ivory.svg); opacity: 0.06; }
 .section-ivory .listing aside { background: var(--white); border-color: var(--rule-light); }
 .section-ivory .chip-list a { border-color: var(--rule-light); }
 .section-ivory .chip-list a:hover { border-color: var(--burgundy); color: var(--burgundy); }
@@ -849,6 +848,8 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .weekly h2 { margin: 8px 0 6px; font: 600 28px/1.15 var(--serif); }
 .weekly h2 a:hover { color: var(--gold); }
 .weekly p { margin: 6px 0 0; color: var(--on-dark-2); }
+.weekly .weekly-date { font-size: 14px; }
+.band .eyebrow + .band-head { margin-top: 8px; }
 .big-read .feature-card { margin: 0; }
 .report-dl { margin: 18px 0 0; }
 
@@ -869,3 +870,34 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .live-updates .prose > :first-child { margin-top: 8px; }
 .live-by { margin: 6px 0 0; font: 500 13px/1.3 var(--sans); color: var(--ink-2); }
 .live-summary { margin-bottom: 12px; }
+
+/* Ivory sections: the lead card stays dark, so its label and meta keep the dark-surface colours */
+.section-ivory .feature-card .label, .section-ivory .feature-card .label a { color: var(--gold); }
+.section-ivory .feature-card .meta, .section-ivory .feature-card .meta a { color: var(--on-dark-2); }
+
+/* Contributor cards take the height of their own content */
+.directory { align-items: start; }
+.page-hero--art-lattice .page-hero-art { top: 50%; right: 8%; width: 200px; height: auto; transform: translateY(-50%); object-fit: contain; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 760px) { .page-hero--art-lattice .page-hero-art { width: 110px; right: 6%; opacity: 0.14; } }
+
+/* Masthead dropdown: aligned to the right edge of "More", with a gold top rule and even spacing */
+.main-nav .more-menu { right: 0; left: auto; top: calc(100% + 6px); min-width: 230px; padding: 8px 0; background: var(--obsidian-2); border: 1px solid var(--rule-gold); border-top: 2px solid var(--gold); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.main-nav .more-menu a { display: block; padding: 11px 20px; font: 600 13px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; border: 0; }
+.main-nav .more-menu a:hover, .main-nav .more-menu a:focus-visible { color: var(--gold); background: rgba(212, 175, 55, .06); }
+.main-nav .more-menu a + a { border-top: 1px solid var(--rule-dark); }
+
+/* Short pages: the footer sits at the bottom of the window, not above an empty band */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > main { flex: 1 0 auto; }
+body > main { display: flex; flex-direction: column; }
+body > main > :last-child { flex: 1 0 auto; }
+
+/* Page-head textures dimmed so headlines and standfirsts read first */
+.page-hero--dark.page-hero--gold, .author-hero { background: linear-gradient(rgba(14, 13, 14, .5), rgba(14, 13, 14, .5)), #0e0d0e url(/brand/art/texture-gold.svg) center / cover; }
+.page-hero--dark.page-hero--red { background: linear-gradient(rgba(14, 13, 14, .5), rgba(14, 13, 14, .5)), #0e0d0e url(/brand/art/texture-red.svg) center / cover; }
+
+/* Phones: in the homepage section bands, the first story keeps its picture; the rest read as compact headlines */
+@media (max-width: 640px) {
+  .home-band .cols-3 > .story + .story .thumb, .home-band .cols-3 > .story + .story > p { display: none; }
+  .home-band .cols-3 > .story + .story h3 { font-size: 20px; }
+}

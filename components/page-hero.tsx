@@ -1,7 +1,7 @@
 /**
  * The page head used across the site, after the blueprint boards: a dark textured band (or an ivory one),
  * an editorial serif title in title case, and one piece of artwork on the right that belongs to the page:
- * the bust (Opinion, authors), the lattice B (About, 404), the globe (Technology), gold cubes (Explainers),
+ * the bust (authors), the emblem's lattice B (About, 404), the globe (Technology), gold cubes (Explainers),
  * rising bars (Research, decorative only), the curved mosaic (Submit), a mosaic corner (ivory sections) or a faint emblem.
  */
 export type HeroArt = 'bust' | 'lattice' | 'globe' | 'cubes' | 'bars' | 'arc' | 'emblem' | 'mosaic' | 'none'
@@ -9,11 +9,11 @@ export type HeroTone = 'dark' | 'ivory'
 
 const ART_SRC: Partial<Record<HeroArt, string>> = {
   bust: '/brand/art/bust.webp',
-  lattice: '/brand/art/lattice-b.webp',
+  lattice: '/brand/emblem.svg',
   globe: '/brand/art/globe.webp',
-  cubes: '/brand/art/technology.webp',
+  cubes: '/brand/art/cubes.svg',
   bars: '/brand/art/research-bars.svg',
-  arc: '/brand/art/mosaic-arc.webp',
+  arc: '/brand/art/mosaic-arch.svg',
   emblem: '/brand/emblem.svg',
   mosaic: '/brand/art/article-mosaic.webp',
 }

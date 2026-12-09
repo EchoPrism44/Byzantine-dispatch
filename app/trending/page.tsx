@@ -19,7 +19,8 @@ export default function TrendingPage() {
   return (
     <>
       <PageHero eyebrow="Readers" title="Trending" standfirst="The stories readers are opening most, ranked by page views." art="emblem" />
-      <div className="wrap listing listing-full">
+      <div className="wrap">
+      <div className="listing listing-full">
         <div>
           {trending.length === 0 && mostRead.length === 0 ? (
             <Empty title="Not enough readership data yet" text="This page fills in once there are enough real page views to rank stories fairly." />
@@ -41,6 +42,7 @@ export default function TrendingPage() {
             </>
           )}
         </div>
+      </div>
       </div>
     </>
   )

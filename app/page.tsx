@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { AdSlot } from '../components/ad-slot'
-import { Brand, Emblem } from '../components/brand'
+import { Emblem } from '../components/brand'
 import { MarketWatch } from '../components/market-watch'
 import { NewsletterForm } from '../components/newsletter-form'
 import { FeatureCard, HeadlineRow, MiniRow, StoryCard, StoryLabel, StoryMeta, StoryRow, sectionArt } from '../components/story'
@@ -11,29 +11,6 @@ import { SECTIONS, TOPICS } from '../lib/taxonomy'
 
 /** Hero artwork (interim, from the brand blueprint): replace public/brand/art/hero.webp with the final piece. */
 const HERO_ART = '/brand/art/hero.webp'
-
-const VALUES = [
-  { title: 'Real Authors', text: 'Every piece carries a byline.', icon: <path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z" /> },
-  { title: 'Editorial Integrity', text: 'Fact-checked. Well sourced.', icon: <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4" /> },
-  { title: 'Open Submissions', text: 'New voices welcome.', icon: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" /> },
-  { title: 'Deeper Context', text: 'More than headlines.', icon: <path d="m12 3 9 6-9 12L3 9l9-6Zm-9 6h18M12 3v18" /> },
-]
-
-function Values() {
-  return (
-    <section className="values" aria-label="What we stand for">
-      <ul className="wrap">
-        {VALUES.map((v) => (
-          <li key={v.title}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true">{v.icon}</svg>
-            <div><strong>{v.title}</strong><span>{v.text}</span></div>
-          </li>
-        ))}
-        <li className="values-brand"><Brand variant="footer" /></li>
-      </ul>
-    </section>
-  )
-}
 
 /** Full-bleed hero artwork on the right, fading into the page behind the headline. */
 function HeroArt({ src, own = false }: { src: string; own?: boolean }) {
@@ -83,13 +60,13 @@ function Journal({ compact = false }: { compact?: boolean }) {
 function StoryBand({ id, title, items, href, eyebrow, tone }: { id: string; title: string; items: Article[]; href?: string; eyebrow?: string; tone?: 'charcoal' }) {
   if (items.length === 0) return null
   return (
-    <section className={tone === 'charcoal' ? 'band band-charcoal' : 'band'} aria-labelledby={`h-${id}`}>
+    <section className={tone === 'charcoal' ? 'band band-charcoal home-band' : 'band home-band'} aria-labelledby={`h-${id}`}>
       <div className="wrap">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <div className="band-head"><h2 id={`h-${id}`}>{title}</h2><span className="rule" />{href && <Link href={href}>View all →</Link>}</div>
         {items.length === 1
           ? <div className="more-solo"><StoryRow article={items[0]} /></div>
-          : <div className={items.length === 2 ? 'cols cols-2 even' : 'cols cols-3'}>{items.map((a) => <StoryCard key={a.slug} article={a} />)}</div>}
+          : <div className="cols cols-3">{items.map((a) => <StoryCard key={a.slug} article={a} />)}</div>}
       </div>
     </section>
   )
@@ -148,7 +125,7 @@ function WeeklyBriefing({ issue }: { issue: { title: string; date?: string; summ
         <div className="weekly">
           <span className="eyebrow">Weekly briefing</span>
           <h2 id="h-weekly">{external ? <a href={issue.link} target="_blank" rel="noopener noreferrer">{issue.title}</a> : <Link href={issue.link}>{issue.title}</Link>}</h2>
-          {issue.date && <p className="meta"><time dateTime={issue.date}>{formatDate(issue.date)}</time></p>}
+          {issue.date && <p className="weekly-date"><time dateTime={issue.date}>{formatDate(issue.date)}</time></p>}
           {issue.summary && <p>{issue.summary}</p>}
         </div>
       </div>
@@ -181,7 +158,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <Values />
         <section className="band">
           <div className="wrap cols cols-2">
             <div>
@@ -206,6 +182,12 @@ export default function HomePage() {
   const front = latest.filter((a) => a.slug !== lead.slug).slice(0, 4)
   place.mark(topStories)
   if (research) place.mark([research])
+  // Editors' choices are placed first, so an automatic column never takes a piece the desk chose for a section
+  const picks = place.take(editorsPicks, 3)
+  const focus = inFocus ? place.take(inFocus.items, 3, 2) : []
+  const exclusives = place.take(exclusive, 3)
+  const bigReadPiece = bigRead && !place.has(bigRead.slug) ? (place.mark([bigRead]), bigRead) : undefined
+  const chosenPerspectives = place.take(perspectives, 3)
   const researchCol = place.take(getArticlesBySection('research'), 2)
   const opinionCol = place.take(getArticlesBySection('opinion'), 1)
   const showSideAd = sidebarSlot.mode !== 'off' && !sidebarIsNewsletter
@@ -213,16 +195,14 @@ export default function HomePage() {
   const widths: Record<string, string> = { latest: '1.3fr', research: '1.25fr', opinion: '1fr', journal: '0.85fr' }
 
   const { trending, mostRead } = getRankings()
-  const picks = place.take(editorsPicks, 3)
-  const focus = inFocus ? place.take(inFocus.items, 3, 2) : []
-  const exclusives = place.take(exclusive, 3)
-  const bigReadPiece = bigRead && !place.has(bigRead.slug) ? (place.mark([bigRead]), bigRead) : undefined
   const all = getArticles()
-  const marketsBand = place.take(all.filter((a) => a.section === 'markets' || a.section === 'analysis'), 3, 2)
-  const techBand = place.take(all.filter((a) => a.section === 'technology' || inGroups(['Technology'])(a)), 3, 2)
-  const defiBand = place.take(all.filter(inGroups(['DeFi', 'Digital finance'])), 3, 2)
-  const perspectivesBand = place.take([...perspectives, ...getArticlesBySection('opinion')], 3, 2)
+  // Section bands before topic bands, so each section keeps its own pieces
+  const perspectivesBand = chosenPerspectives.length >= 2 ? chosenPerspectives : [...chosenPerspectives, ...place.take(getArticlesBySection('opinion'), 3 - chosenPerspectives.length, 2 - chosenPerspectives.length)]
   const explainersBand = place.take(getArticlesBySection('learn'), 3, 2)
+  const marketsBand = place.take(all.filter((a) => a.section === 'markets' || a.section === 'analysis'), 3, 2)
+  const isTech = inGroups(['Technology'])
+  const techBand = place.take([...all.filter((a) => a.section === 'technology'), ...all.filter((a) => a.section !== 'technology' && isTech(a))], 3, 2)
+  const defiBand = place.take(all.filter(inGroups(['DeFi', 'Digital finance'])), 3, 2)
   // Single leftovers are pooled so nothing published is unreachable from the front page
   const more = place.take(all, 6, 2)
   const finding = research?.keyFindings[0]

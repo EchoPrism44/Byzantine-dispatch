@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
   trailingSlash: false,
+  devIndicators: false, // no development badge, even in `next dev`
 }
 
 export default nextConfig

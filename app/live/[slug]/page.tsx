@@ -57,7 +57,7 @@ export default async function LiveCoveragePage({ params }: { params: Promise<{ s
     <div className="on-ivory">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <article>
-        <header className="wrap article-head live-head">
+        <header className={`wrap article-head live-head${l.image ? '' : ' with-mosaic'}`}>
           <div className="article-head-copy">
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/live">Live</Link>
@@ -72,6 +72,7 @@ export default async function LiveCoveragePage({ params }: { params: Promise<{ s
               <span>{active ? 'Last update' : 'Ended'} <TimeAgo date={last} label={formatDateTime(last)} /></span>
             </div>
           </div>
+          {!l.image && <div className="article-mosaic" aria-hidden="true"><img src="/brand/art/article-mosaic.webp" alt="" /></div>}
           {l.image && (
             <figure className="hero-figure">
               <div className="frame"><img src={l.image} alt={l.imageAlt ?? ''} /></div>

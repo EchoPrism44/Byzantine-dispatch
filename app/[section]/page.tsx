@@ -12,10 +12,10 @@ import { SECTIONS, TOPICS, getSection } from '../../lib/taxonomy'
 const SECTION_HERO: Record<string, { art: HeroArt; tone: HeroTone }> = {
   news: { art: 'emblem', tone: 'dark' },
   markets: { art: 'mosaic', tone: 'ivory' },
-  research: { art: 'bars', tone: 'ivory' },
+  research: { art: 'mosaic', tone: 'ivory' },
   analysis: { art: 'mosaic', tone: 'ivory' },
   technology: { art: 'globe', tone: 'dark' },
-  opinion: { art: 'bust', tone: 'ivory' },
+  opinion: { art: 'mosaic', tone: 'ivory' },
   learn: { art: 'cubes', tone: 'dark' },
 }
 
@@ -46,12 +46,14 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const grid = rest.length >= 3 ? rest.slice(0, 3) : []
   const rows = rest.slice(grid.length)
   const topics = TOPICS.filter((t) => articles.some((a) => a.topics.includes(t.slug)))
+  // An empty section with no topics and no sidebar space stays compact: one column, no near-empty side box
+  const hasAside = topics.length > 0 || getAdSlot('sidebar').mode !== 'off'
   const hero = SECTION_HERO[section.slug] ?? { art: 'emblem', tone: 'dark' }
   return (
     <div className={hero.tone === 'ivory' ? 'on-ivory section-ivory' : undefined}>
       <PageHero eyebrow="Section" title={section.name} standfirst={section.description} art={hero.art} tone={hero.tone} />
       <div className="wrap">
-      <div className="listing">
+      <div className={hasAside ? 'listing' : 'listing listing-full'}>
         <div>
           {articles.length === 0 ? (
             <>
@@ -73,7 +75,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
             </>
           )}
         </div>
-        <aside>
+        {hasAside && <aside>
           {topics.length > 0 && (
             <div>
               <div className="band-head"><h2>Topics</h2><span className="rule" /></div>
@@ -82,7 +84,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
           )}
           <AdSlot id="sidebar" stacked />
           <p className="meta"><a href={`/${section.slug}/rss.xml`}>RSS feed for {section.name}</a></p>
-        </aside>
+        </aside>}
       </div>
       </div>
     </div>
