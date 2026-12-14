@@ -7,7 +7,14 @@ import { PageHero, type HeroArt } from './page-hero'
 /** About, policies and other pages written in content/pages/<slug>.mdx (editable in the newsroom). */
 export function pageMetadata(slug: string): Metadata {
   const page = getPage(slug)
-  return page ? { title: page.title, description: page.description, alternates: { canonical: `/${slug}` } } : {}
+  if (!page) return {}
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: { canonical: `/${slug}` },
+    openGraph: { type: 'website', title: page.title, description: page.description, url: `/${slug}` },
+    twitter: { card: 'summary_large_image', title: page.title, description: page.description },
+  }
 }
 
 /** A dark page head (faint emblem by default; the lattice B on About, the curved mosaic on Submit) above the ivory reading surface, or a dark one (Submit). */

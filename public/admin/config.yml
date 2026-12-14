@@ -325,6 +325,7 @@
         {
           "name": "updated",
           "label": "Updated",
+          "hint": "Set on substantive changes. Record factual corrections in Corrections below.",
           "widget": "datetime",
           "format": "YYYY-MM-DDTHH:mm:ssZ",
           "required": false
@@ -655,6 +656,7 @@
             {
               "name": "breaking",
               "label": "Breaking news bar",
+              "hint": "Use a verified headline and its published link. Turn off Show when the alert is no longer current.",
               "widget": "object",
               "fields": [
                 {

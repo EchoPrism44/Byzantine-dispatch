@@ -821,3 +821,25 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
 .journal-compact p { grid-column: 1; margin: 0; }
 .journal-compact .btn { grid-column: 2; grid-row: 2 / span 2; }
 @media (max-width: 700px) { .journal-compact { grid-template-columns: 1fr; } .journal-compact .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; } }
+
+/* Keep complete headlines readable at every viewport. */
+.hero h1 { display: block; overflow: visible; overflow-wrap: anywhere; text-wrap: balance; }
+.breaking .wrap { padding-block: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.breaking strong { flex: none; }
+.refresh-news { background: var(--ivory); text-align: center; }
+.refresh-news button { color: var(--burgundy); padding: 12px; font: 600 14px var(--sans); text-decoration: underline; }
+@media (max-width: 899px) {
+  .hero:not(.has-photo) .hero-inner { margin-top: -32px; padding-bottom: 28px; }
+  .hero:not(.has-photo) .hero-art { height: clamp(176px, 52vw, 260px); }
+  .hero h1 { font-size: clamp(32px, 8vw, 48px); line-height: 1.08; }
+  .hero-standfirst { margin-bottom: 16px; }
+}
+.coverage-topics { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding-block: 14px; font: 500 13px var(--sans); color: var(--ivory); }
+.coverage-topics strong { text-transform: uppercase; font-size: 11px; letter-spacing: .1em; color: var(--gold); }
+.coverage-topics a { padding-block: 6px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .coverage-topics strong { width: 100%; } }
+@media (max-width: 380px) {
+  .header-row, .brand-masthead { gap: 8px; }
+  .brand-masthead .wordmark { font-size: clamp(17px, 5.3vw, 20px); }
+  .brand-masthead .emblem { width: 34px; }
+}

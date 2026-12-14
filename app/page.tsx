@@ -3,8 +3,9 @@ import { AdSlot } from '../components/ad-slot'
 import { Brand, Emblem } from '../components/brand'
 import { NewsletterForm } from '../components/newsletter-form'
 import { HeadlineRow, MiniRow, StoryCard, StoryLabel, StoryMeta, StoryRow, sectionArt } from '../components/story'
-import { articleUrl, getAdSlot, getArticlesBySection, getFrontPage } from '../lib/content'
-import { SECTIONS } from '../lib/taxonomy'
+import { articleUrl, getArticles, getAdSlot, getArticlesBySection, getFrontPage } from '../lib/content'
+import { coverageTopics } from '../lib/news'
+import { getTopic, SECTIONS } from '../lib/taxonomy'
 
 /** Hero artwork (interim, from the brand blueprint): replace public/brand/art/hero.webp with the final piece. */
 const HERO_ART = '/brand/art/hero.webp'
@@ -67,7 +68,7 @@ function Briefing() {
 function Journal({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? 'journal journal-compact' : 'journal'}>
-      <span className="eyebrow">Join our journal</span>
+      <span className="eyebrow">Write for us</span>
       <h2>Write for Byzantine Dispatch</h2>
       <p>Contribute articles, research and insights. Every published contributor has a permanent author page.</p>
       <Link href="/submit" className="btn btn-gold">Submit Your Work →</Link>
@@ -76,7 +77,7 @@ function Journal({ compact = false }: { compact?: boolean }) {
 }
 
 export default function HomePage() {
-  const { lead, topStories, latest, editorsPicks, research } = getFrontPage()
+  const { lead, curated, topStories, latest, editorsPicks, research } = getFrontPage()
   const sidebarSlot = getAdSlot('sidebar')
   const sidebarIsNewsletter = sidebarSlot.mode === 'house' && sidebarSlot.promo === 'newsletter'
 
@@ -90,7 +91,7 @@ export default function HomePage() {
             <div className="hero-copy">
               <span className="eyebrow ruled">The Intersection of Crypto, Capital &amp; Ideas</span>
               <h1>Beyond the Noise.<br />Beneath the Surface.</h1>
-              <p className="hero-standfirst">Independent journalism, original research and perspectives on the evolving digital economy. The first edition is in preparation.</p>
+              <p className="hero-standfirst">Independent news on crypto markets, regulation and the technology behind digital finance. Our first edition is in preparation.</p>
               <div className="actions"><Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link></div>
             </div>
           </div>
@@ -113,8 +114,7 @@ export default function HomePage() {
     )
   }
 
-  // The front band under the hero, as in the blueprint: Latest News, Research, Opinion and the journal invitation.
-  // Each column appears only when it has something to show; nothing is repeated between columns.
+  // Reserve the first columns for reporting, then fill the remaining bands.
   const shown = new Set<string>([lead.slug])
   const take = <T extends { slug: string }>(items: T[], n: number) => {
     const out = items.filter((a) => !shown.has(a.slug)).slice(0, n)
@@ -122,15 +122,17 @@ export default function HomePage() {
     return out
   }
   if (research) shown.add(research.slug)
-  const front = take(latest, 4)
-  const researchCol = take(getArticlesBySection('research'), 2)
+  const topics = coverageTopics(getArticles())
+  const pinned = take(curated, 5)
+  const front = take(latest, 6)
+  const marketsCol = take(getArticlesBySection('markets'), 3)
   const opinionCol = take(getArticlesBySection('opinion'), 1)
   const showSideAd = sidebarSlot.mode !== 'off' && !sidebarIsNewsletter
-  const columns = [front.length > 0 && 'latest', researchCol.length > 0 && 'research', opinionCol.length > 0 && 'opinion', showSideAd && 'journal'].filter(Boolean) as string[]
-  const widths: Record<string, string> = { latest: '1.3fr', research: '1.25fr', opinion: '1fr', journal: '0.85fr' }
+  const columns = [front.length > 0 && 'latest', marketsCol.length > 0 && 'markets', opinionCol.length > 0 && 'opinion', showSideAd && 'journal'].filter(Boolean) as string[]
+  const widths: Record<string, string> = { latest: '1.3fr', markets: '1.25fr', opinion: '1fr', journal: '0.85fr' }
 
+  const secondary = [...pinned, ...take(topStories, 5 - pinned.length)]
   const picks = take(editorsPicks, 3)
-  topStories.forEach((a) => shown.add(a.slug))
   // Section bands further down: a section with two or more unseen pieces gets its own band; single leftovers are pooled.
   const leftovers = SECTIONS.filter((s) => s.slug !== 'news' && s.slug !== 'research')
     .map((s) => ({ section: s, items: getArticlesBySection(s.slug).filter((a) => !shown.has(a.slug)).slice(0, 3) }))
@@ -154,7 +156,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="front" aria-label="Latest">
+      {topics.length > 0 && (
+        <nav className="wrap coverage-topics" aria-label="Most covered topics this week">
+          <strong>Most covered · 7 days</strong>
+          {topics.map(([slug, count]) => (
+            <Link key={slug} href={`/topics/${slug}`}>{getTopic(slug)?.name} ({count})</Link>
+          ))}
+        </nav>
+      )}
+
+      {columns.length > 0 && <section className="front" aria-label="Latest">
         <div className="wrap front-grid" style={{ gridTemplateColumns: columns.map((c) => `minmax(0, ${widths[c]})`).join(' ') }} data-cols={columns.length}>
           {front.length > 0 && (
             <div className="front-col">
@@ -163,10 +174,10 @@ export default function HomePage() {
               {front.slice(1).map((a) => <HeadlineRow key={a.slug} article={a} />)}
             </div>
           )}
-          {researchCol.length > 0 && (
+          {marketsCol.length > 0 && (
             <div className="front-col">
-              <div className="band-head"><h2>Research</h2><span className="rule" /></div>
-              {researchCol.map((a) => <MiniRow key={a.slug} article={a} />)}
+              <div className="band-head"><h2>Markets</h2><span className="rule" /><Link href="/markets">View all →</Link></div>
+              {marketsCol.map((a) => <MiniRow key={a.slug} article={a} />)}
             </div>
           )}
           {opinionCol.length > 0 && (
@@ -181,14 +192,14 @@ export default function HomePage() {
             </div>
           )}
         </div>
-      </section>
+      </section>}
 
-      {topStories.length > 0 && (
+      {secondary.length > 0 && (
         <section className="top-stories" aria-labelledby="h-top">
           <div className="wrap">
             <div className="band-head"><h2 id="h-top">Top stories</h2><span className="rule" /></div>
-            <ol data-count={topStories.length}>
-              {topStories.map((a, i) => (
+            <ol data-count={secondary.length}>
+              {secondary.map((a, i) => (
                 <li key={a.slug}>
                   <span className="numeral" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <div>

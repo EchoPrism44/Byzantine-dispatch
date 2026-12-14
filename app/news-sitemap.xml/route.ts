@@ -1,3 +1,4 @@
+import { isReporting } from '../../lib/news'
 import { articleUrl, getArticles } from '../../lib/content'
 import { SITE, absoluteUrl } from '../../lib/site'
 
@@ -8,7 +9,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function GET() {
   const since = Date.now() - 48 * 3600 * 1000
   const urls = getArticles()
-    .filter((a) => Date.parse(a.date) >= since)
+    .filter((a) => !a.draft && isReporting(a) && Date.parse(a.date) >= since && Date.parse(a.date) <= Date.now())
     .map((a) => `  <url>
     <loc>${absoluteUrl(articleUrl(a))}</loc>
     <news:news>
