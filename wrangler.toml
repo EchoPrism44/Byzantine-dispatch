@@ -6,3 +6,7 @@ main = "server/worker.ts"
 directory = "./out"
 not_found_handling = "404-page"
 run_worker_first = ["/api/*"]
+
+# Workers Builds can call wrangler versions upload directly on a fresh checkout.
+[build]
+command = "npm run build"
