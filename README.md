@@ -143,3 +143,9 @@ Use **News** for the chronological news column and **Markets** for financial rep
 For urgent updates publish immediately and confirm the Pages deployment. Set the breaking headline and link in Front page, then clear the alert when it expires. Open tabs check the static dispatch file every minute while visible. The homepage offers a refresh when headlines change. Scheduled Actions can run late and require the deploy hook. Six rebuilds a day use up to 186 monthly builds before editorial and preview deployments.
 
 Before launch verify the canonical domain, email delivery, editorial sign-in and current legal terms. Check a published article and both sitemaps in Search Console. Use an original image at least 1200 pixels wide for major stories.
+
+### Cloudflare Workers Builds
+
+Run `npm run build` before deploying. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
+
+For local Pages emulation use `npx wrangler pages dev out --config wrangler.pages.toml`. Pages Git builds use the dashboard output directory `out`.
