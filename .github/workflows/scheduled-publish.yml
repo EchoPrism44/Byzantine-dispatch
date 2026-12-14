@@ -1,10 +1,10 @@
 name: Scheduled publish
 
 # Articles with a future publication date go live on the first build after that time.
-# This rebuilds the site on Cloudflare Pages every day so scheduled pieces appear without anyone pushing.
+# This rebuilds the site on Cloudflare Pages every four hours so scheduled pieces appear without anyone pushing.
 on:
   schedule:
-    - cron: '17 5 * * *' # 05:17 UTC daily
+    - cron: '17 */4 * * *' # every four hours, UTC
   workflow_dispatch:
 
 permissions: {}
