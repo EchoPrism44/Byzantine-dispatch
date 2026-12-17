@@ -4,7 +4,7 @@
     "name": "github",
     "repo": "EchoPrism44/byzantine-dispatch",
     "branch": "main",
-    "base_url": "https://byzantine-dispatch.pages.dev",
+    "base_url": "https://byzantine-dispatch.docheck.workers.dev",
     "auth_endpoint": "api/auth",
     "commit_messages": {
       "create": "Create {{collection}} “{{slug}}”",
@@ -15,8 +15,8 @@
     }
   },
   "publish_mode": "editorial_workflow",
-  "site_url": "https://byzantine-dispatch.pages.dev",
-  "display_url": "https://byzantine-dispatch.pages.dev",
+  "site_url": "https://byzantine-dispatch.docheck.workers.dev",
+  "display_url": "https://byzantine-dispatch.docheck.workers.dev",
   "logo_url": "/brand/emblem.svg",
   "media_folder": "public/images/uploads",
   "public_folder": "/images/uploads",

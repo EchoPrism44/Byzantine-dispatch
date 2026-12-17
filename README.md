@@ -114,7 +114,7 @@ npm run build        # static site in out/
 ```
 
 - To preview with other content: `CONTENT_DIR=/path/to/content npm run build`.
-- To include drafts in a build: `PREVIEW_DRAFTS=1`.
+- Local builds can include drafts with `PREVIEW_DRAFTS=1`. Workers Builds ignores this flag when `WORKERS_CI=1`.
 
 ### Structure
 
@@ -146,6 +146,6 @@ Before launch verify the canonical domain, email delivery, editorial sign-in and
 
 ### Cloudflare Workers Builds
 
-Set the Workers build command to `npm run build`. Use the full public origin for `NEXT_PUBLIC_SITE_URL`. A bare `pages.dev` falls back to `https://byzantine-dispatch.pages.dev`. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
+Set the Workers build command to `npm run build`. Use the full public origin for `NEXT_PUBLIC_SITE_URL`. A bare `pages.dev` falls back to `https://byzantine-dispatch.docheck.workers.dev`. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
 
 For local Pages emulation use `npx wrangler pages dev out --config wrangler.pages.toml`. Pages Git builds use the dashboard output directory `out`.
