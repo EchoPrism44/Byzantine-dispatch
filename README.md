@@ -146,6 +146,6 @@ Before launch verify the canonical domain, email delivery, editorial sign-in and
 
 ### Cloudflare Workers Builds
 
-Wrangler runs `npm run build` automatically. Leave the separate Workers build command empty to avoid building twice. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
+Set the Workers build command to `npm run build`. Use the full public origin for `NEXT_PUBLIC_SITE_URL`. A bare `pages.dev` falls back to `https://byzantine-dispatch.pages.dev`. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
 
 For local Pages emulation use `npx wrangler pages dev out --config wrangler.pages.toml`. Pages Git builds use the dashboard output directory `out`.

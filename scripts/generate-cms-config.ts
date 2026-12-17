@@ -6,6 +6,7 @@
  *
  * The output is JSON, which is valid YAML, so Decap CMS reads it as config.yml.
  */
+import { SITE } from '../lib/site.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 import { FORMATS, SECTIONS, TOPICS } from '../lib/taxonomy.ts'
@@ -13,7 +14,7 @@ import { FORMATS, SECTIONS, TOPICS } from '../lib/taxonomy.ts'
 const REPO = 'EchoPrism44/byzantine-dispatch'
 // Sign-in screen logo: the final emblem once it is added to public/brand, otherwise the placeholder favicon
 const logoUrl = fs.existsSync(path.join(process.cwd(), 'public', 'brand', 'emblem.svg')) ? '/brand/emblem.svg' : '/favicon.svg'
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://byzantine-dispatch.pages.dev').replace(/\/$/, '')
+const siteUrl = SITE.url
 
 const options = (items: { slug: string; name: string }[]) => items.map((i) => ({ label: i.name, value: i.slug }))
 const articleRelation = (name: string, label: string, extra: Record<string, unknown> = {}) => ({
