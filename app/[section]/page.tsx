@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
   return {
     title: section.name,
     description: section.description,
+    openGraph: { title: section.name, description: section.description, url: `/${section.slug}` },
+    twitter: { card: "summary_large_image", title: section.name, description: section.description },
     alternates: { canonical: `/${section.slug}`, types: { 'application/rss+xml': [{ url: `/${section.slug}/rss.xml`, title: section.name }] } },
     robots: empty ? { index: false, follow: true } : undefined, // don't index empty archives
   }

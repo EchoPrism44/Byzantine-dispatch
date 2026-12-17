@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import { getFrontPage } from '../lib/content'
+import { dispatch } from '../lib/dispatch'
+import { NewsAlert } from './news-alert'
 import { AdSlot } from './ad-slot'
 import { Brand } from './brand'
 import { MainNav, MobileDrawer } from './main-nav'
 
 /** One-row masthead, as in the blueprint: lockup, section navigation, search and the subscribe button. */
 export function SiteHeader() {
-  const { breaking } = getFrontPage()
   return (
     <>
       <header className="site-header">
@@ -24,14 +24,7 @@ export function SiteHeader() {
         </div>
       </header>
       <div className="bz-key" aria-hidden="true" />
-      {breaking && (
-        <div className="breaking" role="status">
-          <div className="wrap">
-            <strong>Breaking</strong>
-            {breaking.link ? <Link href={breaking.link}>{breaking.text}</Link> : <span>{breaking.text}</span>}
-          </div>
-        </div>
-      )}
+      <NewsAlert initial={dispatch()} />
       <AdSlot id="header" />
     </>
   )

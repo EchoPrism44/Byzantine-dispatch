@@ -13,6 +13,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], display
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
   description: SITE.description,
   alternates: { canonical: '/', types: { 'application/rss+xml': [{ url: '/rss.xml', title: SITE.name }] } },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },

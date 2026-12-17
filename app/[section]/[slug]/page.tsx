@@ -1,3 +1,4 @@
+import { isReporting } from '../../../lib/news'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
     title,
     description,
     alternates: { canonical: a.canonical || articleUrl(a) },
-    robots: a.draft ? { index: false, follow: false } : undefined,
+    robots: a.draft ? { index: false, follow: false } : { 'max-image-preview': 'large' },
     openGraph: { type: 'article', title, description, url: absoluteUrl(articleUrl(a)), publishedTime: a.date, modifiedTime: a.updated || a.date, section: getSection(a.section)?.name, tags: a.topics.map((t) => getTopic(t)?.name ?? t), images },
     twitter: { card: 'summary_large_image', title, description, images: a.image ? [a.image] : undefined },
   }
@@ -55,7 +56,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': a.format === 'news' ? 'NewsArticle' : isResearch ? 'Report' : 'Article',
+      '@type': isReporting(a) ? 'NewsArticle' : isResearch ? 'Report' : 'Article',
       headline: a.title,
       description: a.standfirst,
       datePublished: a.date,

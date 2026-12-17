@@ -44,17 +44,18 @@ export function getFrontPage() {
 
   const lead = (config.lead && bySlug.get(config.lead)) || articles.find((a) => a.featured) || articles[0]
   const used = new Set(lead ? [lead.slug] : [])
-  const chosenTop = pick(config.topStories).filter((a) => !used.has(a.slug))
+  const chosenTop = pick([...new Set(config.topStories)]).filter((a) => !used.has(a.slug))
   const topStories = [...chosenTop, ...articles.filter((a) => !used.has(a.slug) && !chosenTop.includes(a))].slice(0, 5)
   topStories.forEach((a) => used.add(a.slug))
   const editorsPicks = pick(config.editorsPicks).filter((a) => a.slug !== lead?.slug).slice(0, 4)
   // Latest News is purely chronological and independent of curation: a Top Story can appear here too
-  const latest = articles.filter((a) => a.section === 'news' || a.format === 'news').slice(0, 8)
+  const latest = articles.filter((a) => a.section === 'news').slice(0, 8)
   const research = (config.featuredResearch && bySlug.get(config.featuredResearch)) || articles.find((a) => a.section === 'research' && a.slug !== lead?.slug)
   return {
     breaking: config.breaking.enabled && config.breaking.text ? config.breaking : undefined,
     lead,
     topStories,
+    curated: chosenTop.slice(0, 5),
     latest,
     editorsPicks,
     research,

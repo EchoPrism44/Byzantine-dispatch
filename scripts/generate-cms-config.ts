@@ -6,6 +6,7 @@
  *
  * The output is JSON, which is valid YAML, so Decap CMS reads it as config.yml.
  */
+import { SITE } from '../lib/site.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 import { FORMATS, SECTIONS, TOPICS } from '../lib/taxonomy.ts'
@@ -13,7 +14,7 @@ import { FORMATS, SECTIONS, TOPICS } from '../lib/taxonomy.ts'
 const REPO = 'EchoPrism44/byzantine-dispatch'
 // Sign-in screen logo: the final emblem once it is added to public/brand, otherwise the placeholder favicon
 const logoUrl = fs.existsSync(path.join(process.cwd(), 'public', 'brand', 'emblem.svg')) ? '/brand/emblem.svg' : '/favicon.svg'
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://byzantine-dispatch.pages.dev').replace(/\/$/, '')
+const siteUrl = SITE.url
 
 const options = (items: { slug: string; name: string }[]) => items.map((i) => ({ label: i.name, value: i.slug }))
 const articleRelation = (name: string, label: string, extra: Record<string, unknown> = {}) => ({
@@ -66,7 +67,7 @@ const config = {
         { name: 'authors', label: 'Authors', widget: 'relation', collection: 'authors', search_fields: ['name'], value_field: '{{slug}}', display_fields: ['name'], multiple: true, min: 1 },
         { name: 'editor', label: 'Editor', widget: 'relation', collection: 'authors', search_fields: ['name'], value_field: '{{slug}}', display_fields: ['name'], required: false },
         { name: 'date', label: 'Publication date', widget: 'datetime', format: 'YYYY-MM-DDTHH:mm:ssZ', hint: 'A future date schedules the article; it goes live on the first rebuild after that time.' },
-        { name: 'updated', label: 'Updated', widget: 'datetime', format: 'YYYY-MM-DDTHH:mm:ssZ', required: false },
+        { name: 'updated', label: 'Updated', hint: 'Set on substantive changes. Record factual corrections in Corrections below.', widget: 'datetime', format: 'YYYY-MM-DDTHH:mm:ssZ', required: false },
         { name: 'image', label: 'Thumbnail', widget: 'image', required: false, hint: '1200 × 675 px (16:9), WebP or JPG, without the headline in the image. Keep the main subject near the centre: on wide screens the top and bottom may be trimmed slightly.' },
         { name: 'imageAlt', label: 'Image description (alt text)', widget: 'string', required: false },
         { name: 'imageCredit', label: 'Image credit', widget: 'string', required: false },
@@ -141,7 +142,7 @@ const config = {
           label: 'Front page',
           file: 'content/homepage.json',
           fields: [
-            { name: 'breaking', label: 'Breaking news bar', widget: 'object', fields: [{ name: 'enabled', label: 'Show', widget: 'boolean', default: false }, { name: 'text', label: 'Text', widget: 'string', required: false }, { name: 'link', label: 'Link', widget: 'string', required: false }] },
+            { name: 'breaking', label: 'Breaking news bar', hint: 'Use a verified headline and its published link. Turn off Show when the alert is no longer current.', widget: 'object', fields: [{ name: 'enabled', label: 'Show', widget: 'boolean', default: false }, { name: 'text', label: 'Text', widget: 'string', required: false }, { name: 'link', label: 'Link', widget: 'string', required: false }] },
             articleRelation('lead', 'Lead story', { hint: 'Empty: the newest featured article, or the newest article.' }),
             articleRelation('topStories', 'Top stories (in order)', { multiple: true, max: 5, hint: 'Remaining slots fill with the latest articles.' }),
             articleRelation('editorsPicks', 'Editor’s picks', { multiple: true, max: 4 }),

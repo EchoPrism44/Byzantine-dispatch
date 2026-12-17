@@ -1,11 +1,9 @@
 {
   "header": {
-    "mode": "house",
-    "promo": "advertise"
+    "mode": "off"
   },
   "sidebar": {
-    "mode": "house",
-    "promo": "advertise"
+    "mode": "off"
   },
   "inArticle": {
     "mode": "off"

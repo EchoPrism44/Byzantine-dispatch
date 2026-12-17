@@ -20,14 +20,14 @@ An independent publication covering crypto, digital finance and emerging technol
 
 The front page and ads are edited under **Front page & advertising**:
 
-- **Front page:** the lead story, Top Stories (in order), Editor's Picks, featured research and the breaking-news bar. Any empty slot fills itself with the newest pieces. **Latest News** is always the newest news in date order, regardless of curation, so a Top Story can appear there too.
+- **Front page:** the lead story, Top Stories (in order), Editor's Picks, featured research and the breaking-news bar. Any empty slot fills itself with the newest pieces. **Latest News** is always the newest news in date order, regardless of curation, with the lead and pinned stories omitted to avoid repetition.
 - **Advertising slots:** five placements (below the header, sidebar, inside articles, between stories, above the footer). Each slot can be off, show our own promo (newsletter or *Submit your work*), or show a sponsor with an image, link and start/end dates. Sponsors are always labelled *Advertisement*.
 
 Useful details:
 
 | You want to… | Do this |
 |---|---|
-| Schedule a piece | Set a future publication date. It goes live on the first rebuild after that time; a daily rebuild runs at 05:17 UTC (see *Scheduled publishing*). |
+| Schedule a piece | Set a future publication date. It goes live on the first rebuild after that time; a rebuild runs every four hours at minute 17 UTC (see *Scheduled publishing*). |
 | Keep a merged piece off the site | Tick **Hold back (draft)**. |
 | Feature a piece | Tick **Featured**, or choose it as the lead under **Front page**. |
 | Add a writer | **Authors → New author.** Their profile page appears once they have a published piece. |
@@ -83,7 +83,7 @@ Until these are set, the forms reply politely that sign-ups and submissions open
 1. Cloudflare → your Pages project → **Settings → Builds → Deploy hooks**. Create a hook for `main`.
 2. GitHub → this repository → **Settings → Secrets and variables → Actions**. Add it as **`CF_DEPLOY_HOOK`**.
 
-`.github/workflows/scheduled-publish.yml` calls it every day, so future-dated articles appear without anyone pushing. You can also run it from the Actions tab.
+`.github/workflows/scheduled-publish.yml` calls it every four hours, so future-dated articles appear without anyone pushing. You can also run it from the Actions tab.
 
 ### 5. Domain
 Cloudflare Pages → **Custom domains** → add your domain. Then update `NEXT_PUBLIC_SITE_URL` and the OAuth app's URLs.
@@ -132,6 +132,20 @@ scripts/            newsroom config generator
 **Moving to a database later.** Pages only import from `lib/content/index.ts`, which reads through a `ContentSource` interface (`lib/content/types.ts`). To move to a database-backed CMS, implement that interface for it and swap one line in `lib/content/index.ts`. No page has to change.
 
 ### Free-tier notes
-- **Cloudflare Pages:** unlimited bandwidth and requests for static files; 500 builds a month (one per publish, plus the daily rebuild); 100,000 Function requests a day.
+- **Cloudflare Pages:** unlimited bandwidth and requests for static files; 500 builds a month (one per publish, plus six scheduled rebuilds per day); 100,000 Function requests a day.
 - **Resend:** 3,000 emails a month (100 a day) and 1,000 audience contacts on the free plan; upgrade when the list outgrows it. Send newsletters from Resend's Broadcasts.
 - **GitHub:** free private or public repository; Actions minutes are well within the free allowance.
+
+### News desk checks
+
+Use **News** for the chronological news column and **Markets** for financial reporting. Pin a headline in Top Stories to move it out of the automatic columns. Most covered counts reports by topic over seven days at build time, with a minimum of two reports. It measures editorial coverage, not clicks.
+
+For urgent updates publish immediately and confirm the Pages deployment. Set the breaking headline and link in Front page, then clear the alert when it expires. Open tabs check the static dispatch file every minute while visible. The homepage offers a refresh when headlines change. Scheduled Actions can run late and require the deploy hook. Six rebuilds a day use up to 186 monthly builds before editorial and preview deployments.
+
+Before launch verify the canonical domain, email delivery, editorial sign-in and current legal terms. Check a published article and both sitemaps in Search Console. Use an original image at least 1200 pixels wide for major stories.
+
+### Cloudflare Workers Builds
+
+Set the Workers build command to `npm run build`. Use the full public origin for `NEXT_PUBLIC_SITE_URL`. A bare `pages.dev` falls back to `https://byzantine-dispatch.pages.dev`. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
+
+For local Pages emulation use `npx wrangler pages dev out --config wrangler.pages.toml`. Pages Git builds use the dashboard output directory `out`.
