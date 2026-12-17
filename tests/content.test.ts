@@ -57,6 +57,17 @@ describe('content queries (fixtures)', () => {
     expect(content.getArticles().map((a) => a.slug)).toEqual(['newest-news', 'featured-piece', 'research-report', 'lead-story'])
   })
 
+  it('keeps drafts and scheduled stories out of Workers builds', () => {
+    vi.stubEnv('WORKERS_CI', '1')
+    vi.stubEnv('PREVIEW_DRAFTS', '1')
+    try {
+      expect(content.getArticles().map(a => a.slug)).toEqual(['newest-news', 'featured-piece', 'research-report', 'lead-story'])
+    } finally {
+      vi.stubEnv('PREVIEW_DRAFTS', '')
+      vi.stubEnv('WORKERS_CI', undefined)
+    }
+  })
+
   it('isPublished honours draft and schedule', () => {
     const base = { draft: false, date: '2026-01-01T00:00:00Z' } as Parameters<typeof content.isPublished>[0]
     expect(content.isPublished(base)).toBe(true)

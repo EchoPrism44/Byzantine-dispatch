@@ -11,7 +11,7 @@ export type * from './types'
 const source: ContentSource = createFileSource(process.env.CONTENT_DIR ? path.resolve(process.env.CONTENT_DIR) : undefined)
 
 /** Drafts and scheduled (future-dated) pieces show only in `next dev` or with PREVIEW_DRAFTS=1, never in a production build. */
-const showUnpublished = () => process.env.NODE_ENV === 'development' || process.env.PREVIEW_DRAFTS === '1'
+const showUnpublished = () => process.env.NODE_ENV === 'development' || (process.env.PREVIEW_DRAFTS === '1' && process.env.WORKERS_CI !== '1')
 export const isPublished = (a: Article, now = Date.now()) => !a.draft && Date.parse(a.date) <= now
 
 export function getArticles(): Article[] {

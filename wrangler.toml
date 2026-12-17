@@ -1,6 +1,8 @@
 name = "byzantine-dispatch"
 compatibility_date = "2026-11-01"
 main = "server/worker.ts"
+# Preserve runtime variables configured in the Cloudflare dashboard.
+keep_vars = true
 
 [assets]
 directory = "./out"
