@@ -3,7 +3,7 @@ import { resolveSiteUrl } from '../lib/site'
 
 it.each([undefined, '', 'pages.dev', 'https://pages.dev/', 'bad url', 'ftp://example.com'])(
   'uses the publication default for %s', (input) => {
-    expect(resolveSiteUrl(input)).toBe('https://byzantine-dispatch.pages.dev')
+    expect(resolveSiteUrl(input)).toBe('https://byzantine-dispatch.docheck.workers.dev')
   },
 )
 

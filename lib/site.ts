@@ -1,4 +1,4 @@
-const defaultOrigin = 'https://byzantine-dispatch.pages.dev'
+const defaultOrigin = 'https://byzantine-dispatch.docheck.workers.dev'
 
 /** A provider suffix alone cannot identify this publication. */
 export function resolveSiteUrl(value?: string): string {
