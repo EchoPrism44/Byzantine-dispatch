@@ -1,3 +1,4 @@
+import { visibleLink } from '../email-features'
 import path from 'node:path'
 import { createFileSource } from './file-source'
 import type { AdSlotConfig, AdSlotId, Article, Author, ContentSource } from './types'
@@ -64,6 +65,7 @@ export function getFrontPage() {
 
 export function getAdSlot(id: AdSlotId, now = Date.now()): AdSlotConfig {
   const slot = source.ads()[id] ?? { mode: 'off' }
+  if (slot.mode === 'house' && !visibleLink({ href: `/${slot.promo}` })) return { mode: 'off' }
   if (slot.mode === 'sponsor') {
     if ((slot.start && Date.parse(slot.start) > now) || (slot.end && Date.parse(slot.end) < now)) return { mode: 'off' }
   }

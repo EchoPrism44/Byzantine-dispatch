@@ -1,3 +1,4 @@
+import { newsletterEnabled } from '../../../lib/email-features'
 import { isReporting } from '../../../lib/news'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -186,11 +187,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ sectio
                 <ol>{related.map((x) => <li key={x.slug}><Link href={articleUrl(x)}>{x.title}</Link></li>)}</ol>
               </div>
             )}
-            <div className="side-box">
+            {newsletterEnabled && <div className="side-box">
               <h2>The newsletter</h2>
               <p className="form-note" style={{ marginBottom: 10 }}>The week’s most important stories, research and perspectives.</p>
               <NewsletterForm />
-            </div>
+            </div>}
           </aside>
         </div>
       </article>

@@ -75,8 +75,8 @@ button, input, select, textarea { font: inherit; }
 .brand-masthead { gap: 18px; }
 .brand-masthead .emblem { width: 60px; }
 .brand-masthead .wordmark { font-size: 35px; }
-.brand-footer .emblem { width: 50px; }
-.brand-footer .wordmark { font-size: 27px; }
+.brand-footer .emblem { width: clamp(40px, 4vw, 50px); }
+.brand-footer .wordmark { font-size: clamp(19px, 2vw, 24px); }
 .main-nav { flex: 1; min-width: 0; }
 .main-nav ul { display: flex; justify-content: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .main-nav a, .main-nav summary { display: block; padding: 10px 11px; font: 600 18px/1 var(--serif); color: var(--on-dark); cursor: pointer; list-style: none; border-bottom: 2px solid transparent; white-space: nowrap; }
@@ -299,7 +299,7 @@ button, input, select, textarea { font: inherit; }
 .values li { display: grid; grid-template-columns: 38px 1fr; gap: 16px; padding: 10px 0; align-items: center; }
 .values svg { width: 34px; height: 34px; color: var(--gold); }
 .values strong { display: block; font: 600 21px var(--serif); color: var(--ivory); }
-.values span { font-size: 14px; color: #e6d9cf; }
+.values li > div > span { font-size: 14px; color: #e6d9cf; }
 
 /* One invitation to contribute */
 .journal { position: relative; padding: 28px; border: 1px solid var(--rule-gold); background:
@@ -842,4 +842,29 @@ body { background-color: var(--obsidian); background-image: url(/brand/art/opus.
   .header-row, .brand-masthead { gap: 8px; }
   .brand-masthead .wordmark { font-size: clamp(17px, 5.3vw, 20px); }
   .brand-masthead .emblem { width: 34px; }
+}
+
+.drawer:not([open]) .close-icon, .drawer[open] path:first-child { display: none; }
+.drawer[open] summary { background: var(--gold); color: var(--obsidian); }
+.more[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
+.drawer-panel, .more-menu {
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .4);
+}
+.main-nav .more-menu a, .drawer-panel a { padding: 13px 18px; font: 500 15px/1.3 var(--sans); letter-spacing: normal; text-transform: none; }
+.more-menu a:hover, .drawer-panel a:hover, .more-menu a:focus-visible, .drawer-panel a:focus-visible { background: var(--charcoal); color: var(--gold); outline-offset: -3px; }
+@media (max-width: 640px) {
+  .journal { padding: 20px; }
+  .hero .btn, .journal .btn { white-space: normal; text-align: center; line-height: 1.4; letter-spacing: .08em; }
+}
+.standards-links a { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-top: 1px solid var(--rule-dark); padding-block: 14px; }
+.standards-links a:hover, .standards-links span { color: var(--gold); }
+@media (max-width: 760px) {
+  .footer-links a, .footer-sections a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-links nav { row-gap: 0; }
+  .footer-sections { gap: 0 18px; }
+  .footer-sections a + a::before { content: none; }
 }

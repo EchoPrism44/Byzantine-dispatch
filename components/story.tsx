@@ -1,3 +1,4 @@
+import { isReporting } from '../lib/news'
 import Link from 'next/link'
 import { articleUrl, formatDate, getAuthor, type Article } from '../lib/content'
 import { getFormat, getSection } from '../lib/taxonomy'
@@ -6,7 +7,7 @@ import { TimeAgo } from './time-ago'
 /** "Research · Report" style label: section, plus the format when it differs. */
 export function StoryLabel({ article }: { article: Article }) {
   const section = getSection(article.section)
-  const format = getFormat(article.format)
+  const format = article.format === 'news' && !isReporting(article) ? undefined : getFormat(article.format)
   return (
     <span className="label">
       {article.sponsored && 'Sponsored · '}
@@ -58,7 +59,7 @@ export function Thumb({ article }: { article: Article }) {
   return (
     <div className={article.image ? 'thumb' : 'thumb thumb-art'} aria-hidden="true">
       <img src={article.image || sectionArt(article.section, article.slug)} alt="" loading="lazy" />
-      <span className="thumb-badge"><img src="/brand/emblem-small.svg" alt="" /></span>
+      <span className="thumb-badge"><img src="/brand/emblem.svg" alt="" /></span>
     </div>
   )
 }

@@ -77,7 +77,7 @@ Every push to `main` (including **Publish** in the newsroom) now deploys automat
 3. Create an **Audience** → its ID is `RESEND_AUDIENCE_ID` (newsletter sign-ups go here).
 4. `SUBMISSIONS_TO`: the inbox that receives contributor pitches. `SUBMISSIONS_FROM`: a sender on your verified domain, for example `Byzantine Dispatch <submissions@byzantinedispatch.com>`.
 
-Until these are set, the forms reply politely that sign-ups and submissions open soon, and ask contributors to email the editors instead.
+Both forms stay hidden until enabled in the build. See [Email forms](#email-forms).
 
 ### 4. Scheduled publishing
 1. Cloudflare → your Pages project → **Settings → Builds → Deploy hooks**. Create a hook for `main`.
@@ -149,3 +149,7 @@ Before launch verify the canonical domain, email delivery, editorial sign-in and
 Set the Workers build command to `npm run build`. Use the full public origin for `NEXT_PUBLIC_SITE_URL`. A bare `pages.dev` falls back to `https://byzantine-dispatch.docheck.workers.dev`. Workers uses the default `wrangler.toml` to serve `out/` and route `/api/*` to the existing form and authentication handlers. Check the bundle with `npx wrangler deploy --dry-run`. Configure the secrets from `.env.example` separately in Workers. Pages secrets and deploy hooks do not transfer automatically.
 
 For local Pages emulation use `npx wrangler pages dev out --config wrangler.pages.toml`. Pages Git builds use the dashboard output directory `out`.
+
+### Email forms
+
+Both forms are hidden by default. After configuring the production Worker secrets, set the corresponding **build** variable to `1` and rebuild. Newsletter signup uses `NEXT_PUBLIC_NEWSLETTER_ENABLED`. Contributor pitches use `NEXT_PUBLIC_SUBMISSIONS_ENABLED`. Set either to `0` and rebuild to hide it again. These switches control the website and links only. They do not disable the API routes. Drafts saved in a public GitHub repository can be read there even when excluded from the published site.

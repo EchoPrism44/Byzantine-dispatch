@@ -1,3 +1,4 @@
+import { newsletterEnabled, submissionsEnabled } from '../lib/email-features'
 import Link from 'next/link'
 import { AdSlot } from '../components/ad-slot'
 import { Brand, Emblem } from '../components/brand'
@@ -13,7 +14,7 @@ const HERO_ART = '/brand/art/hero.webp'
 const VALUES = [
   { title: 'Real Authors', text: 'Every piece carries a byline.', icon: <path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5Z" /> },
   { title: 'Editorial Integrity', text: 'Fact-checked. Well sourced.', icon: <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4" /> },
-  { title: 'Open Submissions', text: 'New voices welcome.', icon: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" /> },
+  { title: 'Corrections', text: 'Changes explained.', icon: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" /> },
   { title: 'Deeper Context', text: 'More than headlines.', icon: <path d="m12 3 9 6-9 12L3 9l9-6Zm-9 6h18M12 3v18" /> },
 ]
 
@@ -66,6 +67,19 @@ function Briefing() {
 }
 
 function Journal({ compact = false }: { compact?: boolean }) {
+  if (!submissionsEnabled) return (
+    <div className="journal">
+      <span className="eyebrow">Editorial standards</span>
+      <h2>How we report</h2>
+      <p>How we check sources, separate reporting from opinion and correct errors.</p>
+      <nav className="standards-links" aria-label="Reporting policies">
+        <Link href="/editorial-standards">Editorial standards <span aria-hidden="true">→</span></Link>
+        <Link href="/corrections">Corrections policy <span aria-hidden="true">→</span></Link>
+        <Link href="/ai-policy">How we use AI <span aria-hidden="true">→</span></Link>
+        <Link href="/advertising-disclosure">Advertising disclosure <span aria-hidden="true">→</span></Link>
+      </nav>
+    </div>
+  )
   return (
     <div className={compact ? 'journal journal-compact' : 'journal'}>
       <span className="eyebrow">Write for us</span>
@@ -82,7 +96,7 @@ export default function HomePage() {
   const sidebarIsNewsletter = sidebarSlot.mode === 'house' && sidebarSlot.promo === 'newsletter'
 
   if (!lead) {
-    // No published stories yet: the publication's promise, a way to subscribe and one invitation to contribute.
+    // Keep the first edition useful before stories are available.
     return (
       <>
         <section className="hero">
@@ -92,7 +106,9 @@ export default function HomePage() {
               <span className="eyebrow ruled">The Intersection of Crypto, Capital &amp; Ideas</span>
               <h1>Beyond the Noise.<br />Beneath the Surface.</h1>
               <p className="hero-standfirst">Independent news on crypto markets, regulation and the technology behind digital finance. Our first edition is in preparation.</p>
-              <div className="actions"><Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link></div>
+              <div className="actions">{newsletterEnabled
+                ? <Link href="/newsletter" className="btn btn-gold">Get the first edition →</Link>
+                : <Link href="/about" className="btn btn-gold">About us →</Link>}</div>
             </div>
           </div>
         </section>
@@ -239,9 +255,9 @@ export default function HomePage() {
       )}
 
       {/* The invitation to contribute sits below the news, not above it */}
-      <section className="band" aria-label="Write for us">
+      {submissionsEnabled && <section className="band" aria-label="Write for us">
         <div className="wrap"><Journal compact /></div>
-      </section>
+      </section>}
 
       {picks.length > 0 && (
         <section className="band" aria-labelledby="h-picks">
@@ -274,7 +290,7 @@ export default function HomePage() {
         </section>
       ))}
 
-      <Briefing />
+      {newsletterEnabled && <Briefing />}
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { visibleLink } from '../lib/email-features'
 import Link from 'next/link'
 import { getAdSlot } from '../lib/content'
 import { SITE } from '../lib/site'
@@ -13,7 +14,7 @@ const PUBLICATION = [
   { href: '/newsletter', name: 'Newsletter' },
   { href: '/topics', name: 'Topics' },
   { href: '/contact', name: 'Contact' },
-]
+].filter(visibleLink)
 const STANDARDS = [
   { href: '/editorial-standards', name: 'Editorial standards' },
   { href: '/research-methodology', name: 'Research methodology' },

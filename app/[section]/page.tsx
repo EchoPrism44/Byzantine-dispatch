@@ -56,7 +56,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
         <div>
           {articles.length === 0 ? (
             <>
-              <Empty title={`No ${section.name.toLowerCase()} published yet`} text="New pieces will appear here as soon as they are published. Subscribe to the newsletter to hear first." />
+              <Empty title={`No ${section.name.toLowerCase()} published yet`} text="New pieces will appear here as soon as they are published." />
               <LatestElsewhere />
             </>
           ) : (

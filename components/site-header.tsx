@@ -1,3 +1,4 @@
+import { newsletterEnabled } from '../lib/email-features'
 import Link from 'next/link'
 import { dispatch } from '../lib/dispatch'
 import { NewsAlert } from './news-alert'
@@ -19,7 +20,7 @@ export function SiteHeader() {
             <Link href="/search" className="icon-link" aria-label="Search">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
             </Link>
-            <Link href="/newsletter" className="btn btn-line">Subscribe</Link>
+            {newsletterEnabled && <Link href="/newsletter" className="btn btn-line">Subscribe</Link>}
           </div>
         </div>
       </header>
