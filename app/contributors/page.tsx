@@ -1,9 +1,10 @@
+import { submissionsEnabled } from '../../lib/email-features'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '../../components/page-hero'
 import { getArticlesByAuthor, getPublishedAuthors } from '../../lib/content'
 
-export const metadata: Metadata = { title: 'Contributors', description: 'The writers and researchers published in Byzantine Dispatch, and how to join them.', alternates: { canonical: '/contributors' } }
+export const metadata: Metadata = { title: 'Contributors', description: 'The writers and researchers published in Byzantine Dispatch.', alternates: { canonical: '/contributors' } }
 
 export default function ContributorsPage() {
   const authors = getPublishedAuthors()
@@ -23,9 +24,9 @@ export default function ContributorsPage() {
             ))}
           </div>
         ) : (
-          <div className="empty" style={{ margin: '32px 0' }}><h3>The first contributors are being published</h3><p>Profiles appear here as pieces go live.</p></div>
+          <div className="empty" style={{ margin: '32px 0' }}><h3>Contributor profiles coming soon</h3><p>Profiles appear here as pieces go live.</p></div>
         )}
-        <p className="directory-join"><Link href="/submit" className="btn btn-line">Join our contributors →</Link></p>
+        {submissionsEnabled && <p className="directory-join"><Link href="/submit" className="btn btn-line">Join our contributors →</Link></p>}
       </div>
     </>
   )

@@ -1,3 +1,4 @@
+import { visibleLink } from '../lib/email-features'
 import type { MetadataRoute } from 'next'
 import { articleUrl, getArticles, getArticlesByAuthor, getArticlesBySection, getArticlesByTopic, getAuthors, getPage } from '../lib/content'
 import { absoluteUrl } from '../lib/site'
@@ -7,7 +8,7 @@ export const dynamic = 'force-static'
 
 /** Only pages with content: empty sections, topics and author pages are left out (and marked noindex). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['about', 'contact', 'editorial-standards', 'research-methodology', 'corrections', 'ai-policy', 'advertising-disclosure', 'privacy', 'terms', 'disclaimer', 'submit', 'newsletter'].filter((p) => getPage(p))
+  const pages = ['about', 'contact', 'editorial-standards', 'research-methodology', 'corrections', 'ai-policy', 'advertising-disclosure', 'privacy', 'terms', 'disclaimer', 'submit', 'newsletter'].filter((p) => getPage(p) && visibleLink({ href: `/${p}` }))
   return [
     { url: absoluteUrl('/'), changeFrequency: 'hourly' },
     ...SECTIONS.filter((s) => getArticlesBySection(s.slug).length).map((s) => ({ url: absoluteUrl(`/${s.slug}`), changeFrequency: 'daily' as const })),

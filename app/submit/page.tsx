@@ -1,10 +1,17 @@
+import { submissionsEnabled } from '../../lib/email-features'
+import { PageHero } from '../../components/page-hero'
 import Link from 'next/link'
 import { StaticPage, pageMetadata } from '../../components/static-page'
 import { SubmissionForm } from '../../components/submission-form'
 
-export const metadata = pageMetadata('submit')
+export const metadata = !submissionsEnabled ? { title: "Contributions", robots: { index: false } } : pageMetadata('submit')
 
 export default function SubmitPage() {
+  if (!submissionsEnabled) return (
+    <PageHero title="Contributions" standfirst="Online submissions are currently closed.">
+      <a className="btn btn-line" href="/editorial-standards">Read our editorial standards →</a>
+    </PageHero>
+  )
   return (
     <StaticPage
       slug="submit"
