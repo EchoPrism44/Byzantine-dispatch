@@ -1,0 +1,17 @@
+---
+title: "Elysium’s 100-millisecond blocks tell only part of a swap’s journey"
+standfirst: "Uniswap’s integration note separates the network that produces blocks from the one where it settles."
+slug: "elysiums-100-millisecond-blocks-tell-only-part-of-a-swaps-journey"
+section: "technology"
+format: "report"
+authors: ["dispatch-desk"]
+date: "2026-12-21T11:18:19Z"
+draft: false
+topics: ["dexs"]
+sources: [{"title":"blog.uniswap.org","url":"https://blog.uniswap.org/elysium-is-live-on-uniswap-apps"}]
+disclosures: "AI-assisted article published by Byzantine Dispatch."
+---
+
+Uniswap describes Elysium as a Layer 2 that uses HYPE for gas and settles on HyperEVM. Its November announcement put the interval between blocks at a tenth of a second and listed support through the web app and API.
+
+A wallet can display a transaction in an Elysium block quickly. Establishing when the result has settled on HyperEVM requires a second observation. A useful performance test would record submission, inclusion and settlement separately so an unusually fast first step does not mask a slower final one.
