@@ -1,0 +1,17 @@
+---
+title: "Uniswap v4 brings outside liquidity into a familiar pool interface"
+standfirst: "Aggregator Hooks let routing software consider venues beyond Uniswap’s own pools."
+slug: "uniswap-v4-brings-outside-liquidity-into-a-familiar-pool-interface"
+section: "technology"
+format: "report"
+authors: ["dispatch-desk"]
+date: "2026-12-21T11:18:20Z"
+draft: false
+topics: ["dexs"]
+sources: [{"title":"blog.uniswap.org","url":"https://blog.uniswap.org/es-ES/aggregator-hooks-are-now-live"}]
+disclosures: "AI-assisted article published by Byzantine Dispatch."
+---
+
+An external trading venue can have attractive prices yet require a separate integration. Uniswap’s hooks present those sources through the pool interface that its routing system already understands. The launch covered Ethereum mainnet, Base and Robinhood Chain.
+
+The distinction surfaces when a trade takes an unexpected route. A pool displayed by the interface can represent liquidity held elsewhere. Developers investigating a quote should record which hook handled the swap and where the underlying liquidity came from before comparing execution across venues.
