@@ -1,0 +1,17 @@
+---
+title: "How to read a split swap on Uniswap"
+standfirst: "Two paths on a swap receipt can represent one trade. Follow each branch from the input token to the asset received."
+slug: "how-to-read-a-split-swap-on-uniswap"
+section: "learn"
+format: "explainer"
+authors: ["dispatch-desk"]
+date: "2026-12-21T11:18:14Z"
+draft: false
+topics: ["dexs"]
+sources: [{"title":"blog.uniswap.org","url":"https://blog.uniswap.org/more-ways-to-explore-swap-and-track-on-uniswap"}]
+disclosures: "AI-assisted article published by Byzantine Dispatch."
+---
+
+Suppose a router sends 60 of your 100 input tokens directly to a pool and the remaining 40 through an intermediate asset. The direct branch has one exchange. The other has two. Each step is a hop, and both branches finish in the token you requested.
+
+Uniswap’s route display identifies the pools and marks outside liquidity. Read each branch separately, then add the final outputs. Including the intermediate asset in that total would count part of the trade twice.
